@@ -1,33 +1,38 @@
 
-# Secrets : never version API keys
+# Environment and secrets
 .env
 .env.*
 !.env.example
 
-# Python environments and caches
-.venv/
-venv/
+# Python
 __pycache__/
 *.py[cod]
+.venv/
+venv/
+
+# Test artifacts
 .pytest_cache/
-.pytest-tmp-final-step7/
-.mypy_cache/
-.ruff_cache/
-*.egg-info/
-build/
-dist/
+.pytest-tmp-*/
+.coverage
+htmlcov/
 
+# Generated execution data
+runs/*
+!runs/.gitkeep
 
-
-# PDF and temporary files
-*.pdf
-*.part
-*.tmp
-*.bak
-*.log
-
-# Editors and operating systems
+# IDE
 .vscode/
 .idea/
+
+# OS
 .DS_Store
 Thumbs.db
+
+# Archives
+*.zip
+# Generated execution data
+runs/*
+!runs/.gitkeep
+
+# Local backups
+runs_backup/

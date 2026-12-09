@@ -1,9 +1,0 @@
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "planner", "event": "llm_call", "data": {"model": "m", "attempt": 1, "seconds": 0.0, "tokens": 0, "prompt_chars": 1362, "response_chars": 286}}
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "synthesis", "event": "planned", "data": {"source": "llm", "notes": []}}
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "m", "attempt": 1, "seconds": 0.0, "tokens": 0, "prompt_chars": 993, "response_chars": 245}}
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Conception et données", "status": "written"}}
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "m", "attempt": 1, "seconds": 0.0, "tokens": 0, "prompt_chars": 925, "response_chars": 126}}
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Modèles et mesures", "status": "written"}}
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "m", "attempt": 1, "seconds": 0.0, "tokens": 0, "prompt_chars": 1744, "response_chars": 133}}
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ2", "theme": "Résultats et limites", "status": "written"}}
-{"ts": "2026-11-29T09:26:20+00:00", "agent": "synthesis", "event": "written", "data": {"themes": 3, "written": 3, "partial": 0, "abstained": 0, "llm_error": 0, "sentences_verified": 4, "sentences_rejected": 0, "cited_papers": 2, "llm_calls": 4, "tokens": 0, "review_item": "G6:synthesis:8026fda63537"}}
