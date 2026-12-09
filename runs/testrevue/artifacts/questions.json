@@ -1,0 +1,21 @@
+{
+  "topic": "Utilisation des grands modèles de langage (LLM) pour générer des tests unitaires de logiciels",
+  "status": "accepted",
+  "text": "RQ1. Dans quelle mesure les grands modèles de langage peuvent-ils générer des tests unitaires couvrant efficacement les cas limites par rapport aux tests écrits par des développeurs humains ?  \nRQ2. Quels sont les principaux points faibles et modes d’échec des tests unitaires générés par les LLM en termes de validité, de maintenabilité et de couverture fonctionnelle ?  \nRQ3. Quelles adaptations d’architecture ou de processus d’entraînement des LLM pourraient améliorer la qualité, la fiabilité et l’adaptabilité des tests unitaires qu’ils produisent ?",
+  "questions": [
+    {
+      "identifier": "RQ1",
+      "question": "Dans quelle mesure les grands modèles de langage peuvent-ils générer des tests unitaires couvrant efficacement les cas limites par rapport aux tests écrits par des développeurs humains ?"
+    },
+    {
+      "identifier": "RQ2",
+      "question": "Quels sont les principaux points faibles et modes d’échec des tests unitaires générés par les LLM en termes de validité, de maintenabilité et de couverture fonctionnelle ?"
+    },
+    {
+      "identifier": "RQ3",
+      "question": "Quelles adaptations d’architecture ou de processus d’entraînement des LLM pourraient améliorer la qualité, la fiabilité et l’adaptabilité des tests unitaires qu’ils produisent ?"
+    }
+  ],
+  "error": "",
+  "repair_attempts": 0
+}

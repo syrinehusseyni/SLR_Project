@@ -1,0 +1,146 @@
+{
+ "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+ "source_sha256": "db5666a5a413a7e4fe6471ba4023be9f3e089bc9776634b9518a679eb1715af0",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 5,
+ "pages_read": 5,
+ "page_chars": [
+  3489,
+  4237,
+  3794,
+  4206,
+  1456
+ ],
+ "repeated_lines": [
+  "International Journal of Science and Research Archive, #, #(#), #-#",
+  "#"
+ ],
+ "chunks": [
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p1_c1",
+   "page": 1,
+   "text": " Corresponding author: Subham Dandotiya.\nCopyright © 2025 Author(s) retain the copyright of this article. This article is published under the terms of the Creative Commons Attribution Liscense 4.0.\nGenerative AI for software testing: Harnessing large language models for automated\nand intelligent quality assurance\nSubham Dandotiya *\nIndependent Researcher, MS in Information Systems, University of Utah, Salt Lake City, Utah.\nInternational Journal of Science and Research Archive, 2025, 14(01), 1931-1935\nPublication history: Received on 14 December 2024; revised on 27 January 2025; accepted on 30 January 2025\nArticle DOI: https://doi.org/10.30574/ijsra.2025.14.1.0266\nAbstract\nSoftware testing is indispensable for ensuring that modern applications meet rigorous standards of functionality,\nreliability, and security. However, the complexity and pace of contemporary software development often overwhelm\ntraditional and even AI-based testing approaches, leading to gaps in coverage, delayed feedback, and increased\nmaintenance costs. Recent breakthroughs in Generative AI, particularly Large Language Models (LLMs), offer a new\navenue for automating and optimizing testing processes. These"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p1_c2",
+   "page": 1,
+   "text": "feedback, and increased\nmaintenance costs. Recent breakthroughs in Generative AI, particularly Large Language Models (LLMs), offer a new\navenue for automating and optimizing testing processes. These models can dynamically generate test cases, predict\nsystem vulnerabilities, handle continuous software changes, and reduce the burden on human testers. This paper\nexplores how Generative AI complements and advances established AI-driven testing frameworks, outlines the\nassociated challenges of data preparation and governance, and proposes future directions for fully autonomous,\ntrustworthy testing solutions.\nKeywords: Artificial Intelligence; Generative AI; Large Language Models (LLMs); Software Testing; Test Automation;\nQuality Assurance; DevOps\n1. Introduction\nSoftware testing plays a critical role in ensuring the quality of software before release. Yet, as systems grow in\ncomplexity—encompassing web services, mobile apps, and Internet of Things (IoT) devices—traditional testing\napproaches struggle to maintain adequate coverage within shortened development cycles. AI-driven solutions have\nalready made considerable headway in addressing these limitations, especially in automated"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p1_c3",
+   "page": 1,
+   "text": "struggle to maintain adequate coverage within shortened development cycles. AI-driven solutions have\nalready made considerable headway in addressing these limitations, especially in automated testing workflows,\npredictive analytics, and targeted defect detection [1].\nDespite these advancements, several challenges remain. Conventional AI methods can be overfit to particular data sets\nor fail to adapt to rapidly changing requirements. Consequently, test suites often require extensive manual maintenance\nto keep pace with new features, code refactoring, and user interface overhauls [2]. Additionally, specialized machine\nlearning (ML) techniques like neural networks, genetic algorithms, or ant colony optimization have each brought value\nto software testing, but they do not fully exploit natural language understanding and context-driven reasoning—key\nstrengths offered by Large Language Models [3].\nGenerative AI addresses these gaps by leveraging language-based learning and text-generation capabilities to interpret\nspecifications, generate realistic test data, and adapt oracles in real time. These models can process diverse text-based\nartifacts—ranging from requirements documentation to"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p1_c4",
+   "page": 1,
+   "text": "capabilities to interpret\nspecifications, generate realistic test data, and adapt oracles in real time. These models can process diverse text-based\nartifacts—ranging from requirements documentation to commit messages—and automatically generate or refine test\nscenarios. This paper explores how Generative AI refines AI-driven testing methods, highlighting best practices and\ngovernance considerations. The discussion draws from systematic reviews of AI in test automation [4], analyses of AI’s"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p2_c1",
+   "page": 2,
+   "text": "International Journal of Science and Research Archive, 2025, 14(01), 1931-1935\n1932\nimpact on software testing [5], and practical use cases of machine learning–infused test automation [6], [7]. We also\ninvestigate how new governance frameworks ensure safety and reliability in scaling AI-driven solutions [8].\n2. Generative AI for software testing\n2.1. Evolution of AI-Driven Test Automation\nAI-based solutions have profoundly influenced test automation. Early implementations utilized machine learning for\ntasks like defect prediction and test prioritization, notably reducing defect leakage and boosting test coverage [1]. These\nsolutions often relied on training models on historical bug reports, code metrics, or user behavior logs. Still, many\nsolutions were limited by the dependency on large, high-quality labeled datasets and faced difficulties when software\nrequirements evolved swiftly.\nGenerative AI builds on these foundations by offering the ability to interpret unstructured information (e.g., textual\nspecifications, user stories) and produce test artifacts that are contextually aligned with the current state of the\nsoftware. Through language modeling, these systems can capture"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p2_c2",
+   "page": 2,
+   "text": "(e.g., textual\nspecifications, user stories) and produce test artifacts that are contextually aligned with the current state of the\nsoftware. Through language modeling, these systems can capture semantic nuances in requirements, user interactions,\nand system architectures, thereby transcending conventional AI’s reliance on narrowly defined feature sets [2]. The\noutcome is a form of testing automation that not only executes tests but also understands and generates them in line\nwith developer intent.\n2.2. Capabilities of Large Language Models in Testing\nAn LLM trained on large corpuses of code, documentation, and discussion forums can learn patterns of expected\nbehavior in software systems. It can, for instance, generate test cases that reflect real-world edge conditions—such as\nperformance bottlenecks or atypical user journeys—without the need for intricate rule-based scripting [3]. When\nintegrated into CI/CD pipelines, these models can automatically update and refine test suites to keep pace with\nincremental code changes.\nIn addition, LLMs can assist in test oracle creation, a task often plagued by ambiguities. By parsing design documents\nand code comments, Generative AI can"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p2_c3",
+   "page": 2,
+   "text": "to keep pace with\nincremental code changes.\nIn addition, LLMs can assist in test oracle creation, a task often plagued by ambiguities. By parsing design documents\nand code comments, Generative AI can propose logical expected outcomes for specific inputs, reducing the overhead in\ndefining pass/fail criteria [4]. The ability to generate synthetic yet plausible data sets further helps in stress testing or\nsecurity testing scenarios, especially when real production data is unavailable or must be anonymized for privacy\nreasons [5].\n2.3. Towards Real-Time Adaptation and Continuous Testing\nContinuous integration practices demand that test suites respond rapidly to new features, bug fixes, and evolving\ndeployment environments. Generative AI accommodates this requirement in two ways. First, it can perform dynamic\ntest generation by analyzing recent commits or merge requests, identifying code “hotspots,” and proposing relevant\ntests. Second, it can incorporate real-time feedback from test outcomes, user telemetry, or operational metrics to\nimprove subsequent generation cycles [6]. This interplay between generation and feedback fosters a self-evolving\ntesting ecosystem that aligns with the"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p2_c4",
+   "page": 2,
+   "text": "user telemetry, or operational metrics to\nimprove subsequent generation cycles [6]. This interplay between generation and feedback fosters a self-evolving\ntesting ecosystem that aligns with the DevOps emphasis on continuous feedback loops.\n2.4. Comparison with Conventional AI Approaches\nMachine learning models—like reinforcement learning and genetic algorithms—have been employed to optimize test\ncoverage, prioritize test suites, and detect defects early [3]. While these approaches excel at specific tasks, they often\nrequire domain-specific features, extensive tuning, or manual updates to accommodate new functionalities. Generative\nAI, conversely, can interpret natural language instructions and code structures on the fly, thus reducing the upfront\nfeature-engineering effort [7].\nFurthermore, LLMs can integrate domain-specific vocabularies or rules by fine-tuning on curated repositories of code,\nbugs, and user requirements. This hybrid approach bridges the gap between domain-dependent AI solutions and the\nflexibility demanded by modern software ecosystems. As a result, Generative AI can produce test scenarios that reflect\nboth the general best practices in software testing and the"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p2_c5",
+   "page": 2,
+   "text": "AI solutions and the\nflexibility demanded by modern software ecosystems. As a result, Generative AI can produce test scenarios that reflect\nboth the general best practices in software testing and the unique traits of a specific application."
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p3_c1",
+   "page": 3,
+   "text": "International Journal of Science and Research Archive, 2025, 14(01), 1931-1935\n1933\n3. Key challenges and best practices\n3.1. Data Preparation and Model Training\nA primary challenge in deploying Generative AI for testing lies in data preparation. High-quality training data—\nencompassing a broad set of code repositories, user stories, and historical defect logs—is essential. Yet, many\norganizations struggle with data availability, labeling, and cleaning. If the training corpus includes outdated or\nerroneous code and documentation, the model risks generating inaccurate or irrelevant test cases [3]. To mitigate these\nrisks, practitioners should:\n•\nCurate diverse training sets: Incorporate code from different domains (e.g., microservices, mobile apps) to\nproduce more generalized models.\n•\nApply data augmentation: Use techniques that generate additional variations of user journeys or bug scenarios,\nthereby enriching model exposure to edge cases.\n•\nContinuously fine-tune: Periodically retrain or fine-tune the model on recent code and defect data to capture\nevolving project contexts.\n3.2. Complexity and Maintenance Overhead\nAlthough Generative AI automates much of test generation, it"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p3_c2",
+   "page": 3,
+   "text": "or fine-tune the model on recent code and defect data to capture\nevolving project contexts.\n3.2. Complexity and Maintenance Overhead\nAlthough Generative AI automates much of test generation, it does not remove all complexity. Teams must establish\nprocesses for reviewing, validating, and potentially overriding the AI’s outputs [4]. For example, if the model produces\na test script that is syntactically correct but semantically misaligned with business logic, human intervention is needed.\nBest practices include:\n•\nVersion control integration: Store generated tests in the same repository as source code, enabling quick reviews\nthrough standard code review tools.\n•\nExplainability efforts: Develop interpretability layers or logs that help testers and developers understand why\ncertain test scenarios were generated.\n•\nAutomated gating: Integrate dynamic thresholds (e.g., coverage improvement, pass rate stability) to\nautomatically accept or reject newly generated tests.\n3.3. Governance and Ethical Considerations\nThe adoption of AI in testing introduces ethical and regulatory concerns. Generative AI could inadvertently generate\ntest data resembling private or sensitive information, leading"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p3_c3",
+   "page": 3,
+   "text": "Considerations\nThe adoption of AI in testing introduces ethical and regulatory concerns. Generative AI could inadvertently generate\ntest data resembling private or sensitive information, leading to compliance risks [5]. Moreover, as LLMs become\nintegrated into broader workflows, robust governance frameworks become essential for managing the risks of\nautomation at scale.\nA proactive governance model involves using guardrails such as scope constraints, baseline coverage requirements, and\nautomated vulnerability checks on generated test scripts [8]. Reactive moderation tools, on the other hand, help\norganizations swiftly address anomalies or errors when discovered in the test automation process. A hybrid approach\nmight fuse ongoing monitoring of AI outputs with preemptive constraints on sensitive data usage, ensuring both\ndeveloper agility and product safety.\n3.4. Scalability and Performance\nGenerative AI models, especially larger LLMs, can be computationally expensive to run. During test generation, they\nmay require significant processing power and memory, which can slow down integration pipelines. This challenge\ngrows as projects expand to hundreds of microservices or daily build"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p3_c4",
+   "page": 3,
+   "text": "generation, they\nmay require significant processing power and memory, which can slow down integration pipelines. This challenge\ngrows as projects expand to hundreds of microservices or daily build cycles. Some best practices include:\n•\nModel optimization: Use techniques like model pruning, quantization, or knowledge distillation to reduce\nresource overhead without losing essential test-generation capabilities.\n•\nCaching and incremental generation: Cache partial model inferences so repeated queries for similar code\nsegments do not re-trigger large-scale computations.\n•\nResource-aware orchestration: Dynamically scale the AI testing environment (e.g., using container\norchestration or serverless architectures) based on the size of the test suite or the number of concurrent\nchanges."
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p4_c1",
+   "page": 4,
+   "text": "International Journal of Science and Research Archive, 2025, 14(01), 1931-1935\n1934\n3.5. Skilled Workforce and Cross-Disciplinary Collaboration\nGenerative AI can significantly reduce manual effort, but it requires testers and developers to acquire new competencies\nin AI tooling and model interpretation. Without the right skill sets, organizations may misuse or misinterpret the\nmodel’s outputs, resulting in either under-testing or over-trusting the AI’s suggestions [1]. Effective integration\ninvolves:\n•\nTraining and education: Offer formal training on how the AI generates test scenarios, relevant biases, and\ninterpretability practices.\n•\nCross-functional collaboration: Encourage synergy between QA engineers, data scientists, and developers. This\ncollaboration improves the training data’s quality and the relevance of generated tests.\n•\nFeedback-driven evolution: Create a feedback loop where human experts continuously refine the AI model’s\nperformance by labeling incorrect outputs and reinforcing correct generation patterns.\n4. Future directions\nGenerative AI’s capacity to handle both structured and unstructured inputs positions it well for ongoing innovation in\nautomated testing."
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p4_c2",
+   "page": 4,
+   "text": "reinforcing correct generation patterns.\n4. Future directions\nGenerative AI’s capacity to handle both structured and unstructured inputs positions it well for ongoing innovation in\nautomated testing. Several avenues for future exploration are particularly promising:\n•\nSelf-Healing Test Suites: As code changes, test scripts often break due to changes in identifiers or system flows.\nLLMs can detect these changes and autonomously “heal” affected scripts by updating steps or expected\noutcomes on the fly [2].\n•\nHybrid Testing Methodologies: Combining LLM-driven test generation with specialized ML techniques—like\nreinforcement learning for coverage maximization—could yield robust synergy. One system could determine\nwhich areas of the application are high risk, while another generates targeted test cases [3].\n•\nContinuous Monitoring and Adaptation: Beyond the static generation of test cases, Generative AI could\nintegrate feedback loops from production. Observing real user behavior, performance logs, and anomalies\nwould allow the model to update and refine the test suite continually [6].\n•\nEthical AI and Regulatory Compliance: Future frameworks may impose stricter regulations on AI usage"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p4_c3",
+   "page": 4,
+   "text": "logs, and anomalies\nwould allow the model to update and refine the test suite continually [6].\n•\nEthical AI and Regulatory Compliance: Future frameworks may impose stricter regulations on AI usage in\nsoftware pipelines. Incorporating traceability, fairness checks, and transparent decision-making processes into\nthe Generative AI pipeline could become mandatory [8].\n•\nDomain-Specific Customization: Fine-tuning LLMs to specific domains like healthcare, finance, or automotive\nsoftware could improve the relevance and reliability of generated tests, as these domains come with stringent\ncompliance and security requirements.\n5. Conclusion\nGenerative AI stands at the forefront of a transformative shift in software testing, enabling real-time adaptation, reduced\nmaintenance, and improved coverage. Building upon earlier AI-based approaches, it leverages natural language\nunderstanding to interpret evolving requirements and user stories, producing context-rich test suites that resonate with\nreal-world usage. However, deploying Generative AI effectively requires organizations to address challenges in data\npreparation, model maintenance, governance, and workforce training. By adopting best"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p4_c4",
+   "page": 4,
+   "text": "real-world usage. However, deploying Generative AI effectively requires organizations to address challenges in data\npreparation, model maintenance, governance, and workforce training. By adopting best practices—such as robust data\ncuration, proactive guardrails, and optimized model serving—teams can integrate Generative AI into continuous testing\npipelines, ultimately achieving a more agile, accurate, and trustworthy approach to quality assurance. As research\nevolves, especially in self-healing systems, hybrid methodologies, and regulatory compliance, Generative AI is likely to\nbecome a cornerstone of modern software testing, delivering unprecedented efficiency and reliability in complex\nsoftware ecosystems.\nReferences\n[1]\nNama, Prathyusha. (2024). Integrating AI in testing automation: Enhancing test coverage and predictive analysis\nfor improved software quality. World Journal of Advanced Engineering Technology and Sciences. 13. 769–782.\n10.30574/wjaets.2024.13.1.0486.\n[2]\nKhan, Md Fokrul Islam & Mahmud, Farhad & Hossen, Arif & Masum, Abdul. (2024). A NEW APPROACH OF\nSOFTWARE TEST AUTOMATION USING AI. Yingyong Jichu yu Gongcheng Kexue Xuebao/Journal of Basic Science\nand"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p4_c5",
+   "page": 4,
+   "text": "Khan, Md Fokrul Islam & Mahmud, Farhad & Hossen, Arif & Masum, Abdul. (2024). A NEW APPROACH OF\nSOFTWARE TEST AUTOMATION USING AI. Yingyong Jichu yu Gongcheng Kexue Xuebao/Journal of Basic Science\nand Engineering. 21. 559-570."
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p5_c1",
+   "page": 5,
+   "text": "International Journal of Science and Research Archive, 2025, 14(01), 1931-1935\n1935\n[3]\nSugali, Kishore, Software Testing: Issues and Challenges of Artificial Intelligence & Machine Learning (October\n24, 2021). IJAIA 2021, Available at SSRN: https://ssrn.com/abstract=3948930\n[4]\nBattina, Dhaya Sindhu, Artificial Intelligence in Software Test Automation: A Systematic Literature Review\n(December 12, 2019). International Journal of Emerging Technologies and Innovative Research (www.jetir.org |\nUGC and issn Approved), ISSN:2349-5162, Vol.6, Issue 12, page no. pp1329-1332, December-2019\n[5]\nKhaliq Z, Farooq SU, Khan DA. Artificial intelligence in software testing: Impact, problems, challenges and\nprospect. arXiv preprint arXiv:2201.05371. 2022 Jan 14.\n[6]\nNama, Prathyusha & Meka, Harika & Pattanayak, Suprit Kumar. (2021). Leveraging machine learning for\nintelligent test automation: Enhancing efficiency and accuracy in software testing. International Journal of\nScience and Research Archive. 3. 152-162. 10.30574/ijsra.2021.3.1.0027.\n[7]\nYadav PS. Enhancing Software Testing with AI: Integrating JUnit and Machine Learning Techniques. North\nAmerican Journal of Engineering Research. 2023 Mar"
+  },
+  {
+   "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+   "chunk_id": "doi-10-30574-ijsra-2025-14-1-0266_p5_c2",
+   "page": 5,
+   "text": "3. 152-162. 10.30574/ijsra.2021.3.1.0027.\n[7]\nYadav PS. Enhancing Software Testing with AI: Integrating JUnit and Machine Learning Techniques. North\nAmerican Journal of Engineering Research. 2023 Mar 17;4(1).\n[8]\nDutta Gupta, Shreyam. (2024). Building Trustworthy AI: Proactive Guardrails and Reactive Moderation for\nScalable Governance. International Journal of Innovative Research in Science, Engineering and Technology. 13.\n10.15680/IJIRSET.2024.1312181"
+  }
+ ]
+}

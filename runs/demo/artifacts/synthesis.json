@@ -1,0 +1,3833 @@
+{
+  "version": "synthesis-v1",
+  "planner_model": "openai/gpt-oss-20b",
+  "writer_model": "openai/gpt-oss-20b",
+  "plan_fingerprint": "6e5466e17e30f145bc96aa04400827416ba038634e78e0fc2fcff99a4895557d",
+  "plan": {
+    "source": "llm",
+    "sections": [
+      {
+        "rq_id": "RQ1",
+        "question": "Comment les grands modèles de langage (LLM) peuvent-ils améliorer l'efficacité du screening titre/résumé dans les revues systématiques de la littérature ?",
+        "themes": [
+          {
+            "title": "Conception et données",
+            "facet_ids": [
+              "F1",
+              "F4"
+            ]
+          },
+          {
+            "title": "Modèle et paramètres",
+            "facet_ids": [
+              "F3",
+              "F5"
+            ]
+          },
+          {
+            "title": "Mesure et résultats",
+            "facet_ids": [
+              "F2",
+              "F6"
+            ]
+          }
+        ]
+      },
+      {
+        "rq_id": "RQ2",
+        "question": "Quels sont les risques potentiels associés à l'utilisation de LLM pour automatiser le screening titre/résumé, notamment en termes de précision et de fiabilité ?",
+        "themes": [
+          {
+            "title": "Risques et limites",
+            "facet_ids": [
+              "F7",
+              "F11"
+            ]
+          },
+          {
+            "title": "Modèle et données",
+            "facet_ids": [
+              "F9",
+              "F10"
+            ]
+          },
+          {
+            "title": "Mesure et résultats",
+            "facet_ids": [
+              "F8",
+              "F12"
+            ]
+          }
+        ]
+      },
+      {
+        "rq_id": "RQ3",
+        "question": "Quelles sont les meilleures pratiques pour intégrer les LLM dans le processus de screening titre/résumé, en tenant compte des limites et des biais potentiels de ces modèles ?",
+        "themes": [
+          {
+            "title": "Méthodologie et type d'étude",
+            "facet_ids": [
+              "F13",
+              "F14"
+            ]
+          },
+          {
+            "title": "Modèle et paramètres",
+            "facet_ids": [
+              "F15",
+              "F17"
+            ]
+          },
+          {
+            "title": "Données et résultats",
+            "facet_ids": [
+              "F16",
+              "F18"
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  "prisma": {
+    "identified": 38,
+    "duplicates_removed": 3,
+    "unique": 35,
+    "screened": 35,
+    "excluded": 15,
+    "included": 20,
+    "screening_pending": 0,
+    "reports_sought": 20,
+    "reports_obtained": 13,
+    "reports_not_obtained": 7,
+    "texts_extracted": 13,
+    "extraction_failed": 0,
+    "quality_appraised": 13,
+    "quality_complete": 5,
+    "quality_waiting_review": 0,
+    "quality_incomplete": 8,
+    "warnings": []
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "paper_id": "W4367368990",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "webinar",
+      "quote": "We would like to thank the webinar attendees for their feedback and discussion of ChatGPT’s responses to our prompts.",
+      "chunk_id": "W4367368990_p3_c4",
+      "page": 3
+    },
+    {
+      "evidence_id": "E2",
+      "paper_id": "W4367368990",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E3",
+      "paper_id": "W4367368990",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E4",
+      "paper_id": "W4367368990",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E5",
+      "paper_id": "W4367368990",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E6",
+      "paper_id": "W4367368990",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E7",
+      "paper_id": "W4367368990",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Une limitation particulièrement forte du système est l’absence de références appropriées et vérifiables lorsqu’on lui demande des informations factuelles.",
+      "quote": "A particularly strong limitation of the system is the lack of referencing appropriate and verifiable sources when asked for factual information.",
+      "chunk_id": "W4367368990_p2_c4",
+      "page": 2
+    },
+    {
+      "evidence_id": "E8",
+      "paper_id": "W4367368990",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E9",
+      "paper_id": "W4367368990",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E10",
+      "paper_id": "W4367368990",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E11",
+      "paper_id": "W4367368990",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "Une limitation particulièrement forte du système est l’absence de références appropriées et vérifiables lorsqu’on lui demande des informations factuelles.",
+      "quote": "A particularly strong limitation of the system is the lack of referencing appropriate and verifiable sources when asked for factual information.",
+      "chunk_id": "W4367368990_p2_c4",
+      "page": 2
+    },
+    {
+      "evidence_id": "E12",
+      "paper_id": "W4367368990",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E13",
+      "paper_id": "W4367368990",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Accorder une attention particulière à la création précise de stratégies de recherche, en utilisant des opérateurs booléens et un langage structuré, car ces éléments sont plus facilement entraînables pour les LLM.",
+      "quote": "In particular, we believe more attention should be given to accurately creating search strategies, as these utilize logic and rules (e.g., Boolean operators) and structured language in a way that should be more easily trainable than conversational language.",
+      "chunk_id": "W4367368990_p3_c2",
+      "page": 3
+    },
+    {
+      "evidence_id": "E14",
+      "paper_id": "W4367368990",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Accorder une attention particulière à la création précise de stratégies de recherche, en utilisant des opérateurs booléens et un langage structuré, car ces éléments sont plus facilement entraînables pour les LLM.",
+      "quote": "In particular, we believe more attention should be given to accurately creating search strategies, as these utilize logic and rules (e.g., Boolean operators) and structured language in a way that should be more easily trainable than conversational language.",
+      "chunk_id": "W4367368990_p3_c2",
+      "page": 3
+    },
+    {
+      "evidence_id": "E15",
+      "paper_id": "W4367368990",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E16",
+      "paper_id": "W4367368990",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E17",
+      "paper_id": "W4367368990",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E18",
+      "paper_id": "W4367368990",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E19",
+      "paper_id": "W4388718056",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "étude comparative d'évaluation de performance",
+      "quote": "The GPTscreenR package performs comparably to a zero-shot based approach to source screening.",
+      "chunk_id": "W4388718056_p10_c4",
+      "page": 10
+    },
+    {
+      "evidence_id": "E20",
+      "paper_id": "W4388718056",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "sensibilité 71 %, spécificité 89 %, exactitude 84 %",
+      "quote": "GPTscreenR performed similarly to an alternative zero-shot technique, with a sensitivity of 71%, specificity of 89%, and overall accuracy of 84%.",
+      "chunk_id": "W4388718056_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E21",
+      "paper_id": "W4388718056",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "GPTscreenR, approche chain-of-thought utilisant GPT-4, évaluée par comparaison aux réviseurs humains.",
+      "quote": "In this paper, I introduce a package for the R programming language [14] called GPTscreenR that implements a chain-of-thought approach to using GPT-4 for scoping review title and abstract screening, and evaluate its performance by comparison to human reviewers.",
+      "chunk_id": "W4388718056_p2_c3",
+      "page": 2
+    },
+    {
+      "evidence_id": "E22",
+      "paper_id": "W4388718056",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "six scoping reviews from OSF",
+      "quote": "To validate GPTscreenR’s approach, six scoping reviews were identified from the Open Science Framework (OSF; https://osf.io) where the review inclusion criteria and the results of title and abstract screening were publicly available.",
+      "chunk_id": "W4388718056_p3_c5",
+      "page": 3
+    },
+    {
+      "evidence_id": "E23",
+      "paper_id": "W4388718056",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "GPT-4 est instruit de résumer les critères d'inclusion de la revue de portée, de comparer le titre et le résumé avec ces critères résumés, et de faire une recommandation finale sur l'inclusion ou l'exclusion de la source (Figure 1).",
+      "quote": "GPT-4 is instructed to summarise the inclusion criteria for the scoping review, compare the title and abstract against these summarised criteria, and make a final recommendation on whether to include or exclude the source (Figure 1).",
+      "chunk_id": "W4388718056_p3_c2",
+      "page": 3
+    },
+    {
+      "evidence_id": "E24",
+      "paper_id": "W4388718056",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "sensibilité 71 %, spécificité 89 %, exactitude 84 %",
+      "quote": "GPTscreenR performed similarly to an alternative zero-shot technique, with a sensitivity of 71%, specificity of 89%, and overall accuracy of 84%.",
+      "chunk_id": "W4388718056_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E25",
+      "paper_id": "W4388718056",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Limitation due to petit nombre d'études de portée disponibles.",
+      "quote": "Validation of GPTscreenR was limited by a small number of scoping reviews with publicly available, high-quality data on human title and abstract screening decisions.",
+      "chunk_id": "W4388718056_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E26",
+      "paper_id": "W4388718056",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "sensibilité 71 %, spécificité 89 %, exactitude 84 %",
+      "quote": "GPTscreenR performed similarly to an alternative zero-shot technique, with a sensitivity of 71%, specificity of 89%, and overall accuracy of 84%.",
+      "chunk_id": "W4388718056_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E27",
+      "paper_id": "W4388718056",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "GPTscreenR, approche chain-of-thought utilisant GPT-4, évaluée par comparaison aux réviseurs humains.",
+      "quote": "In this paper, I introduce a package for the R programming language [14] called GPTscreenR that implements a chain-of-thought approach to using GPT-4 for scoping review title and abstract screening, and evaluate its performance by comparison to human reviewers.",
+      "chunk_id": "W4388718056_p2_c3",
+      "page": 2
+    },
+    {
+      "evidence_id": "E28",
+      "paper_id": "W4388718056",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "six scoping reviews from OSF",
+      "quote": "To validate GPTscreenR’s approach, six scoping reviews were identified from the Open Science Framework (OSF; https://osf.io) where the review inclusion criteria and the results of title and abstract screening were publicly available.",
+      "chunk_id": "W4388718056_p3_c5",
+      "page": 3
+    },
+    {
+      "evidence_id": "E29",
+      "paper_id": "W4388718056",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "Limitation due to petit nombre d'études de portée disponibles.",
+      "quote": "Validation of GPTscreenR was limited by a small number of scoping reviews with publicly available, high-quality data on human title and abstract screening decisions.",
+      "chunk_id": "W4388718056_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E30",
+      "paper_id": "W4388718056",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "sensibilité 71 %, spécificité 89 %, exactitude 84 %",
+      "quote": "GPTscreenR performed similarly to an alternative zero-shot technique, with a sensitivity of 71%, specificity of 89%, and overall accuracy of 84%.",
+      "chunk_id": "W4388718056_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E31",
+      "paper_id": "W4388718056",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "La méthode consiste à comparer les recommandations GPT‑4 aux décisions de consensus des réviseurs humains pour calculer l’exactitude, la sensibilité et la spécificité.",
+      "quote": "The consensus human reviewer decision at the title and abstract screening level was used as the gold standard outcome. Accuracy, sensitivity and specificity were calculated by comparing GPT-4’s recommendation against this gold standard.",
+      "chunk_id": "W4388718056_p7_c2",
+      "page": 7
+    },
+    {
+      "evidence_id": "E32",
+      "paper_id": "W4388718056",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "La méthode consiste à comparer les recommandations GPT‑4 aux décisions de consensus des réviseurs humains pour calculer l’exactitude, la sensibilité et la spécificité.",
+      "quote": "The consensus human reviewer decision at the title and abstract screening level was used as the gold standard outcome. Accuracy, sensitivity and specificity were calculated by comparing GPT-4’s recommendation against this gold standard.",
+      "chunk_id": "W4388718056_p7_c2",
+      "page": 7
+    },
+    {
+      "evidence_id": "E33",
+      "paper_id": "W4388718056",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "GPTscreenR, approche chain-of-thought utilisant GPT-4, évaluée par comparaison aux réviseurs humains.",
+      "quote": "In this paper, I introduce a package for the R programming language [14] called GPTscreenR that implements a chain-of-thought approach to using GPT-4 for scoping review title and abstract screening, and evaluate its performance by comparison to human reviewers.",
+      "chunk_id": "W4388718056_p2_c3",
+      "page": 2
+    },
+    {
+      "evidence_id": "E34",
+      "paper_id": "W4388718056",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "six scoping reviews from OSF",
+      "quote": "To validate GPTscreenR’s approach, six scoping reviews were identified from the Open Science Framework (OSF; https://osf.io) where the review inclusion criteria and the results of title and abstract screening were publicly available.",
+      "chunk_id": "W4388718056_p3_c5",
+      "page": 3
+    },
+    {
+      "evidence_id": "E35",
+      "paper_id": "W4388718056",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "GPT-4 est instruit de résumer les critères d'inclusion de la revue de portée, de comparer le titre et le résumé avec ces critères résumés, et de faire une recommandation finale sur l'inclusion ou l'exclusion de la source (Figure 1).",
+      "quote": "GPT-4 is instructed to summarise the inclusion criteria for the scoping review, compare the title and abstract against these summarised criteria, and make a final recommendation on whether to include or exclude the source (Figure 1).",
+      "chunk_id": "W4388718056_p3_c2",
+      "page": 3
+    },
+    {
+      "evidence_id": "E36",
+      "paper_id": "W4388718056",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "sensibilité 71 %, spécificité 89 %, exactitude 84 %",
+      "quote": "GPTscreenR performed similarly to an alternative zero-shot technique, with a sensitivity of 71%, specificity of 89%, and overall accuracy of 84%.",
+      "chunk_id": "W4388718056_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E37",
+      "paper_id": "W4411506008",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "étude systématique de littérature suivant les directives PRISMA",
+      "quote": "This study adhered to the PRISMA guidelines for systematic literature review, including study identification, screening, eligibility assessment, and inclusion (Syriani et al. 2023).",
+      "chunk_id": "W4411506008_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E38",
+      "paper_id": "W4411506008",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E39",
+      "paper_id": "W4411506008",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E40",
+      "paper_id": "W4411506008",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E41",
+      "paper_id": "W4411506008",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E42",
+      "paper_id": "W4411506008",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E43",
+      "paper_id": "W4411506008",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E44",
+      "paper_id": "W4411506008",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E45",
+      "paper_id": "W4411506008",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E46",
+      "paper_id": "W4411506008",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E47",
+      "paper_id": "W4411506008",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E48",
+      "paper_id": "W4411506008",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E49",
+      "paper_id": "W4411506008",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "ChatGPT accélère le flux de travail de revue systématique, surtout le dépistage et l’extraction de données.",
+      "quote": "In conclusion, ChatGPT has demonstrated clear value in accelerating parts of the SLR workflow, particularly in screening and data extraction.",
+      "chunk_id": "W4411506008_p10_c5",
+      "page": 10
+    },
+    {
+      "evidence_id": "E50",
+      "paper_id": "W4411506008",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "ChatGPT accélère le flux de travail de revue systématique, surtout le dépistage et l’extraction de données.",
+      "quote": "In conclusion, ChatGPT has demonstrated clear value in accelerating parts of the SLR workflow, particularly in screening and data extraction.",
+      "chunk_id": "W4411506008_p10_c5",
+      "page": 10
+    },
+    {
+      "evidence_id": "E51",
+      "paper_id": "W4411506008",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E52",
+      "paper_id": "W4411506008",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E53",
+      "paper_id": "W4411506008",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E54",
+      "paper_id": "W4411506008",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E55",
+      "paper_id": "W7131100690",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E56",
+      "paper_id": "W7131100690",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "L’étude a calculé la balanced accuracy, la précision et le F1-score.",
+      "quote": "balanced_accuracy_score(), precision_score() and f1_score() [36].",
+      "chunk_id": "W7131100690_p21_c2",
+      "page": 21
+    },
+    {
+      "evidence_id": "E57",
+      "paper_id": "W7131100690",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "LangChain Python est le framework utilisé pour les workflows de screening.",
+      "quote": "workflows using the LangChain Python framework",
+      "chunk_id": "W7131100690_p8_c1",
+      "page": 8
+    },
+    {
+      "evidence_id": "E58",
+      "paper_id": "W7131100690",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "100 résumés synthétiques.",
+      "quote": "This yielded 100 synthetic abstracts",
+      "chunk_id": "W7131100690_p15_c1",
+      "page": 15
+    },
+    {
+      "evidence_id": "E59",
+      "paper_id": "W7131100690",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "La température a été réglée à 0 lorsque le modèle acceptait ce paramètre.",
+      "quote": "we set temperature = 0 for all models where available.",
+      "chunk_id": "W7131100690_p24_c1",
+      "page": 24
+    },
+    {
+      "evidence_id": "E60",
+      "paper_id": "W7131100690",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "La sensibilité groupée était de 96,4 % (IC à 95 % : 94,8–97,6 %).",
+      "quote": "a pooled sensitivity of 96.4% (95% CI: 94.8%–97.6%)",
+      "chunk_id": "W7131100690_p3_c1",
+      "page": 3
+    },
+    {
+      "evidence_id": "E61",
+      "paper_id": "W7131100690",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Les auteurs ont observé que des faux négatifs subsistaient dans leur évaluation.",
+      "quote": "inspection of the remaining false negatives",
+      "chunk_id": "W7131100690_p39_c1",
+      "page": 39
+    },
+    {
+      "evidence_id": "E62",
+      "paper_id": "W7131100690",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "L’étude a calculé la balanced accuracy, la précision et le F1-score.",
+      "quote": "balanced_accuracy_score(), precision_score() and f1_score() [36].",
+      "chunk_id": "W7131100690_p21_c2",
+      "page": 21
+    },
+    {
+      "evidence_id": "E63",
+      "paper_id": "W7131100690",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "LangChain Python est le framework utilisé pour les workflows de screening.",
+      "quote": "workflows using the LangChain Python framework",
+      "chunk_id": "W7131100690_p8_c1",
+      "page": 8
+    },
+    {
+      "evidence_id": "E64",
+      "paper_id": "W7131100690",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "100 résumés synthétiques.",
+      "quote": "This yielded 100 synthetic abstracts",
+      "chunk_id": "W7131100690_p15_c1",
+      "page": 15
+    },
+    {
+      "evidence_id": "E65",
+      "paper_id": "W7131100690",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "Les auteurs ont observé que des faux négatifs subsistaient dans leur évaluation.",
+      "quote": "inspection of the remaining false negatives",
+      "chunk_id": "W7131100690_p39_c1",
+      "page": 39
+    },
+    {
+      "evidence_id": "E66",
+      "paper_id": "W7131100690",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "La sensibilité groupée était de 96,4 % (IC à 95 % : 94,8–97,6 %).",
+      "quote": "a pooled sensitivity of 96.4% (95% CI: 94.8%–97.6%)",
+      "chunk_id": "W7131100690_p3_c1",
+      "page": 3
+    },
+    {
+      "evidence_id": "E67",
+      "paper_id": "W7131100690",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Les auteurs identifient le raisonnement de sortie comme un élément de conception du workflow.",
+      "quote": "Workflow design, including output reasoning",
+      "chunk_id": "W7131100690_p59_c1",
+      "page": 59
+    },
+    {
+      "evidence_id": "E68",
+      "paper_id": "W7131100690",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Les auteurs identifient le raisonnement de sortie comme un élément de conception du workflow.",
+      "quote": "Workflow design, including output reasoning",
+      "chunk_id": "W7131100690_p59_c1",
+      "page": 59
+    },
+    {
+      "evidence_id": "E69",
+      "paper_id": "W7131100690",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "LangChain Python est le framework utilisé pour les workflows de screening.",
+      "quote": "workflows using the LangChain Python framework",
+      "chunk_id": "W7131100690_p8_c1",
+      "page": 8
+    },
+    {
+      "evidence_id": "E70",
+      "paper_id": "W7131100690",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "100 résumés synthétiques.",
+      "quote": "This yielded 100 synthetic abstracts",
+      "chunk_id": "W7131100690_p15_c1",
+      "page": 15
+    },
+    {
+      "evidence_id": "E71",
+      "paper_id": "W7131100690",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "La température a été réglée à 0 lorsque le modèle acceptait ce paramètre.",
+      "quote": "we set temperature = 0 for all models where available.",
+      "chunk_id": "W7131100690_p24_c1",
+      "page": 24
+    },
+    {
+      "evidence_id": "E72",
+      "paper_id": "W7131100690",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "La sensibilité groupée était de 96,4 % (IC à 95 % : 94,8–97,6 %).",
+      "quote": "a pooled sensitivity of 96.4% (95% CI: 94.8%–97.6%)",
+      "chunk_id": "W7131100690_p3_c1",
+      "page": 3
+    },
+    {
+      "evidence_id": "E73",
+      "paper_id": "W7141008388",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Étude exploratoire de l'effet du fine-tuning d'un LLM sur la performance et la cohérence du screening des titres et résumés d'une revue systématique.",
+      "quote": "this study we explored the extent to which fine-tuning a LLM could improve its performance and consistency in screening titles and abstracts for a specific systematic review.",
+      "chunk_id": "W7141008388_p9_c3",
+      "page": 9
+    },
+    {
+      "evidence_id": "E74",
+      "paper_id": "W7141008388",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "80.79% d'exactitude globale, 99.96% de précision, 86.38% de rappel et 92.67% de F1 pour la classe Exclude.",
+      "quote": "80.79%. Per-class results show that the majority class dominates aggregate performance Exclude class, which achieves 99.96% precision, 86.38% recall, and 92.67% F1 (Table 4).",
+      "chunk_id": "W7141008388_p9_c1",
+      "page": 9
+    },
+    {
+      "evidence_id": "E75",
+      "paper_id": "W7141008388",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Fine-tuning d'un LLM de 1,2 milliard de paramètres pour le dépistage d'études systématiques.",
+      "quote": "We fine-tune a small 1.2 billion parameter open-weight LLM specifically for study screening in the context of a systematic review in which humans rated more than 8500 titles and abstracts for potential inclusion.",
+      "chunk_id": "W7141008388_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E76",
+      "paper_id": "W7141008388",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "8 694 études, titres et résumés, domaine de l'éducation en informatique de premier cycle, influence des technologies d'IA générative.",
+      "quote": "The dataset consisted of the titles and abstracts from 8,694 studies that were located as part of a systematic review on the influence of generative artificial intelligence technologies in undergraduate computer science education.",
+      "chunk_id": "W7141008388_p3_c1",
+      "page": 3
+    },
+    {
+      "evidence_id": "E77",
+      "paper_id": "W7141008388",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Optimiseur AdamW (8-bit)",
+      "quote": "Optimizer AdamW (8-bit) Reduces optimizer-state memory while preserving AdamW behavior [17].",
+      "chunk_id": "W7141008388_p4_c1",
+      "page": 4
+    },
+    {
+      "evidence_id": "E78",
+      "paper_id": "W7141008388",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "80.79% d'exactitude globale, 99.96% de précision, 86.38% de rappel et 92.67% de F1 pour la classe Exclude.",
+      "quote": "80.79%. Per-class results show that the majority class dominates aggregate performance Exclude class, which achieves 99.96% precision, 86.38% recall, and 92.67% F1 (Table 4).",
+      "chunk_id": "W7141008388_p9_c1",
+      "page": 9
+    },
+    {
+      "evidence_id": "E79",
+      "paper_id": "W7141008388",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Limite liée au choix du modèle LLM à fine-tuner.",
+      "quote": "The selection of which LLM to fine-tune is not a trivial task.",
+      "chunk_id": "W7141008388_p12_c2",
+      "page": 12
+    },
+    {
+      "evidence_id": "E80",
+      "paper_id": "W7141008388",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "80.79% d'exactitude globale, 99.96% de précision, 86.38% de rappel et 92.67% de F1 pour la classe Exclude.",
+      "quote": "80.79%. Per-class results show that the majority class dominates aggregate performance Exclude class, which achieves 99.96% precision, 86.38% recall, and 92.67% F1 (Table 4).",
+      "chunk_id": "W7141008388_p9_c1",
+      "page": 9
+    },
+    {
+      "evidence_id": "E81",
+      "paper_id": "W7141008388",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Fine-tuning d'un LLM de 1,2 milliard de paramètres pour le dépistage d'études systématiques.",
+      "quote": "We fine-tune a small 1.2 billion parameter open-weight LLM specifically for study screening in the context of a systematic review in which humans rated more than 8500 titles and abstracts for potential inclusion.",
+      "chunk_id": "W7141008388_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E82",
+      "paper_id": "W7141008388",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "8 694 études, titres et résumés, domaine de l'éducation en informatique de premier cycle, influence des technologies d'IA générative.",
+      "quote": "The dataset consisted of the titles and abstracts from 8,694 studies that were located as part of a systematic review on the influence of generative artificial intelligence technologies in undergraduate computer science education.",
+      "chunk_id": "W7141008388_p3_c1",
+      "page": 3
+    },
+    {
+      "evidence_id": "E83",
+      "paper_id": "W7141008388",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "Limite liée au choix du modèle LLM à fine-tuner.",
+      "quote": "The selection of which LLM to fine-tune is not a trivial task.",
+      "chunk_id": "W7141008388_p12_c2",
+      "page": 12
+    },
+    {
+      "evidence_id": "E84",
+      "paper_id": "W7141008388",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "80.79% d'exactitude globale, 99.96% de précision, 86.38% de rappel et 92.67% de F1 pour la classe Exclude.",
+      "quote": "80.79%. Per-class results show that the majority class dominates aggregate performance Exclude class, which achieves 99.96% precision, 86.38% recall, and 92.67% F1 (Table 4).",
+      "chunk_id": "W7141008388_p9_c1",
+      "page": 9
+    },
+    {
+      "evidence_id": "E85",
+      "paper_id": "W7141008388",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Les auteurs soulignent que deux humains comme screener principal est la pratique recommandée, mais qu’elle est longue et coûteuse.",
+      "quote": "Having two humans screen titles and abstracts is recommended best practice from major organizations like the Campbell Collaboration [27] and Cochrane [28], but it is inherently time consuming and therefore expensive.",
+      "chunk_id": "W7141008388_p11_c2",
+      "page": 11
+    },
+    {
+      "evidence_id": "E86",
+      "paper_id": "W7141008388",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Les auteurs soulignent que deux humains comme screener principal est la pratique recommandée, mais qu’elle est longue et coûteuse.",
+      "quote": "Having two humans screen titles and abstracts is recommended best practice from major organizations like the Campbell Collaboration [27] and Cochrane [28], but it is inherently time consuming and therefore expensive.",
+      "chunk_id": "W7141008388_p11_c2",
+      "page": 11
+    },
+    {
+      "evidence_id": "E87",
+      "paper_id": "W7141008388",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Fine-tuning d'un LLM de 1,2 milliard de paramètres pour le dépistage d'études systématiques.",
+      "quote": "We fine-tune a small 1.2 billion parameter open-weight LLM specifically for study screening in the context of a systematic review in which humans rated more than 8500 titles and abstracts for potential inclusion.",
+      "chunk_id": "W7141008388_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E88",
+      "paper_id": "W7141008388",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "8 694 études, titres et résumés, domaine de l'éducation en informatique de premier cycle, influence des technologies d'IA générative.",
+      "quote": "The dataset consisted of the titles and abstracts from 8,694 studies that were located as part of a systematic review on the influence of generative artificial intelligence technologies in undergraduate computer science education.",
+      "chunk_id": "W7141008388_p3_c1",
+      "page": 3
+    },
+    {
+      "evidence_id": "E89",
+      "paper_id": "W7141008388",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Optimiseur AdamW (8-bit)",
+      "quote": "Optimizer AdamW (8-bit) Reduces optimizer-state memory while preserving AdamW behavior [17].",
+      "chunk_id": "W7141008388_p4_c1",
+      "page": 4
+    },
+    {
+      "evidence_id": "E90",
+      "paper_id": "W7141008388",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "80.79% d'exactitude globale, 99.96% de précision, 86.38% de rappel et 92.67% de F1 pour la classe Exclude.",
+      "quote": "80.79%. Per-class results show that the majority class dominates aggregate performance Exclude class, which achieves 99.96% precision, 86.38% recall, and 92.67% F1 (Table 4).",
+      "chunk_id": "W7141008388_p9_c1",
+      "page": 9
+    },
+    {
+      "evidence_id": "E91",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Étude expérimentale évaluant l’instruction-tuning de LLaMA et Guanaco pour le screening des résumés de revues médicales, avec comparaison à ChatGPT et à des approches traditionnelles.",
+      "quote": "We explore how Large Language Models (LLMs) can support and be trained to perform literature screening when provided with a detailed set of selection criteria. Specifically, we instruction tune LLaMA and Guanaco models to perform abstract screening for medical systematic reviews. Our best model, Bio-SIEVE, outperforms both ChatGPT and trained traditional approaches, and generalises better across medical domains.",
+      "chunk_id": "arxiv-2308-06610_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E92",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Guanaco7B (Single) 0.82, ChatGPT 0.6",
+      "quote": "Our best performing model, Guanaco7B (Single), achieved 0.82 accuracy on the Test Set. By comparison, ChatGPT achieved 0.6 accuracy.",
+      "chunk_id": "arxiv-2308-06610_p5_c5",
+      "page": 5
+    },
+    {
+      "evidence_id": "E93",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "8 epochs de formation, sélection du meilleur modèle sur l’ensemble safety-first.",
+      "quote": "Each model was trained for 8 epochs and the best model on the safety-first set was selected for comparison.",
+      "chunk_id": "arxiv-2308-06610_p5_c2",
+      "page": 5
+    },
+    {
+      "evidence_id": "E94",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "Instruct Cochrane dataset.",
+      "quote": "Table 1: Number of samples in each split of the Instruct Cochrane dataset.",
+      "chunk_id": "arxiv-2308-06610_p4_c1",
+      "page": 4
+    },
+    {
+      "evidence_id": "E95",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Afin de maintenir la cohérence avec Guanaco (Dettmers et al. 2023), nous fixons les hyperparamètres lors du fine‑tuning QLora : quantification double 4‑bit vers le datatype NF‑4, dropout LoRA de 0,1, alpha LoRA de 16, rang LoRA de 64, adaptateurs LoRA sur toutes les couches mais sans biais et un taux d’apprentissage de 2e‑4 sans warmup ni décroissance du taux d’apprentissage.",
+      "quote": "In order to maintain consistency with Guanaco (Dettmers et al. 2023), we fix the hyperparameters during QLora finetuning: 4-bit double quantisation to the NF-4 datatype, 0.1 LoRA dropout, LoRA alpha of 16, LoRA rank 64, LoRA adapters on all layers but without biases and a learning rate of 2e-4 with no warmup or learning rate decay.",
+      "chunk_id": "arxiv-2308-06610_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E96",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Guanaco7B (Single) 0.82, ChatGPT 0.6",
+      "quote": "Our best performing model, Guanaco7B (Single), achieved 0.82 accuracy on the Test Set. By comparison, ChatGPT achieved 0.6 accuracy.",
+      "chunk_id": "arxiv-2308-06610_p5_c5",
+      "page": 5
+    },
+    {
+      "evidence_id": "E97",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Limitation : les raisons d'exclusion générées par Bio-SIEVE-Multi sont moins bonnes que celles de ChatGPT.",
+      "quote": "Namely, that the exclusion reasons generated by our Bio-SIEVE-Multi variants were outperformed by ChatGPT.",
+      "chunk_id": "arxiv-2308-06610_p7_c4",
+      "page": 7
+    },
+    {
+      "evidence_id": "E98",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Guanaco7B (Single) 0.82, ChatGPT 0.6",
+      "quote": "Our best performing model, Guanaco7B (Single), achieved 0.82 accuracy on the Test Set. By comparison, ChatGPT achieved 0.6 accuracy.",
+      "chunk_id": "arxiv-2308-06610_p5_c5",
+      "page": 5
+    },
+    {
+      "evidence_id": "E99",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "8 epochs de formation, sélection du meilleur modèle sur l’ensemble safety-first.",
+      "quote": "Each model was trained for 8 epochs and the best model on the safety-first set was selected for comparison.",
+      "chunk_id": "arxiv-2308-06610_p5_c2",
+      "page": 5
+    },
+    {
+      "evidence_id": "E100",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "Instruct Cochrane dataset.",
+      "quote": "Table 1: Number of samples in each split of the Instruct Cochrane dataset.",
+      "chunk_id": "arxiv-2308-06610_p4_c1",
+      "page": 4
+    },
+    {
+      "evidence_id": "E101",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "Limitation : les raisons d'exclusion générées par Bio-SIEVE-Multi sont moins bonnes que celles de ChatGPT.",
+      "quote": "Namely, that the exclusion reasons generated by our Bio-SIEVE-Multi variants were outperformed by ChatGPT.",
+      "chunk_id": "arxiv-2308-06610_p7_c4",
+      "page": 7
+    },
+    {
+      "evidence_id": "E102",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Guanaco7B (Single) 0.82, ChatGPT 0.6",
+      "quote": "Our best performing model, Guanaco7B (Single), achieved 0.82 accuracy on the Test Set. By comparison, ChatGPT achieved 0.6 accuracy.",
+      "chunk_id": "arxiv-2308-06610_p5_c5",
+      "page": 5
+    },
+    {
+      "evidence_id": "E103",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Fine‑tuning de Bio‑BERT‑MSM sur les résumés, puis utilisation d’un pipeline de classification zéro‑shot avec les objectifs et critères de sélection via Huggingface.",
+      "quote": "For Bio-BERT-MSM, only the abstract was provided when fine-tuning. However, when evaluating zero-shot performance the review’s objectives and selection criteria were also provided utilising the Huggingface Zero-shot Classification Pipeline as in Moreno-Garcia et al. (2023).",
+      "chunk_id": "arxiv-2308-06610_p5_c4",
+      "page": 5
+    },
+    {
+      "evidence_id": "E104",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Fine‑tuning de Bio‑BERT‑MSM sur les résumés, puis utilisation d’un pipeline de classification zéro‑shot avec les objectifs et critères de sélection via Huggingface.",
+      "quote": "For Bio-BERT-MSM, only the abstract was provided when fine-tuning. However, when evaluating zero-shot performance the review’s objectives and selection criteria were also provided utilising the Huggingface Zero-shot Classification Pipeline as in Moreno-Garcia et al. (2023).",
+      "chunk_id": "arxiv-2308-06610_p5_c4",
+      "page": 5
+    },
+    {
+      "evidence_id": "E105",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "8 epochs de formation, sélection du meilleur modèle sur l’ensemble safety-first.",
+      "quote": "Each model was trained for 8 epochs and the best model on the safety-first set was selected for comparison.",
+      "chunk_id": "arxiv-2308-06610_p5_c2",
+      "page": 5
+    },
+    {
+      "evidence_id": "E106",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "Instruct Cochrane dataset.",
+      "quote": "Table 1: Number of samples in each split of the Instruct Cochrane dataset.",
+      "chunk_id": "arxiv-2308-06610_p4_c1",
+      "page": 4
+    },
+    {
+      "evidence_id": "E107",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Afin de maintenir la cohérence avec Guanaco (Dettmers et al. 2023), nous fixons les hyperparamètres lors du fine‑tuning QLora : quantification double 4‑bit vers le datatype NF‑4, dropout LoRA de 0,1, alpha LoRA de 16, rang LoRA de 64, adaptateurs LoRA sur toutes les couches mais sans biais et un taux d’apprentissage de 2e‑4 sans warmup ni décroissance du taux d’apprentissage.",
+      "quote": "In order to maintain consistency with Guanaco (Dettmers et al. 2023), we fix the hyperparameters during QLora finetuning: 4-bit double quantisation to the NF-4 datatype, 0.1 LoRA dropout, LoRA alpha of 16, LoRA rank 64, LoRA adapters on all layers but without biases and a learning rate of 2e-4 with no warmup or learning rate decay.",
+      "chunk_id": "arxiv-2308-06610_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E108",
+      "paper_id": "arxiv-2308-06610",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Guanaco7B (Single) 0.82, ChatGPT 0.6",
+      "quote": "Our best performing model, Guanaco7B (Single), achieved 0.82 accuracy on the Test Set. By comparison, ChatGPT achieved 0.6 accuracy.",
+      "chunk_id": "arxiv-2308-06610_p5_c5",
+      "page": 5
+    },
+    {
+      "evidence_id": "E109",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "étude comparative expérimentale",
+      "quote": "In our experiments we will ensemble the two most zero-shot effective LLMs and the BERT-based method we use as a comparative baseline.",
+      "chunk_id": "arxiv-2401-06320_p4_c4",
+      "page": 4
+    },
+    {
+      "evidence_id": "E110",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "70% des sujets ont atteint un rappel parfait, contre seulement 50% avec l'autre méthode de calibration.",
+      "quote": "70% of topics achieved perfect recall, compared to only 50% using the other calibration method.",
+      "chunk_id": "arxiv-2401-06320_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E111",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Évaluation de l'efficacité de huit LLMs et d'une technique de calibration utilisant un seuil de rappel prédéfini pour l'inclusion des publications.",
+      "quote": "We evaluate the effectiveness of eight different LLMs and investigate a calibration technique that uses a predefined recall threshold to determine whether a publication should be included in a systematic review.",
+      "chunk_id": "arxiv-2401-06320_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E112",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "39 sujets de revue et plus de 50 000 documents candidats.",
+      "quote": "The Seed Collection dataset consists of 39 review topics and over 50,000 candidate documents [52].6",
+      "chunk_id": "arxiv-2401-06320_p6_c2",
+      "page": 6
+    },
+    {
+      "evidence_id": "E113",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Tous les modèles de l’expérience ont été configurés avec une limite maximale de 2048 tokens.",
+      "quote": "In our experiments, all employed models were configured to have a maximum token limit of 2048.",
+      "chunk_id": "arxiv-2401-06320_p6_c1",
+      "page": 6
+    },
+    {
+      "evidence_id": "E114",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "70% des sujets ont atteint un rappel parfait, contre seulement 50% avec l'autre méthode de calibration.",
+      "quote": "70% of topics achieved perfect recall, compared to only 50% using the other calibration method.",
+      "chunk_id": "arxiv-2401-06320_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E115",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E116",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "70% des sujets ont atteint un rappel parfait, contre seulement 50% avec l'autre méthode de calibration.",
+      "quote": "70% of topics achieved perfect recall, compared to only 50% using the other calibration method.",
+      "chunk_id": "arxiv-2401-06320_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E117",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Évaluation de l'efficacité de huit LLMs et d'une technique de calibration utilisant un seuil de rappel prédéfini pour l'inclusion des publications.",
+      "quote": "We evaluate the effectiveness of eight different LLMs and investigate a calibration technique that uses a predefined recall threshold to determine whether a publication should be included in a systematic review.",
+      "chunk_id": "arxiv-2401-06320_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E118",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "39 sujets de revue et plus de 50 000 documents candidats.",
+      "quote": "The Seed Collection dataset consists of 39 review topics and over 50,000 candidate documents [52].6",
+      "chunk_id": "arxiv-2401-06320_p6_c2",
+      "page": 6
+    },
+    {
+      "evidence_id": "E119",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E120",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "70% des sujets ont atteint un rappel parfait, contre seulement 50% avec l'autre méthode de calibration.",
+      "quote": "70% of topics achieved perfect recall, compared to only 50% using the other calibration method.",
+      "chunk_id": "arxiv-2401-06320_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E121",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Calibrer les modèles et les assembler améliore les performances et atteint les objectifs de rappel, ce qui est recommandé pour l’intégration pratique.",
+      "quote": "The calibrated setting of our method with ensembling achieves the best result overall and approaches the predefined recall target for the test topics, which indicates practical use.",
+      "chunk_id": "arxiv-2401-06320_p2_c3",
+      "page": 2
+    },
+    {
+      "evidence_id": "E122",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Calibrer les modèles et les assembler améliore les performances et atteint les objectifs de rappel, ce qui est recommandé pour l’intégration pratique.",
+      "quote": "The calibrated setting of our method with ensembling achieves the best result overall and approaches the predefined recall target for the test topics, which indicates practical use.",
+      "chunk_id": "arxiv-2401-06320_p2_c3",
+      "page": 2
+    },
+    {
+      "evidence_id": "E123",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Évaluation de l'efficacité de huit LLMs et d'une technique de calibration utilisant un seuil de rappel prédéfini pour l'inclusion des publications.",
+      "quote": "We evaluate the effectiveness of eight different LLMs and investigate a calibration technique that uses a predefined recall threshold to determine whether a publication should be included in a systematic review.",
+      "chunk_id": "arxiv-2401-06320_p1_c1",
+      "page": 1
+    },
+    {
+      "evidence_id": "E124",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "39 sujets de revue et plus de 50 000 documents candidats.",
+      "quote": "The Seed Collection dataset consists of 39 review topics and over 50,000 candidate documents [52].6",
+      "chunk_id": "arxiv-2401-06320_p6_c2",
+      "page": 6
+    },
+    {
+      "evidence_id": "E125",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Tous les modèles de l’expérience ont été configurés avec une limite maximale de 2048 tokens.",
+      "quote": "In our experiments, all employed models were configured to have a maximum token limit of 2048.",
+      "chunk_id": "arxiv-2401-06320_p6_c1",
+      "page": 6
+    },
+    {
+      "evidence_id": "E126",
+      "paper_id": "arxiv-2401-06320",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "70% des sujets ont atteint un rappel parfait, contre seulement 50% avec l'autre méthode de calibration.",
+      "quote": "70% of topics achieved perfect recall, compared to only 50% using the other calibration method.",
+      "chunk_id": "arxiv-2401-06320_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E127",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E128",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "quote": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "chunk_id": "arxiv-2501-05468_p13_c1",
+      "page": 13
+    },
+    {
+      "evidence_id": "E129",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Utilisation d'un agent de revue senior utilisant GPT-4O pour intervenir en cas de désaccord.",
+      "quote": "A senior reviewer agent, utilizing OpenAI's GPT-4O, intervenes only in cases of disagreement between the junior reviewers to make final inclusion decisions.",
+      "chunk_id": "arxiv-2501-05468_p12_c3",
+      "page": 12
+    },
+    {
+      "evidence_id": "E130",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "dataset créé en interrogeant PubMed pour des articles de rapport de cas sur les complications des vaccins COVID-19",
+      "quote": "Figure 3. (A) A review workflow for screening titles and abstracts from a dataset created by querying PubMed for case report articles on complications of COVID-19 vaccines.",
+      "chunk_id": "arxiv-2501-05468_p8_c1",
+      "page": 8
+    },
+    {
+      "evidence_id": "E131",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "La température est fixée à 0,1.",
+      "quote": "model_args={\"temperature\": 0.1}",
+      "chunk_id": "arxiv-2501-05468_p27_c1",
+      "page": 27
+    },
+    {
+      "evidence_id": "E132",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "quote": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "chunk_id": "arxiv-2501-05468_p13_c1",
+      "page": 13
+    },
+    {
+      "evidence_id": "E133",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E134",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "quote": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "chunk_id": "arxiv-2501-05468_p13_c1",
+      "page": 13
+    },
+    {
+      "evidence_id": "E135",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Utilisation d'un agent de revue senior utilisant GPT-4O pour intervenir en cas de désaccord.",
+      "quote": "A senior reviewer agent, utilizing OpenAI's GPT-4O, intervenes only in cases of disagreement between the junior reviewers to make final inclusion decisions.",
+      "chunk_id": "arxiv-2501-05468_p12_c3",
+      "page": 12
+    },
+    {
+      "evidence_id": "E136",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "dataset créé en interrogeant PubMed pour des articles de rapport de cas sur les complications des vaccins COVID-19",
+      "quote": "Figure 3. (A) A review workflow for screening titles and abstracts from a dataset created by querying PubMed for case report articles on complications of COVID-19 vaccines.",
+      "chunk_id": "arxiv-2501-05468_p8_c1",
+      "page": 8
+    },
+    {
+      "evidence_id": "E137",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E138",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "quote": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "chunk_id": "arxiv-2501-05468_p13_c1",
+      "page": 13
+    },
+    {
+      "evidence_id": "E139",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Configurer les agents initiaux pour être très sensibles afin d'exclure le maximum d'articles non pertinents.",
+      "quote": "One effective approach is to configure your initial reviewer agents to be highly sensitive, aiming to exclude as many irrelevant items as possible.",
+      "chunk_id": "arxiv-2501-05468_p20_c2",
+      "page": 20
+    },
+    {
+      "evidence_id": "E140",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Configurer les agents initiaux pour être très sensibles afin d'exclure le maximum d'articles non pertinents.",
+      "quote": "One effective approach is to configure your initial reviewer agents to be highly sensitive, aiming to exclude as many irrelevant items as possible.",
+      "chunk_id": "arxiv-2501-05468_p20_c2",
+      "page": 20
+    },
+    {
+      "evidence_id": "E141",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Utilisation d'un agent de revue senior utilisant GPT-4O pour intervenir en cas de désaccord.",
+      "quote": "A senior reviewer agent, utilizing OpenAI's GPT-4O, intervenes only in cases of disagreement between the junior reviewers to make final inclusion decisions.",
+      "chunk_id": "arxiv-2501-05468_p12_c3",
+      "page": 12
+    },
+    {
+      "evidence_id": "E142",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "dataset créé en interrogeant PubMed pour des articles de rapport de cas sur les complications des vaccins COVID-19",
+      "quote": "Figure 3. (A) A review workflow for screening titles and abstracts from a dataset created by querying PubMed for case report articles on complications of COVID-19 vaccines.",
+      "chunk_id": "arxiv-2501-05468_p8_c1",
+      "page": 8
+    },
+    {
+      "evidence_id": "E143",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "La température est fixée à 0,1.",
+      "quote": "model_args={\"temperature\": 0.1}",
+      "chunk_id": "arxiv-2501-05468_p27_c1",
+      "page": 27
+    },
+    {
+      "evidence_id": "E144",
+      "paper_id": "arxiv-2501-05468",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "quote": "Accuracy=0.63, Recall=1.0, Precision=0.05",
+      "chunk_id": "arxiv-2501-05468_p13_c1",
+      "page": 13
+    },
+    {
+      "evidence_id": "E145",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "étude méthodologique évaluant une approche de screening à deux étapes avec prompts dynamiques et triage basé sur la confiance.",
+      "quote": "first stage performs initial screening using a low-cost LLM guided by dynamically constructed few-shot prompts and provides confidence scores; the second stage re-evaluates low-confidence instances using a high-performance LLM.",
+      "chunk_id": "arxiv-2512-11261_p4_c2",
+      "page": 4
+    },
+    {
+      "evidence_id": "E146",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "DFS a obtenu des scores F1 supérieurs dans la tâche de filtrage titre et résumé sur les dix revues systématiques, par rapport aux méthodes Zero-Shot, Chain-of-Thought et Few-Shot.",
+      "quote": "DFS achieved higher F1 scores in the title and abstract screening task across all ten systematic reviews compared to Zero-Shot, Chain-of-Thought, and Few-Shot methods.",
+      "chunk_id": "arxiv-2512-11261_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E147",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Phi-3.5-mini, MediPhi, Gemma3-4B, Med-Gemma-4B, Med-Gemma-27B",
+      "quote": "To provide a more comprehensive comparative analysis, we further evaluated several representative open-weight general and medical-specific LLMs under the zero-shot setting, including Phi-3.5-mini [33], MediPhi [34], Gemma3-4B [35], Med-Gemma-4B [36], and Med-Gemma-27B [36].",
+      "chunk_id": "arxiv-2512-11261_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E148",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "CLEF 2019 dataset, 31 systematic reviews",
+      "quote": "We utilized the CLEF 2019 dataset, which includes 31 systematic reviews covering diagnosis, intervention, and prognosis, each providing PMIDs of all studies retrieved [14].",
+      "chunk_id": "arxiv-2512-11261_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E149",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Prompt de screening d'abstracts pour revue systématique",
+      "quote": "You are a reviewer conducting abstract screening for a systematic review. Your task is to determine whether the given title and abstract should be included or excluded based on the provided criteria.",
+      "chunk_id": "arxiv-2512-11261_p19_c1",
+      "page": 19
+    },
+    {
+      "evidence_id": "E150",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "DFS a obtenu des scores F1 supérieurs dans la tâche de filtrage titre et résumé sur les dix revues systématiques, par rapport aux méthodes Zero-Shot, Chain-of-Thought et Few-Shot.",
+      "quote": "DFS achieved higher F1 scores in the title and abstract screening task across all ten systematic reviews compared to Zero-Shot, Chain-of-Thought, and Few-Shot methods.",
+      "chunk_id": "arxiv-2512-11261_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E151",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "L’accès aux données et les coûts ont limité l’échelle de l’étude; des faux négatifs subsistaient, la revue humaine restait nécessaire et aucune évaluation human-in-the-loop n’avait été menée.",
+      "quote": "First, due to data access constraints and computational costs, the scale of this study was relatively limited; evaluating the approach on larger-scale datasets would help further validate its robustness. Second, although the approach improved performance, false negatives still occurred. Therefore, human review remains necessary in high-stakes settings, and the approach should be seen as an assistive tool rather than a complete replacement for expert judgment. Additionally, this study has not yet conducted human-in-the-loop evaluations",
+      "chunk_id": "arxiv-2512-11261_p13_c2",
+      "page": 13
+    },
+    {
+      "evidence_id": "E152",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "DFS a obtenu des scores F1 supérieurs dans la tâche de filtrage titre et résumé sur les dix revues systématiques, par rapport aux méthodes Zero-Shot, Chain-of-Thought et Few-Shot.",
+      "quote": "DFS achieved higher F1 scores in the title and abstract screening task across all ten systematic reviews compared to Zero-Shot, Chain-of-Thought, and Few-Shot methods.",
+      "chunk_id": "arxiv-2512-11261_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E153",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Phi-3.5-mini, MediPhi, Gemma3-4B, Med-Gemma-4B, Med-Gemma-27B",
+      "quote": "To provide a more comprehensive comparative analysis, we further evaluated several representative open-weight general and medical-specific LLMs under the zero-shot setting, including Phi-3.5-mini [33], MediPhi [34], Gemma3-4B [35], Med-Gemma-4B [36], and Med-Gemma-27B [36].",
+      "chunk_id": "arxiv-2512-11261_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E154",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "CLEF 2019 dataset, 31 systematic reviews",
+      "quote": "We utilized the CLEF 2019 dataset, which includes 31 systematic reviews covering diagnosis, intervention, and prognosis, each providing PMIDs of all studies retrieved [14].",
+      "chunk_id": "arxiv-2512-11261_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E155",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "L’accès aux données et les coûts ont limité l’échelle de l’étude; des faux négatifs subsistaient, la revue humaine restait nécessaire et aucune évaluation human-in-the-loop n’avait été menée.",
+      "quote": "First, due to data access constraints and computational costs, the scale of this study was relatively limited; evaluating the approach on larger-scale datasets would help further validate its robustness. Second, although the approach improved performance, false negatives still occurred. Therefore, human review remains necessary in high-stakes settings, and the approach should be seen as an assistive tool rather than a complete replacement for expert judgment. Additionally, this study has not yet conducted human-in-the-loop evaluations",
+      "chunk_id": "arxiv-2512-11261_p13_c2",
+      "page": 13
+    },
+    {
+      "evidence_id": "E156",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "DFS a obtenu des scores F1 supérieurs dans la tâche de filtrage titre et résumé sur les dix revues systématiques, par rapport aux méthodes Zero-Shot, Chain-of-Thought et Few-Shot.",
+      "quote": "DFS achieved higher F1 scores in the title and abstract screening task across all ten systematic reviews compared to Zero-Shot, Chain-of-Thought, and Few-Shot methods.",
+      "chunk_id": "arxiv-2512-11261_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E157",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Utilisation d'un screening en deux étapes : d'abord GPT-4.1-mini, puis GPT-4.1 pour les cas à faible confiance.",
+      "quote": "In the DFSL approach, all titles and abstracts were first screened initially by the low-cost GPT-4.1-mini; for studies with confidence scores below 0.9, they proceeded to the second stage for re-evaluation by the higher-performance GPT-4.1.",
+      "chunk_id": "arxiv-2512-11261_p11_c2",
+      "page": 11
+    },
+    {
+      "evidence_id": "E158",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Utilisation d'un screening en deux étapes : d'abord GPT-4.1-mini, puis GPT-4.1 pour les cas à faible confiance.",
+      "quote": "In the DFSL approach, all titles and abstracts were first screened initially by the low-cost GPT-4.1-mini; for studies with confidence scores below 0.9, they proceeded to the second stage for re-evaluation by the higher-performance GPT-4.1.",
+      "chunk_id": "arxiv-2512-11261_p11_c2",
+      "page": 11
+    },
+    {
+      "evidence_id": "E159",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Phi-3.5-mini, MediPhi, Gemma3-4B, Med-Gemma-4B, Med-Gemma-27B",
+      "quote": "To provide a more comprehensive comparative analysis, we further evaluated several representative open-weight general and medical-specific LLMs under the zero-shot setting, including Phi-3.5-mini [33], MediPhi [34], Gemma3-4B [35], Med-Gemma-4B [36], and Med-Gemma-27B [36].",
+      "chunk_id": "arxiv-2512-11261_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E160",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "CLEF 2019 dataset, 31 systematic reviews",
+      "quote": "We utilized the CLEF 2019 dataset, which includes 31 systematic reviews covering diagnosis, intervention, and prognosis, each providing PMIDs of all studies retrieved [14].",
+      "chunk_id": "arxiv-2512-11261_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E161",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Prompt de screening d'abstracts pour revue systématique",
+      "quote": "You are a reviewer conducting abstract screening for a systematic review. Your task is to determine whether the given title and abstract should be included or excluded based on the provided criteria.",
+      "chunk_id": "arxiv-2512-11261_p19_c1",
+      "page": 19
+    },
+    {
+      "evidence_id": "E162",
+      "paper_id": "arxiv-2512-11261",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "DFS a obtenu des scores F1 supérieurs dans la tâche de filtrage titre et résumé sur les dix revues systématiques, par rapport aux méthodes Zero-Shot, Chain-of-Thought et Few-Shot.",
+      "quote": "DFS achieved higher F1 scores in the title and abstract screening task across all ten systematic reviews compared to Zero-Shot, Chain-of-Thought, and Few-Shot methods.",
+      "chunk_id": "arxiv-2512-11261_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E163",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "expérience de validation",
+      "quote": "Appendix C. Validation configuration and GEPA budget ablation This appendix reports the validation details that support the concise Method validation section, so readers can reproduce the experiment without turning the main article into a benchmark-style results report.",
+      "chunk_id": "arxiv-2605-06937_p25_c3",
+      "page": 25
+    },
+    {
+      "evidence_id": "E164",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Exactitude 0,788 ± 0,004, F1 0,840 ± 0,004, rappel 0,896 ± 0,006, précision 0,791 ± 0,003 pour la classe inclure.",
+      "quote": "The structured baseline achieved accuracy 0.788 ± 0.004 and F1 = 0.840 ± 0.004, with recall 0.896 ± 0.006 and precision 0.791 ± 0.003 for the include class.",
+      "chunk_id": "arxiv-2605-06937_p15_c2",
+      "page": 15
+    },
+    {
+      "evidence_id": "E165",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "GEPA",
+      "quote": "GEPA is used here because the protocol requires feedback-rich revision of the prompt harness, not only selection or bootstrapping of few-shot examples.",
+      "chunk_id": "arxiv-2605-06937_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E166",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E167",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "temperature =0.0 pour le modèle étudiant",
+      "quote": "The student model is run with temperature =0.0 to reduce avoidable variation during evaluation and execution of the scientifc task.",
+      "chunk_id": "arxiv-2605-06937_p6_c2",
+      "page": 6
+    },
+    {
+      "evidence_id": "E168",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Exactitude 0,788 ± 0,004, F1 0,840 ± 0,004, rappel 0,896 ± 0,006, précision 0,791 ± 0,003 pour la classe inclure.",
+      "quote": "The structured baseline achieved accuracy 0.788 ± 0.004 and F1 = 0.840 ± 0.004, with recall 0.896 ± 0.006 and precision 0.791 ± 0.003 for the include class.",
+      "chunk_id": "arxiv-2605-06937_p15_c2",
+      "page": 15
+    },
+    {
+      "evidence_id": "E169",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Les décisions de sélection, les champs ambigus, les jugements de risque de biais et les décisions finales doivent rester sous supervision humaine.",
+      "quote": "Borderline eligibility decisions, ambiguous extracted fields, risk-ofbias judgements, and final synthesis decisions should remain under human oversight.",
+      "chunk_id": "arxiv-2605-06937_p15_c3",
+      "page": 15
+    },
+    {
+      "evidence_id": "E170",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Exactitude 0,788 ± 0,004, F1 0,840 ± 0,004, rappel 0,896 ± 0,006, précision 0,791 ± 0,003 pour la classe inclure.",
+      "quote": "The structured baseline achieved accuracy 0.788 ± 0.004 and F1 = 0.840 ± 0.004, with recall 0.896 ± 0.006 and precision 0.791 ± 0.003 for the include class.",
+      "chunk_id": "arxiv-2605-06937_p15_c2",
+      "page": 15
+    },
+    {
+      "evidence_id": "E171",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "GEPA",
+      "quote": "GEPA is used here because the protocol requires feedback-rich revision of the prompt harness, not only selection or bootstrapping of few-shot examples.",
+      "chunk_id": "arxiv-2605-06937_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E172",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E173",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "Les décisions de sélection, les champs ambigus, les jugements de risque de biais et les décisions finales doivent rester sous supervision humaine.",
+      "quote": "Borderline eligibility decisions, ambiguous extracted fields, risk-ofbias judgements, and final synthesis decisions should remain under human oversight.",
+      "chunk_id": "arxiv-2605-06937_p15_c3",
+      "page": 15
+    },
+    {
+      "evidence_id": "E174",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Exactitude 0,788 ± 0,004, F1 0,840 ± 0,004, rappel 0,896 ± 0,006, précision 0,791 ± 0,003 pour la classe inclure.",
+      "quote": "The structured baseline achieved accuracy 0.788 ± 0.004 and F1 = 0.840 ± 0.004, with recall 0.896 ± 0.006 and precision 0.791 ± 0.003 for the include class.",
+      "chunk_id": "arxiv-2605-06937_p15_c2",
+      "page": 15
+    },
+    {
+      "evidence_id": "E175",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "GEPA est utilisé ici parce que le protocole nécessite une révision riche en rétroaction du prompt harness, et non seulement la sélection ou le bootstrapping d'exemples few-shot.",
+      "quote": "GEPA is used here because the protocol requires feedback-rich revision of the prompt harness, not only selection or bootstrapping of few-shot examples.",
+      "chunk_id": "arxiv-2605-06937_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E176",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "GEPA est utilisé ici parce que le protocole nécessite une révision riche en rétroaction du prompt harness, et non seulement la sélection ou le bootstrapping d'exemples few-shot.",
+      "quote": "GEPA is used here because the protocol requires feedback-rich revision of the prompt harness, not only selection or bootstrapping of few-shot examples.",
+      "chunk_id": "arxiv-2605-06937_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E177",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "GEPA",
+      "quote": "GEPA is used here because the protocol requires feedback-rich revision of the prompt harness, not only selection or bootstrapping of few-shot examples.",
+      "chunk_id": "arxiv-2605-06937_p10_c3",
+      "page": 10
+    },
+    {
+      "evidence_id": "E178",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E179",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "temperature =0.0 pour le modèle étudiant",
+      "quote": "The student model is run with temperature =0.0 to reduce avoidable variation during evaluation and execution of the scientifc task.",
+      "chunk_id": "arxiv-2605-06937_p6_c2",
+      "page": 6
+    },
+    {
+      "evidence_id": "E180",
+      "paper_id": "arxiv-2605-06937",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Exactitude 0,788 ± 0,004, F1 0,840 ± 0,004, rappel 0,896 ± 0,006, précision 0,791 ± 0,003 pour la classe inclure.",
+      "quote": "The structured baseline achieved accuracy 0.788 ± 0.004 and F1 = 0.840 ± 0.004, with recall 0.896 ± 0.006 and precision 0.791 ± 0.003 for the include class.",
+      "chunk_id": "arxiv-2605-06937_p15_c2",
+      "page": 15
+    },
+    {
+      "evidence_id": "E181",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Étude expérimentale évaluant cinq conditions de contexte spectral injecté dans un screener LLM.",
+      "quote": "We evaluate five conditions that vary the spectral context provided to the LLM screener.",
+      "chunk_id": "arxiv-2608-14551_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E182",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Full-context delivery improves F1 by +0.011 (p=0.008) and WSS@95 by +0.050 (p=0.039).",
+      "quote": "Full-context delivery yields statistically significant improvements on the two metrics that matter most for screening efficiency: F1 (∆= +0.011, p = 0.008) and WSS@95 (∆= +0.050, p = 0.039).",
+      "chunk_id": "arxiv-2608-14551_p9_c3",
+      "page": 9
+    },
+    {
+      "evidence_id": "E183",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "gpt-5.4-mini et gpt-4.1-mini",
+      "quote": "The main matrix evaluates gpt-5.4-mini across 8 datasets, with a 3-dataset single-seed pilot for gpt-4.1-mini",
+      "chunk_id": "arxiv-2608-14551_p20_c3",
+      "page": 20
+    },
+    {
+      "evidence_id": "E184",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "8 jeux de données biomédicaux",
+      "quote": "While the 8 datasets span different drug classes with varying inclusion rates and sizes, all are within the biomedical domain.",
+      "chunk_id": "arxiv-2608-14551_p20_c4",
+      "page": 20
+    },
+    {
+      "evidence_id": "E185",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Les modèles utilisent une température de 0.0 et un maximum de 150 tokens de complétion.",
+      "quote": "Both models run at temperature 0.0 with at most 150 completion tokens.",
+      "chunk_id": "arxiv-2608-14551_p8_c1",
+      "page": 8
+    },
+    {
+      "evidence_id": "E186",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Full-context delivery improves F1 by +0.011 (p=0.008) and WSS@95 by +0.050 (p=0.039).",
+      "quote": "Full-context delivery yields statistically significant improvements on the two metrics that matter most for screening efficiency: F1 (∆= +0.011, p = 0.008) and WSS@95 (∆= +0.050, p = 0.039).",
+      "chunk_id": "arxiv-2608-14551_p9_c3",
+      "page": 9
+    },
+    {
+      "evidence_id": "E187",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E188",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Full-context delivery improves F1 by +0.011 (p=0.008) and WSS@95 by +0.050 (p=0.039).",
+      "quote": "Full-context delivery yields statistically significant improvements on the two metrics that matter most for screening efficiency: F1 (∆= +0.011, p = 0.008) and WSS@95 (∆= +0.050, p = 0.039).",
+      "chunk_id": "arxiv-2608-14551_p9_c3",
+      "page": 9
+    },
+    {
+      "evidence_id": "E189",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "gpt-5.4-mini et gpt-4.1-mini",
+      "quote": "The main matrix evaluates gpt-5.4-mini across 8 datasets, with a 3-dataset single-seed pilot for gpt-4.1-mini",
+      "chunk_id": "arxiv-2608-14551_p20_c3",
+      "page": 20
+    },
+    {
+      "evidence_id": "E190",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "8 jeux de données biomédicaux",
+      "quote": "While the 8 datasets span different drug classes with varying inclusion rates and sizes, all are within the biomedical domain.",
+      "chunk_id": "arxiv-2608-14551_p20_c4",
+      "page": 20
+    },
+    {
+      "evidence_id": "E191",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E192",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Full-context delivery improves F1 by +0.011 (p=0.008) and WSS@95 by +0.050 (p=0.039).",
+      "quote": "Full-context delivery yields statistically significant improvements on the two metrics that matter most for screening efficiency: F1 (∆= +0.011, p = 0.008) and WSS@95 (∆= +0.050, p = 0.039).",
+      "chunk_id": "arxiv-2608-14551_p9_c3",
+      "page": 9
+    },
+    {
+      "evidence_id": "E193",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Full-context delivery",
+      "quote": "Full-context delivery yields a +0.050 improvement in WSS@95 (paired Wilcoxon p = 0.039) and a +0.011 improvement in F1 (p = 0.008) over the baseline, at a 1.28× token-cost premium.",
+      "chunk_id": "arxiv-2608-14551_p21_c2",
+      "page": 21
+    },
+    {
+      "evidence_id": "E194",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Full-context delivery",
+      "quote": "Full-context delivery yields a +0.050 improvement in WSS@95 (paired Wilcoxon p = 0.039) and a +0.011 improvement in F1 (p = 0.008) over the baseline, at a 1.28× token-cost premium.",
+      "chunk_id": "arxiv-2608-14551_p21_c2",
+      "page": 21
+    },
+    {
+      "evidence_id": "E195",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "gpt-5.4-mini et gpt-4.1-mini",
+      "quote": "The main matrix evaluates gpt-5.4-mini across 8 datasets, with a 3-dataset single-seed pilot for gpt-4.1-mini",
+      "chunk_id": "arxiv-2608-14551_p20_c3",
+      "page": 20
+    },
+    {
+      "evidence_id": "E196",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "8 jeux de données biomédicaux",
+      "quote": "While the 8 datasets span different drug classes with varying inclusion rates and sizes, all are within the biomedical domain.",
+      "chunk_id": "arxiv-2608-14551_p20_c4",
+      "page": 20
+    },
+    {
+      "evidence_id": "E197",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Les modèles utilisent une température de 0.0 et un maximum de 150 tokens de complétion.",
+      "quote": "Both models run at temperature 0.0 with at most 150 completion tokens.",
+      "chunk_id": "arxiv-2608-14551_p8_c1",
+      "page": 8
+    },
+    {
+      "evidence_id": "E198",
+      "paper_id": "arxiv-2608-14551",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Full-context delivery improves F1 by +0.011 (p=0.008) and WSS@95 by +0.050 (p=0.039).",
+      "quote": "Full-context delivery yields statistically significant improvements on the two metrics that matter most for screening efficiency: F1 (∆= +0.011, p = 0.008) and WSS@95 (∆= +0.050, p = 0.039).",
+      "chunk_id": "arxiv-2608-14551_p9_c3",
+      "page": 9
+    },
+    {
+      "evidence_id": "E199",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Benchmark de tri d'abstracts (N=100 abstracts).",
+      "quote": "Benchmark of abstract screening phase (N=100 abstracts).",
+      "chunk_id": "doi-10-1093-jamia-ocaf063_p24_c1",
+      "page": 24
+    },
+    {
+      "evidence_id": "E200",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "sensibilité, spécificité",
+      "quote": "No Sensitivity is defined as the number of true positives divided by the sum of true positives and false negatives, specificity as the number of true negatives",
+      "chunk_id": "doi-10-1093-jamia-ocaf063_p30_c2",
+      "page": 30
+    },
+    {
+      "evidence_id": "E201",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E202",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E203",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Entraînement sur 310 7 revues, test sur 1332 revues.",
+      "quote": "Training=310 7 reviews, Testing=1332 reviews",
+      "chunk_id": "doi-10-1093-jamia-ocaf063_p52_c5",
+      "page": 52
+    },
+    {
+      "evidence_id": "E204",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E205",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Les catégories d'extraction, notamment les métriques de performance, ont une exactitude relativement faible, donc les résultats de cette catégorie doivent être pris avec prudence.",
+      "quote": "Some extraction categories, such as performance metrics, had relatively lower accuracy, so the results of this extraction category should be taken with caution.",
+      "chunk_id": "doi-10-1093-jamia-ocaf063_p16_c1",
+      "page": 16
+    },
+    {
+      "evidence_id": "E206",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "sensibilité, spécificité",
+      "quote": "No Sensitivity is defined as the number of true positives divided by the sum of true positives and false negatives, specificity as the number of true negatives",
+      "chunk_id": "doi-10-1093-jamia-ocaf063_p30_c2",
+      "page": 30
+    },
+    {
+      "evidence_id": "E207",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E208",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E209",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "Les catégories d'extraction, notamment les métriques de performance, ont une exactitude relativement faible, donc les résultats de cette catégorie doivent être pris avec prudence.",
+      "quote": "Some extraction categories, such as performance metrics, had relatively lower accuracy, so the results of this extraction category should be taken with caution.",
+      "chunk_id": "doi-10-1093-jamia-ocaf063_p16_c1",
+      "page": 16
+    },
+    {
+      "evidence_id": "E210",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E211",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E212",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E213",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E214",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E215",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "Entraînement sur 310 7 revues, test sur 1332 revues.",
+      "quote": "Training=310 7 reviews, Testing=1332 reviews",
+      "chunk_id": "doi-10-1093-jamia-ocaf063_p52_c5",
+      "page": 52
+    },
+    {
+      "evidence_id": "E216",
+      "paper_id": "doi-10-1093-jamia-ocaf063",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E217",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "étude comparative d'évaluation de Jev par rapport à deux LLMs",
+      "quote": "We evaluated Jev on two datasets from our previous study of title and abstract screening10 and compared Jev with two generative LLMs using the same prompts.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E218",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Cutoff 22 %, spécificité 99,2 %, réduction volume 97,3 %",
+      "quote": "highest cutoff retaining all human-retained light-therapy records in every run was 22%, with specificity of 99.2% and a reduction in review volume of 97.3%.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E219",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Jev",
+      "quote": "Jev achieved high screening sensitivity at the prespecified cutoff, retained all reports included after full-text assessment, and cost less than the tested LLM configurations.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p14_c1",
+      "page": 14
+    },
+    {
+      "evidence_id": "E220",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "1381 records de la revue systématique de la thérapie lumineuse pour le trouble bipolaire et 3146 de la revue systématique de la pharmacothérapie adjuvante pour la dépression bipolaire",
+      "quote": "We analyzed two datasets previously used to evaluate GPT-3.5 and GPT-410: 1381 records from a systematic review of bright light therapy for bipolar disorder (hereafter, light therapy)24 and 3146 from a systematic review of adjunctive pharmacotherapy for bipolar depression.25 Eligibility criteria",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E221",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "L’API n’acceptait pas de réglage de température pour les deux modèles.",
+      "quote": "the API did not accept a temperature setting for either model.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p7_c2",
+      "page": 7
+    },
+    {
+      "evidence_id": "E222",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Cutoff 22 %, spécificité 99,2 %, réduction volume 97,3 %",
+      "quote": "highest cutoff retaining all human-retained light-therapy records in every run was 22%, with specificity of 99.2% and a reduction in review volume of 97.3%.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E223",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Limitation de généralisation à d’autres domaines cliniques.",
+      "quote": "Several limitations affect the interpretation of these findings. First, both reviews concerned bipolar disorder, limiting generalizability to other clinical areas.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p13_c3",
+      "page": 13
+    },
+    {
+      "evidence_id": "E224",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "metrics",
+      "label": "Métrique",
+      "kind": "found",
+      "value": "Cutoff 22 %, spécificité 99,2 %, réduction volume 97,3 %",
+      "quote": "highest cutoff retaining all human-retained light-therapy records in every run was 22%, with specificity of 99.2% and a reduction in review volume of 97.3%.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E225",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Jev",
+      "quote": "Jev achieved high screening sensitivity at the prespecified cutoff, retained all reports included after full-text assessment, and cost less than the tested LLM configurations.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p14_c1",
+      "page": 14
+    },
+    {
+      "evidence_id": "E226",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "1381 records de la revue systématique de la thérapie lumineuse pour le trouble bipolaire et 3146 de la revue systématique de la pharmacothérapie adjuvante pour la dépression bipolaire",
+      "quote": "We analyzed two datasets previously used to evaluate GPT-3.5 and GPT-410: 1381 records from a systematic review of bright light therapy for bipolar disorder (hereafter, light therapy)24 and 3146 from a systematic review of adjunctive pharmacotherapy for bipolar depression.25 Eligibility criteria",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E227",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Limites du modèle",
+      "kind": "found",
+      "value": "Limitation de généralisation à d’autres domaines cliniques.",
+      "quote": "Several limitations affect the interpretation of these findings. First, both reviews concerned bipolar disorder, limiting generalizability to other clinical areas.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p13_c3",
+      "page": 13
+    },
+    {
+      "evidence_id": "E228",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Cutoff 22 %, spécificité 99,2 %, réduction volume 97,3 %",
+      "quote": "highest cutoff retaining all human-retained light-therapy records in every run was 22%, with specificity of 99.2% and a reduction in review volume of 97.3%.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p10_c1",
+      "page": 10
+    },
+    {
+      "evidence_id": "E229",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Type d'étude",
+      "kind": "found",
+      "value": "Analyse secondaire avec des questions Choice; les prompts évaluent ensemble le plan d’étude, la population, l’intervention et le comparateur, avec inclure/exclure comme options.",
+      "quote": "The secondary analysis used Choice questions. We adapted the prompts from our previous study10 to assess study design, population, intervention, and comparator together, with include and exclude as the options.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p6_c2",
+      "page": 6
+    },
+    {
+      "evidence_id": "E230",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "category": "methodology",
+      "label": "Méthodologie",
+      "kind": "found",
+      "value": "Analyse secondaire avec des questions Choice; les prompts évaluent ensemble le plan d’étude, la population, l’intervention et le comparateur, avec inclure/exclure comme options.",
+      "quote": "The secondary analysis used Choice questions. We adapted the prompts from our previous study10 to assess study design, population, intervention, and comparator together, with include and exclude as the options.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p6_c2",
+      "page": 6
+    },
+    {
+      "evidence_id": "E231",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "category": "models",
+      "label": "Modèle utilisé",
+      "kind": "found",
+      "value": "Jev",
+      "quote": "Jev achieved high screening sensitivity at the prespecified cutoff, retained all reports included after full-text assessment, and cost less than the tested LLM configurations.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p14_c1",
+      "page": 14
+    },
+    {
+      "evidence_id": "E232",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "category": "data",
+      "label": "Données",
+      "kind": "found",
+      "value": "1381 records de la revue systématique de la thérapie lumineuse pour le trouble bipolaire et 3146 de la revue systématique de la pharmacothérapie adjuvante pour la dépression bipolaire",
+      "quote": "We analyzed two datasets previously used to evaluate GPT-3.5 and GPT-410: 1381 records from a systematic review of bright light therapy for bipolar disorder (hereafter, light therapy)24 and 3146 from a systematic review of adjunctive pharmacotherapy for bipolar depression.25 Eligibility criteria",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p5_c1",
+      "page": 5
+    },
+    {
+      "evidence_id": "E233",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "category": "parameters",
+      "label": "Paramètres du modèle",
+      "kind": "found",
+      "value": "L’API n’acceptait pas de réglage de température pour les deux modèles.",
+      "quote": "the API did not accept a temperature setting for either model.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p7_c2",
+      "page": 7
+    },
+    {
+      "evidence_id": "E234",
+      "paper_id": "doi-10-64898-2026-09-25-26364021",
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "category": "results",
+      "label": "Résultats",
+      "kind": "found",
+      "value": "Cutoff 22 %, spécificité 99,2 %, réduction volume 97,3 %",
+      "quote": "highest cutoff retaining all human-retained light-therapy records in every run was 22%, with specificity of 99.2% and a reduction in review volume of 97.3%.",
+      "chunk_id": "doi-10-64898-2026-09-25-26364021_p10_c1",
+      "page": 10
+    }
+  ],
+  "themes": [
+    {
+      "rq_id": "RQ1",
+      "title": "Conception et données",
+      "facet_ids": [
+        "F1",
+        "F4"
+      ],
+      "status": "written",
+      "fingerprint": "bc0e6526892dc6bc7defc331efe6bdd19c65dcf0ac8842076737dbdbb6401215",
+      "sentences": [
+        {
+          "text": "W4388718056 est une étude comparative d'évaluation de performance.",
+          "evidence_ids": [
+            "E19"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Cette étude a utilisé six revues de portée identifiées sur l'Open Science Framework.",
+          "evidence_ids": [
+            "E22"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "W4411506008 a mené une revue systématique de littérature suivant les directives PRISMA.",
+          "evidence_ids": [
+            "E37"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "W7141008388 a exploré l'effet du fine-tuning d'un LLM sur la performance et la cohérence du screening des titres et résumés d'une revue systématique.",
+          "evidence_ids": [
+            "E73"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Le jeu de données de cette étude comprenait 8 694 titres et résumés issus d'une revue systématique sur l'influence des technologies d'IA générative dans l'enseignement supérieur en informatique.",
+          "evidence_ids": [
+            "E76"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "arxiv-2308-06610 a évalué l'instruction-tuning de LLaMA et Guanaco pour le screening des résumés de revues médicales, comparant les modèles à ChatGPT et à des approches traditionnelles.",
+          "evidence_ids": [
+            "E91"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Cette étude a utilisé le dataset Instruct Cochrane.",
+          "evidence_ids": [
+            "E94"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "arxiv-2401-06320 a mené une expérience comparative, en assemblant deux LLMs les plus efficaces en zero-shot et une méthode BERT comme référence.",
+          "evidence_ids": [
+            "E109"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ1",
+      "title": "Modèle et paramètres",
+      "facet_ids": [
+        "F3",
+        "F5"
+      ],
+      "status": "partial",
+      "fingerprint": "a6c3a573f2a206f269e21f293d84c551569d1766d76330142af96df47639f469",
+      "sentences": [
+        {
+          "text": "Le package GPTscreenR, développé pour le langage R, implémente une approche chain-of-thought utilisant GPT-4 pour le screening titre/abstract, et son efficacité est évaluée par comparaison aux réviseurs humains.",
+          "evidence_ids": [
+            "E21"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans GPTscreenR, GPT-4 est instruit de résumer les critères d’inclusion, de comparer le titre et le résumé avec ces critères résumés, et de faire une recommandation finale d’inclusion ou d’exclusion.",
+          "evidence_ids": [
+            "E23"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Le workflow de screening de l’étude W7131100690 utilise le framework LangChain Python, et la température est réglée à 0 pour tous les modèles disponibles.",
+          "evidence_ids": [
+            "E57",
+            "E59"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : condition sur le paramètre de température déformée"
+          ]
+        },
+        {
+          "text": "L’étude W7141008388 fine-tune un LLM de 1,2 milliard de paramètres pour le dépistage d’études systématiques, en utilisant l’optimiseur AdamW (8‑bit).",
+          "evidence_ids": [
+            "E75",
+            "E77"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ1",
+      "title": "Mesure et résultats",
+      "facet_ids": [
+        "F2",
+        "F6"
+      ],
+      "status": "written",
+      "fingerprint": "5f7d9650398aa9b83a93326cfb765157343ea1010b4d8d4dd544a3f142b8b95a",
+      "sentences": [
+        {
+          "text": "W4388718056 a rapporté que GPTscreenR a une sensibilité de 71 %, une spécificité de 89 % et une exactitude globale de 84 %.",
+          "evidence_ids": [
+            "E20",
+            "E24"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "W7131100690 a utilisé les fonctions balanced_accuracy_score(), precision_score() et f1_score() pour calculer les métriques.",
+          "evidence_ids": [
+            "E56"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "W7131100690 a trouvé une sensibilité groupée de 96,4 % (IC à 95 % : 94,8–97,6 %).",
+          "evidence_ids": [
+            "E60"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "W7141008388 a obtenu une exactitude globale de 80,79 %, une précision de 99,96 %, un rappel de 86,38 % et un F1 de 92,67 % pour la classe Exclude.",
+          "evidence_ids": [
+            "E74",
+            "E78"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "arxiv-2308-06610 a montré que Guanaco7B (Single) a une exactitude de 0,82 sur l’ensemble de test, tandis que ChatGPT a une exactitude de 0,6.",
+          "evidence_ids": [
+            "E92",
+            "E96"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "arxiv-2605-06937 a rapporté une exactitude de 0,788 ± 0,004, un F1 de 0,840 ± 0,004, un rappel de 0,896 ± 0,006 et une précision de 0,791 ± 0,003 pour la classe inclure.",
+          "evidence_ids": [
+            "E164",
+            "E168"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ2",
+      "title": "Risques et limites",
+      "facet_ids": [
+        "F7",
+        "F11"
+      ],
+      "status": "partial",
+      "fingerprint": "3d1360482d03e03565807c6b2dbb42b12ead605faaa8bde3f44756e25423abe5",
+      "sentences": [
+        {
+          "text": "Dans l’étude W4367368990, une limitation particulièrement forte du système est l’absence de références appropriées et vérifiables lorsqu’on lui demande des informations factuelles.",
+          "evidence_ids": [
+            "E7",
+            "E11"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans l’étude W4388718056, la validation de GPTscreenR a été limitée par un petit nombre d’études de portée disponibles.",
+          "evidence_ids": [
+            "E25",
+            "E29"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans l’étude W7131100690, des faux négatifs subsistaient dans l’évaluation du modèle.",
+          "evidence_ids": [
+            "E61",
+            "E65"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans l’étude arxiv-2605-06937, les décisions de sélection borderline, les champs ambigus, les jugements de risque de biais et les décisions finales doivent rester sous supervision humaine.",
+          "evidence_ids": [
+            "E169",
+            "E173"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans l’étude arxiv-2512-11261, l’accès aux données et les coûts ont limité l’échelle de l’étude; des faux négatifs subsistaient, la revue humaine restait nécessaire et aucune évaluation human-in-the-loop n’avait été menée.",
+          "evidence_ids": [
+            "E151",
+            "E155"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans l’étude doi-10-1093-jamia-ocaf063, certaines catégories d’extraction, notamment les métriques de performance, ont une exactitude relativement faible, donc les résultats de cette catégorie doivent être pris avec prudence.",
+          "evidence_ids": [
+            "E205",
+            "E209"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : recommandation peut-être ajoutée, non vérifiée dans le PDF"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ2",
+      "title": "Modèle et données",
+      "facet_ids": [
+        "F9",
+        "F10"
+      ],
+      "status": "partial",
+      "fingerprint": "a39a989fa1e22dba26d4811fce07b248392f434f65e231195f397e6be46e7cc4",
+      "sentences": [
+        {
+          "text": "Le package GPTscreenR, implémentant une approche chain-of-thought avec GPT‑4, a été évalué par comparaison aux réviseurs humains pour le screening titre/résumé de revues de portée.",
+          "evidence_ids": [
+            "E27"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Six revues de portée ont été identifiées sur l’Open Science Framework pour valider GPTscreenR, les critères d’inclusion et les résultats de screening étant publiquement disponibles.",
+          "evidence_ids": [
+            "E28"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Le framework LangChain Python a été utilisé pour les workflows de screening dans un autre travail, avec 100 résumés synthétiques générés.",
+          "evidence_ids": [
+            "E63",
+            "E64"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : lien entre deux preuves non vérifié dans le PDF"
+          ]
+        },
+        {
+          "text": "Un LLM de 1,2 milliard de paramètres a été fine‑tuned spécifiquement pour le dépistage d’études systématiques, sur un jeu de données de plus de 8500 titres et résumés évalués par des humains.",
+          "evidence_ids": [
+            "E81"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Ce jeu de données comprenait 8 694 titres et résumés issus d’une revue systématique sur l’influence des technologies d’IA générative en éducation informatique de premier cycle.",
+          "evidence_ids": [
+            "E82"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Un autre travail a entraîné huit modèles sur 8 epochs, sélectionnant le meilleur modèle sur l’ensemble safety‑first, à partir du dataset Instruct Cochrane.",
+          "evidence_ids": [
+            "E99",
+            "E100"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : « huit modèles » non étayé par le résumé de preuve"
+          ]
+        },
+        {
+          "text": "Un ensemble de 39 sujets de revue et plus de 50 000 documents candidats a été utilisé pour évaluer l’efficacité de huit LLMs et d’une technique de calibration basée sur un seuil de rappel prédéfini.",
+          "evidence_ids": [
+            "E117",
+            "E118"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Un agent de revue senior utilisant GPT‑4O a été introduit pour intervenir uniquement en cas de désaccord entre les réviseurs juniors, dans un workflow de screening de titres et résumés issus d’une requête PubMed sur les complications des vaccins COVID‑19.",
+          "evidence_ids": [
+            "E135",
+            "E136"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Plusieurs LLMs open‑weight, dont Phi‑3.5‑mini, MediPhi, Gemma3‑4B, Med‑Gemma‑4B et Med‑Gemma‑27B, ont été évalués en zero‑shot sur le dataset CLEF 2019, qui comprend 31 revues systématiques couvrant diagnostic, intervention et pronostic.",
+          "evidence_ids": [
+            "E153",
+            "E154"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : lien entre les modèles et CLEF 2019 non vérifié dans le PDF"
+          ]
+        },
+        {
+          "text": "Le modèle GEPA a été utilisé pour un protocole nécessitant un feedback riche sur la révision du prompt, sans données spécifiques rapportées.",
+          "evidence_ids": [
+            "E171"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : GEPA non décrit comme un modèle ; absence de données non citée"
+          ]
+        },
+        {
+          "text": "Un test comparatif a évalué gpt‑5.4‑mini sur 8 jeux de données biomédicaux, avec un pilote à 3 jeux de données pour gpt‑4.1‑mini.",
+          "evidence_ids": [
+            "E189",
+            "E190"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Le modèle Jev a atteint une haute sensibilité de screening à un seuil prédéfini, a retenu tous les rapports inclus après l’évaluation en texte intégral, et a coûté moins que les configurations LLM testées, sur deux jeux de données de revues systématiques portant sur la thérapie lumineuse et la pharmacothérapie adjuvante pour le trouble bipolaire.",
+          "evidence_ids": [
+            "E225",
+            "E226"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ2",
+      "title": "Mesure et résultats",
+      "facet_ids": [
+        "F8",
+        "F12"
+      ],
+      "status": "partial",
+      "fingerprint": "831dc836a80d5ed87850a29fc37f299ffa39085fbb6443231d5be1a0a85ab527",
+      "sentences": [
+        {
+          "text": "GPTscreenR a obtenu une sensibilité de 71 %, une spécificité de 89 % et une exactitude globale de 84 % dans le screening titre/résumé.",
+          "evidence_ids": [
+            "E26",
+            "E30"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "La méthode de l’étude W7131100690 a calculé la balanced accuracy, la précision et le F1-score, et a rapporté une sensibilité groupée de 96,4 % (IC à 95 % : 94,8–97,6 %).",
+          "evidence_ids": [
+            "E62",
+            "E66"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "W7141008388 a montré une exactitude globale de 80,79 %, une précision de 99,96 %, un rappel de 86,38 % et un F1 de 92,67 % pour la classe Exclude.",
+          "evidence_ids": [
+            "E80",
+            "E84"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "arxiv-2501-05468 a rapporté une exactitude de 0,63, un rappel de 1,0 et une précision de 0,05, indiquant une forte variance entre rappel et précision.",
+          "evidence_ids": [
+            "E134",
+            "E138"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : interprétation ajoutée"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ3",
+      "title": "Méthodologie et type d'étude",
+      "facet_ids": [
+        "F13",
+        "F14"
+      ],
+      "status": "written",
+      "fingerprint": "6997c5b61cf70f032a7a9c255e70d3eb858f217e5991d5583aaa5736f70ae2ef",
+      "sentences": [
+        {
+          "text": "W4367368990 recommande d’accorder une attention particulière à la création précise de stratégies de recherche, en utilisant des opérateurs booléens et un langage structuré, car ces éléments sont plus facilement entraînables pour les LLM.",
+          "evidence_ids": [
+            "E13",
+            "E14"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "W4388718056 compare les recommandations GPT‑4 aux décisions de consensus des réviseurs humains pour calculer l’exactitude, la sensibilité et la spécificité au niveau du screening titre/résumé.",
+          "evidence_ids": [
+            "E31",
+            "E32"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "W4411506008 conclut que ChatGPT a démontré une valeur claire en accélérant les parties du flux de travail de revue systématique, notamment le dépistage et l’extraction de données.",
+          "evidence_ids": [
+            "E49",
+            "E50"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "arxiv-2308-06610 fine‑tune Bio‑BERT‑MSM sur les résumés, puis utilise un pipeline de classification zéro‑shot avec les objectifs et critères de sélection via Huggingface.",
+          "evidence_ids": [
+            "E103",
+            "E104"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ3",
+      "title": "Modèle et paramètres",
+      "facet_ids": [
+        "F15",
+        "F17"
+      ],
+      "status": "partial",
+      "fingerprint": "12a5bf41673d5a96b9214515e4acba793ed631e6b826346681437d2e855e0dd7",
+      "sentences": [
+        {
+          "text": "Le package GPTscreenR, développé pour le langage R, applique une approche chain-of-thought avec GPT‑4 pour le screening titre/résumé d’une revue de portée, et son efficacité est évaluée par comparaison aux réviseurs humains.",
+          "evidence_ids": [
+            "E33"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans GPTscreenR, GPT‑4 est instruit à résumer les critères d’inclusion, à comparer le titre et le résumé avec ces critères résumés, puis à recommander l’inclusion ou l’exclusion d’une source.",
+          "evidence_ids": [
+            "E35"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Le workflow de screening de W7131100690 utilise le framework LangChain Python, et la température est réglée à 0 pour tous les modèles disponibles.",
+          "evidence_ids": [
+            "E69",
+            "E71"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : condition sur le paramètre de température déformée"
+          ]
+        },
+        {
+          "text": "W7141008388 fine‑tune un LLM de 1,2 milliard de paramètres pour le dépistage d’études systématiques, en utilisant l’optimiseur AdamW (8‑bit).",
+          "evidence_ids": [
+            "E87",
+            "E89"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ3",
+      "title": "Données et résultats",
+      "facet_ids": [
+        "F16",
+        "F18"
+      ],
+      "status": "partial",
+      "fingerprint": "625529609eafc107df25c481ee958db8c026468de9bf2e08a98570f22d667e62",
+      "sentences": [
+        {
+          "text": "Le modèle GPTscreenR a été évalué sur six revues de portée identifiées sur l’Open Science Framework, où les critères d’inclusion et les résultats de screening titre/résumé étaient disponibles.",
+          "evidence_ids": [
+            "E34"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Sur ces six revues, GPTscreenR a obtenu une sensibilité de 71 %, une spécificité de 89 % et une exactitude globale de 84 %.",
+          "evidence_ids": [
+            "E36"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Un autre travail a généré 100 résumés synthétiques et a rapporté une sensibilité groupée de 96,4 % (IC à 95 % : 94,8–97,6 %).",
+          "evidence_ids": [
+            "E70",
+            "E72"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : lien entre les 100 résumés et la sensibilité non vérifié dans le PDF"
+          ]
+        },
+        {
+          "text": "Dans un corpus de 8 694 études portant sur l’influence des technologies d’IA générative en éducation informatique de premier cycle, le modèle a atteint une exactitude globale de 80,79 %, une précision de 99,96 %, un rappel de 86,38 % et un F1 de 92,67 % pour la classe Exclude.",
+          "evidence_ids": [
+            "E88",
+            "E90"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : lien entre le corpus complet et les métriques non vérifié dans le PDF"
+          ]
+        },
+        {
+          "text": "Sur le jeu de données Instruct Cochrane, le modèle Guanaco7B (Single) a obtenu une exactitude de 0,82, tandis que ChatGPT a obtenu 0,6.",
+          "evidence_ids": [
+            "E106",
+            "E108"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Le Seed Collection, composé de 39 sujets de revue et de plus de 50 000 documents candidats, a montré que 70 % des sujets ont atteint un rappel parfait avec la méthode de calibration proposée, contre 50 % avec l’autre méthode.",
+          "evidence_ids": [
+            "E124",
+            "E126"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans un jeu de données créé à partir de PubMed pour des rapports de cas sur les complications des vaccins COVID‑19, le modèle a affiché une exactitude de 0,63, un rappel de 1,0 et une précision de 0,05.",
+          "evidence_ids": [
+            "E142",
+            "E144"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "En utilisant le dataset CLEF 2019, DFS a obtenu des scores F1 supérieurs dans la tâche de filtrage titre et résumé sur les dix revues systématiques par rapport aux méthodes Zero‑Shot, Chain‑of‑Thought et Few‑Shot.",
+          "evidence_ids": [
+            "E160",
+            "E162"
+          ],
+          "status": "rejected",
+          "problems": [
+            "retirée par le relecteur (rahma) : lien entre CLEF 2019 et les dix revues non vérifié dans le PDF"
+          ]
+        },
+        {
+          "text": "Dans un autre travail, la base structurée a atteint une exactitude de 0,788 ± 0,004, un F1 de 0,840 ± 0,004, un rappel de 0,896 ± 0,006 et une précision de 0,791 ± 0,003 pour la classe inclure.",
+          "evidence_ids": [
+            "E180"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Sur huit jeux de données biomédicaux, la livraison en contexte complet a amélioré le F1 de +0,011 (p=0,008) et le WSS@95 de +0,050 (p=0,039).",
+          "evidence_ids": [
+            "E196",
+            "E198"
+          ],
+          "status": "verified",
+          "problems": []
+        },
+        {
+          "text": "Dans deux revues systématiques, l’analyse de 1381 enregistrements de thérapie lumineuse et 3146 de pharmacothérapie adjuvante a montré qu’un seuil de 22 % permettait de conserver tous les enregistrements retenus par les humains, avec une spécificité de 99,2 % et une réduction du volume de revue de 97,3 %.",
+          "evidence_ids": [
+            "E232",
+            "E234"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "cited_papers": [
+    "W4367368990",
+    "W4388718056",
+    "W4411506008",
+    "W7131100690",
+    "W7141008388",
+    "arxiv-2308-06610",
+    "arxiv-2401-06320",
+    "arxiv-2501-05468",
+    "arxiv-2512-11261",
+    "arxiv-2605-06937",
+    "arxiv-2608-14551",
+    "doi-10-64898-2026-09-25-26364021"
+  ],
+  "review_item_id": "G6:synthesis:36e836540f59",
+  "summary": {
+    "themes": 9,
+    "written": 3,
+    "partial": 6,
+    "abstained": 0,
+    "llm_error": 0,
+    "sentences_verified": 48,
+    "sentences_rejected": 11,
+    "cited_papers": 12,
+    "llm_calls": 0,
+    "tokens": 0
+  }
+}

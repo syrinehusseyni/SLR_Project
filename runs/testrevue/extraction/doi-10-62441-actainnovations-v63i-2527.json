@@ -1,0 +1,247 @@
+{
+ "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+ "source_sha256": "38fec343a6e9a2531d52bedd6d566cc9cb88b419ab4490963b5326186e863747",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 7,
+ "pages_read": 7,
+ "page_chars": [
+  5287,
+  5918,
+  5949,
+  2904,
+  5107,
+  5015,
+  4561
+ ],
+ "repeated_lines": [
+  "Acta Innovations • # • No. #: #-# • #",
+  "• ISSN #-# • © #",
+  "www.actainnovations.com",
+  "https://doi.org/#.#/TSE.#.#",
+  "https://doi.org/#.#/#.#"
+ ],
+ "chunks": [
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p1_c1",
+   "page": 1,
+   "text": "Acta Innovations • 2026 • No. 63: 1998-2004 • 1998\n\nwww.actainnovations.com\n\n• ISSN 2300-5599 • © 2026\nLARGE LANGUAGE MODEL-ASSISTED SOFTWARE TESTING WITH AUTOMATED TEST GENERATION AND\nCOVERAGE OPTIMISATION\n\nKodanda Rami Reddy Manukonda\nTest Architect, Department of Consulting, IBM, Bengaluru, Karnataka , india, 560071, E- mail id:\nreddy.mkr@gmail.com\n\nAbstract\nLarge Language Models (LLMs) have demonstrated promising capabilities in software engineering, particularly in\ncode generation, debugging, and automated software testing. However, generating executable and effective test\ncases that achieve high code coverage while minimising redundant testing remains a significant challenge. This\nresearch proposes an LLM-assisted software testing framework that integrates automated test generation,\nexecution-based feedback, coverage analysis, and test-suite optimisation. Initially, the framework analyses\nsource code and functional requirements to generate context-aware test cases using an LLM. The generated test\ncases are validated and executed, and their effectiveness is assessed using statement coverage and branch\ncoverage. Uncovered program elements are then identified, and coverage"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p1_c2",
+   "page": 1,
+   "text": "LLM. The generated test\ncases are validated and executed, and their effectiveness is assessed using statement coverage and branch\ncoverage. Uncovered program elements are then identified, and coverage feedback is supplied to guide the\niterative generation of additional test cases. A test-suite optimisation mechanism is subsequently employed to\nreduce redundant test cases while preserving the required coverage objectives. Mutation testing is also\nconsidered to assess the fault-detection effectiveness of the generated tests. The proposed framework will be\nevaluated using code coverage, mutation score, test-case validity, test-generation time, execution time, and testsuite size. Comparative experiments with baseline LLM prompting and conventional automated test-generation\nmethods will be used to assess its effectiveness. The study aims to establish an integrated approach for improving\ntest-suite quality, reducing unnecessary testing effort, and supporting more reliable software testing.\n\nKeywords: Large Language Models, Automated Software Testing, Test-Case Generation, Code Coverage,\nCoverage Optimisation, Mutation Testing, Test-Suite Minimisation.\n\n1. Introduction\nSoftware testing"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p1_c3",
+   "page": 1,
+   "text": "Keywords: Large Language Models, Automated Software Testing, Test-Case Generation, Code Coverage,\nCoverage Optimisation, Mutation Testing, Test-Suite Minimisation.\n\n1. Introduction\nSoftware testing is an essential phase of the software development life cycle, ensuring the reliability,\nfunctionality, performance, and quality of software applications. As software systems become increasingly\ncomplex, traditional testing approaches face challenges in generating effective test cases, achieving high code\ncoverage, identifying defects, and reducing testing time. Manual testing requires considerable human effort,\nwhile conventional automated testing techniques may struggle with complex program logic and diverse input\nconditions. Consequently, intelligent testing approaches are needed to improve test generation efficiency and\nsoftware quality. Wang et al. [1] presented a comprehensive survey of the applications, challenges, and future\ndirections of Large Language Models (LLMs) in software testing.\nLarge Language Models have emerged as promising technologies for automating software engineering activities,\nincluding code generation, debugging, program analysis, and software testing. By"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p1_c4",
+   "page": 1,
+   "text": "testing.\nLarge Language Models have emerged as promising technologies for automating software engineering activities,\nincluding code generation, debugging, program analysis, and software testing. By learning patterns from naturallanguage text and programming code, LLMs can interpret source code, understand functional requirements, and\ngenerate test cases for different software components. Schäfer et al. [2] conducted an empirical evaluation of\nLLM-assisted unit test generation through the TestPilot approach. Their findings demonstrated the potential of\nLLMs to improve statement and branch coverage compared with an existing feedback-directed testing technique.\nThis study established an important foundation for exploring LLM-based automated test generation in practical\nsoftware development.Automated test generation aims to produce test inputs and expected outcomes that\nverify the correctness of software components while reducing manual effort. Traditional approaches, including\nrandom testing, symbolic execution, and search-based software testing, employ different strategies to explore\nprogram behaviour. However, generating meaningful test cases for complex functions and identifying"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p1_c5",
+   "page": 1,
+   "text": "symbolic execution, and search-based software testing, employ different strategies to explore\nprogram behaviour. However, generating meaningful test cases for complex functions and identifying boundary\nconditions remain challenging. LLM-assisted testing provides an alternative by generating test cases using source\ncode, function descriptions, documentation, and existing test cases as contextual information. Ouedraogo et al.\n[3] investigated LLMs and prompting strategies for unit test generation through a large-scale evaluation,\nhighlighting the importance of evaluating generated tests systematically rather than relying solely on the\napparent quality of the generated code. Code coverage optimisation is another important aspect of automated\nsoftware testing. Statement coverage measures the proportion of executable statements reached by a test suite,\nwhereas branch coverage evaluates whether different decision outcomes are exercised. Although these metrics\nhelp identify untested portions of a program, high coverage alone does not guarantee effective fault detection.\nRyan et al. [4] proposed SymPrompt, a code-aware prompting strategy that guides LLMs through test generation\nusing"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p1_c6",
+   "page": 1,
+   "text": "of a program, high coverage alone does not guarantee effective fault detection.\nRyan et al. [4] proposed SymPrompt, a code-aware prompting strategy that guides LLMs through test generation\nusing multiple stages associated with program execution paths and relevant code context. Their findings"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p2_c1",
+   "page": 2,
+   "text": "Acta Innovations • 2026 • No. 63: 1998-2004 • 1999\n\nwww.actainnovations.com\n\n• ISSN 2300-5599 • © 2026\ndemonstrated that structured prompting can improve test generation and coverage compared with baseline\nprompting strategies. This suggests that incorporating coverage-oriented guidance into LLM-assisted testing can\nimprove the completeness of generated test suites.\nDespite these advances, automatically generated test cases may contain incorrect assertions, redundant inputs,\nsyntactic errors, or insufficient checks for critical program behaviours. Furthermore, test cases that execute a\nlarge proportion of source code may still fail to detect important defects. Moradi Dakhel et al. [5] addressed this\nlimitation through MuTAP, a method that incorporates mutation testing into LLM-based test generation. Their\nresearch demonstrated the importance of evaluating generated tests according to their fault-detection\ncapability, rather than relying exclusively on code coverage. Therefore, an effective software testing framework\nshould consider both coverage improvement and the ability of generated tests to identify defects.\nMotivated by these challenges, this study focuses on Large Language"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p2_c2",
+   "page": 2,
+   "text": "software testing framework\nshould consider both coverage improvement and the ability of generated tests to identify defects.\nMotivated by these challenges, this study focuses on Large Language Model-Assisted Software Testing with\nAutomated Test Generation and Coverage Optimisation. The proposed research aims to integrate LLM-based test\ngeneration with automated execution, coverage measurement, and iterative feedback. Initially, the system\nanalyses the source code and generates candidate test cases based on the functionality and structure of the\nprogram. The generated tests are then executed to identify failures and measure statement and branch coverage.\nSubsequently, uncovered code regions are analysed, and additional test cases are generated to exercise\npreviously untested statements and decision branches. Redundant or ineffective test cases can be removed\nthrough test-suite minimisation, while mutation testing can be used to evaluate fault-detection effectiveness.\nThe framework can be assessed using code coverage, mutation score, test generation time, execution time, and\ntest-suite size. The main objective of this research is to develop an intelligent and systematic approach"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p2_c3",
+   "page": 2,
+   "text": "can be assessed using code coverage, mutation score, test generation time, execution time, and\ntest-suite size. The main objective of this research is to develop an intelligent and systematic approach that\ncombines LLM-assisted test generation with coverage-guided optimisation. By integrating source-code analysis,\niterative test refinement, and automated validation, the proposed approach seeks to improve test-suite\neffectiveness while reducing unnecessary testing effort. The study is expected to contribute to the development\nof a more efficient and reliable software testing framework that supports developers in identifying defects,\nimproving test coverage, and enhancing overall software quality.\n\n2.Literature review\nMcMinn (2004) reviewed search-based software test data generation techniques and examined the use of\noptimization algorithms to generate suitable test inputs. This study is relevant to the proposed framework\nbecause optimization techniques can be integrated with large language models (LLMs) to improve test\ngeneration and code coverage. Pacheco, Lahiri, Ernst, and Ball (2007) introduced feedback-directed random test\ngeneration, which uses execution feedback to generate"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p2_c4",
+   "page": 2,
+   "text": "models (LLMs) to improve test\ngeneration and code coverage. Pacheco, Lahiri, Ernst, and Ball (2007) introduced feedback-directed random test\ngeneration, which uses execution feedback to generate test inputs. This approach is relevant because execution\nfeedback can guide LLMs in generating additional test cases for uncovered program paths. Godefroid, Levin, and\nMolnar (2008) presented automated white-box fuzz testing to explore program behaviours and identify potential\ndefects. Their work provides a foundation for combining LLM-generated test cases with automated input\nexploration. Cadar, Dunbar, and Engler (2008) introduced KLEE, a symbolic execution system designed to\ngenerate high-coverage tests for complex programs. This study is relevant because symbolic execution can\ncomplement LLM-based test generation by exploring program paths that may remain untested. Fraser and Arcuri\n(2011) introduced EvoSuite, an automated test-suite generation approach for object-oriented software using\nsearch-based techniques. Their work demonstrates how optimization can improve test-suite effectiveness and\nprovides a basis for optimizing LLM-generated tests. Fraser and Arcuri (2013) investigated"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p2_c5",
+   "page": 2,
+   "text": "search-based techniques. Their work demonstrates how optimization can improve test-suite effectiveness and\nprovides a basis for optimizing LLM-generated tests. Fraser and Arcuri (2013) investigated whole test-suite\ngeneration, focusing on optimizing an entire test suite rather than individual test cases. This approach is relevant\nbecause the proposed framework aims to improve overall coverage while reducing redundant tests. Anand and\ncolleagues (2013) surveyed methodologies for automated software test-case generation and discussed different\napproaches for creating test cases. Their work helps identify opportunities to combine conventional testgeneration methods with LLM-based techniques. Gopinath, Jensen, and Groce (2014) examined how code\ncoverage can be interpreted when evaluating test suites. This work is relevant to the proposed framework\nbecause coverage metrics should be selected carefully and interpreted alongside other measures of test quality.\nGodefroid, Peleg, and Singh (2017) introduced Learn&Fuzz, a machine-learning-based approach to input fuzzing.\nTheir study provides a foundation for using learned models to generate diverse inputs and explore program\nbehaviours. Feng"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p2_c6",
+   "page": 2,
+   "text": "introduced Learn&Fuzz, a machine-learning-based approach to input fuzzing.\nTheir study provides a foundation for using learned models to generate diverse inputs and explore program\nbehaviours. Feng and colleagues (2020) introduced CodeBERT, a pretrained model designed for programminglanguage and natural-language understanding. This work is relevant because code-aware language models can\nhelp interpret source code and generate contextually appropriate test cases. Chen and colleagues (2021)\nevaluated large language models trained on code and introduced the HumanEval benchmark for assessing codegeneration capabilities. Their work supports the potential application of code-trained language models to\nautomated test generation. Wang and colleagues (2021) introduced CodeT5, a pretrained model for code\nunderstanding and generation. This study is relevant because code-generation models can support the creation"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p3_c1",
+   "page": 3,
+   "text": "Acta Innovations • 2026 • No. 63: 1998-2004 • 2000\n\nwww.actainnovations.com\n\n• ISSN 2300-5599 • © 2026\nof test methods, assertions, and input values. Li and colleagues (2022) presented AlphaCode, demonstrating the\npotential of large language models to generate programs for complex problems. Their work motivates further\ninvestigation into applying generative models to software testing tasks.\nSchäfer, Nadi, Eghbali, and Tip (2024) empirically evaluated the use of large language models for automated unittest generation through TestPilot. Their study examined test generation for software APIs and assessed the\nresulting tests using coverage metrics. It is relevant to the proposed framework because it demonstrates the\npotential of LLMs to generate unit tests while highlighting the importance of evaluating statement and branch\ncoverage. Wang and colleagues (2024) presented a survey of software testing with large language models,\nexamining their applications, research developments, and challenges. Their work highlights opportunities to\nimprove test generation through better prompting, execution feedback, and integration with conventional\ntesting techniques. Tang and colleagues (2024)"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p3_c2",
+   "page": 3,
+   "text": "Their work highlights opportunities to\nimprove test generation through better prompting, execution feedback, and integration with conventional\ntesting techniques. Tang and colleagues (2024) compared ChatGPT-based unit-test generation with search-based\nsoftware testing. This study is relevant because it helps identify the strengths and limitations of LLM-based and\ntraditional approaches, supporting the development of hybrid testing methods. Ryan and colleagues (2024)\ninvestigated code-aware prompting for coverage-guided test generation in regression testing. Their work is\nrelevant because source-code information and coverage feedback can guide LLMs towards generating tests for\npreviously uncovered program elements. Celik and Mahmoud (2025) reviewed the application of large language\nmodels to automated test-case generation and discussed the opportunities and limitations of these approaches.\nTheir work emphasizes the importance of improving test correctness, coverage, and reliability through\nsystematic evaluation. Tasarsu, Tokmak, and Catal (2026) presented a systematic literature review of test-case\ngeneration using large language models, examining studies published between 2020 and"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p3_c3",
+   "page": 3,
+   "text": "systematic evaluation. Tasarsu, Tokmak, and Catal (2026) presented a systematic literature review of test-case\ngeneration using large language models, examining studies published between 2020 and 2025. This review is\nrelevant because it consolidates recent developments in LLM-assisted testing and helps identify research gaps\ninvolving coverage improvement and optimization. Similarly, A Survey of Unit Test Case Generation Methods\n(2026) examined recent developments in automated unit-test generation, including LLM-based approaches. This\nwork provides a basis for comparing conventional and LLM-based techniques and identifying opportunities to\nimprove test-suite coverage and efficiency. Overall, the literature demonstrates significant progress in automated\ntest generation, search-based optimization, code-aware language models, and coverage-guided testing.\nHowever, an important research opportunity remains in integrating LLM-based test-case generation with\nexecution feedback and systematic coverage optimization. The proposed framework aims to address this gap by\ngenerating context-aware test cases, identifying uncovered statements and branches, reducing redundant test\ncases, and"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p3_c4",
+   "page": 3,
+   "text": "coverage optimization. The proposed framework aims to address this gap by\ngenerating context-aware test cases, identifying uncovered statements and branches, reducing redundant test\ncases, and evaluating the resulting test suite using code coverage and test-quality metrics.\n2.1.Research Gap\nExisting studies have investigated automated software test generation using search-based techniques and large\nlanguage models (LLMs). McMinn (2004) reviewed search-based software test-data generation techniques,\nestablishing the importance of optimization in automated testing. Schäfer et al. (2024) empirically evaluated\nLLM-based unit-test generation through TestPilot and examined statement and branch coverage. Wang et al.\n(2024) surveyed the applications, challenges, and future directions of LLMs in software testing. More recently,\nCelik and Mahmoud (2025) reviewed LLM-based automated test-case generation, while Tasarsu et al. (2026)\nsystematically analysed research on LLM-assisted test generation. Although these studies demonstrate progress\nin automated test generation, further research is warranted on integrating LLM-generated test cases with\niterative execution feedback, systematic coverage"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p3_c5",
+   "page": 3,
+   "text": "Although these studies demonstrate progress\nin automated test generation, further research is warranted on integrating LLM-generated test cases with\niterative execution feedback, systematic coverage optimisation, and redundant-test reduction. In particular, the\nproposed framework will investigate how coverage information can guide the generation of additional test cases\nwhile maintaining test validity and controlling execution costs. Its effectiveness will be evaluated using statement\ncoverage, branch coverage, fault detection, test-suite size, and execution time. The precise novelty of this\nintegrated approach should be established through a detailed comparison with existing methods.\n2.2.Research Contributions\nThe proposed research, titled “Large Language Model-Assisted Software Testing with Automated Test Generation\nand Coverage Optimisation,” aims to develop an integrated framework for generating and optimising software\ntest cases using large language models. The framework will generate test cases based on source code and\nfunctional requirements, execute the generated tests, and analyse coverage reports to identify uncovered\nstatements and branches. Execution feedback will be"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p3_c6",
+   "page": 3,
+   "text": "test cases based on source code and\nfunctional requirements, execute the generated tests, and analyse coverage reports to identify uncovered\nstatements and branches. Execution feedback will be used to guide the iterative generation of additional test\ncases. An optimisation mechanism will be developed to identify redundant test cases and select an effective test\nsuite while maintaining important coverage objectives. The framework will also incorporate test validation to\nassess syntax correctness, executability, and assertion validity. Its performance will be evaluated using statement\ncoverage, branch coverage, test-case validity, fault-detection capability, execution time, and test-suite size.\nFinally, the proposed approach will be compared with conventional automated testing methods and baseline\nLLM-based techniques to assess its effectiveness in improving software testing quality and reducing unnecessary\ntesting effort."
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p4_c1",
+   "page": 4,
+   "text": "Acta Innovations • 2026 • No. 63: 1998-2004 • 2001\n\nwww.actainnovations.com\n\n• ISSN 2300-5599 • © 2026\n\n3. Proposed Methodology\nThe system accepts source code, functional requirements, and available documentation. It analyses functions,\nparameters, control-flow conditions, branches, and relevant program dependencies to identify the components\nrequiring testing. The LLM receives the source code and extracted program context and generates candidate test\ncases. Each candidate contains test inputs, expected outcomes or assertions, and the conditions it is intended to\nexercise. The generated cases should include normal inputs, boundary conditions, and relevant exceptional\ninputs. The generated tests undergo syntax checking, test-framework validation, and execution. Invalid or nonexecutable tests are corrected or regenerated. The execution results are recorded to distinguish passing tests,\nfailing tests, and tests that cannot be executed. The framework measures statement and branch coverage using\nan appropriate coverage-analysis tool. It identifies uncovered statements and decision branches and supplies\nthis information to the LLM as additional context. The LLM then generates further"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p4_c2",
+   "page": 4,
+   "text": "using\nan appropriate coverage-analysis tool. It identifies uncovered statements and decision branches and supplies\nthis information to the LLM as additional context. The LLM then generates further test cases intended to exercise\nthe uncovered program elements. After coverage-guided generation, the framework identifies redundant tests\nand selects a smaller, effective test suite. Test removal should preserve the required coverage objectives.\nMutation testing can additionally assess whether the optimised test suite detects deliberately introduced\nprogram faults. The proposed framework is evaluated using statement coverage, branch coverage, mutation\nscore, test-case validity, test-generation time, test-execution time, and test-suite size. Its results are compared\nwith baseline LLM prompting and suitable conventional automated test-generation methods.\n\nFig.1.Proposed work flowcharts\n\n3.1.Experimental Setup and Evaluation Metrics\nThe proposed framework, Large Language Model-Assisted Software Testing with Automated Test Generation and\nCoverage Optimisation, is evaluated using a collection of software programs to assess the effectiveness of LLMbased test generation and coverage-guided"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p4_c3",
+   "page": 4,
+   "text": "Testing with Automated Test Generation and\nCoverage Optimisation, is evaluated using a collection of software programs to assess the effectiveness of LLMbased test generation and coverage-guided optimisation. The experimental setup consists of source-code\nanalysis, automated test-case generation using a large language model, test execution, coverage measurement,\nand test-suite optimisation. The generated test cases are validated for syntactic correctness, successful\nexecution, and their ability to identify potential defects. Code coverage is measured using statement coverage\nand branch coverage, while mutation testing is used to evaluate the effectiveness of the generated test cases in\ndetecting faults. The proposed framework is compared with baseline LLM-based test generation and an existing\nautomated test-generation approach under the same experimental conditions. The evaluation considers"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p5_c1",
+   "page": 5,
+   "text": "Acta Innovations • 2026 • No. 63: 1998-2004 • 2002\n\nwww.actainnovations.com\n\n• ISSN 2300-5599 • © 2026\nstatement coverage, branch coverage, test validity rate, mutation score, test-generation time, execution time,\nand the final number of test cases. These metrics provide a comprehensive assessment of the proposed\nframework in terms of testing effectiveness, computational efficiency, and test-suite quality.\n3.2.Results and Discussion\nThe experimental results are analysed to determine whether the proposed LLM-assisted framework improves\nsoftware testing effectiveness compared with the baseline approaches. Statement coverage and branch coverage\nare examined to assess the ability of the generated test cases to execute different parts of the program and\nexplore alternative control-flow paths. The coverage-guided feedback mechanism is intended to identify\nuncovered statements and branches and generate additional test cases to improve coverage. The validity rate is\nused to evaluate the proportion of generated test cases that can be successfully executed, while the mutation\nscore measures the framework’s ability to detect faults introduced through program modifications. Furthermore,"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p5_c2",
+   "page": 5,
+   "text": "proportion of generated test cases that can be successfully executed, while the mutation\nscore measures the framework’s ability to detect faults introduced through program modifications. Furthermore,\ntest-suite optimisation is analysed to determine whether redundant test cases can be removed without\nsignificantly reducing coverage or fault-detection capability. Generation time and execution time are also\nconsidered to evaluate the computational cost of the proposed approach. The findings should be compared with\nthose of the baseline methods to identify the strengths and limitations of the framework. The actual\nexperimental values must be inserted after testing; improvements in coverage, mutation score, or efficiency\nshould only be claimed when supported by the measured results.\n\n4. Conclusion\nThis research proposes an integrated framework for Large Language Model-Assisted Software Testing with\nAutomated Test Generation and Coverage Optimisation. The framework combines source-code analysis, LLMbased test generation, automated validation, test execution, coverage analysis, and test-suite minimisation. By\nusing execution feedback to identify uncovered program elements, the approach"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p5_c3",
+   "page": 5,
+   "text": "LLMbased test generation, automated validation, test execution, coverage analysis, and test-suite minimisation. By\nusing execution feedback to identify uncovered program elements, the approach aims to guide the generation\nof additional test cases and improve statement and branch coverage. Test-suite optimisation is intended to\nreduce redundant cases while preserving coverage objectives, and mutation testing provides an additional\nmeans of evaluating fault-detection effectiveness.\nThe proposed framework will be evaluated through comparative experiments using appropriate benchmark\nprograms and baseline testing methods. Statement coverage, branch coverage, mutation score, test validity,\ngeneration time, execution time, and test-suite size will be used to assess its performance. The findings will\nestablish whether integrating LLM-assisted generation with coverage-guided feedback and optimisation provides\nmeasurable benefits over the selected baselines. Future work may investigate adaptive prompting, additional\nprogramming languages, larger software systems, and integration with continuous integration and continuous\ndelivery pipelines. Overall, the research aims to contribute a"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p5_c4",
+   "page": 5,
+   "text": "adaptive prompting, additional\nprogramming languages, larger software systems, and integration with continuous integration and continuous\ndelivery pipelines. Overall, the research aims to contribute a systematic and experimentally validated approach\nto improving automated software testing.\n\nReferences\n1. Ammann, P., & Offutt, J. (2016). Introduction to Software Testing (2nd ed.). Cambridge University Press.\n2. Anand, S., Burke, E. K., Chen, T. Y., Clark, J., Cohen, M. B., Grieskamp, W., Harman, M., Harrold, M. J., &\nMcMinn, P. (2013). An orchestrated survey of methodologies for automated software test case generation.\nJournal of Systems and Software, 86(8), 1978–2001. https://doi.org/10.1016/j.jss.2013.02.061\n3. Arcuri, A., & Briand, L. (2011). A practical guide for using statistical tests to assess randomized algorithms in\nsoftware engineering. In Proceedings of the 33rd International Conference on Software Engineering (ICSE)\n(pp. 1–10). https://doi.org/10.1145/1985793.1985795\n4. Baldoni, R., Coppa, E., D’Elia, D. C., Demetrescu, C., & Finocchi, I. (2018). A survey of symbolic execution\ntechniques. ACM Computing Surveys, 51(3), Article 50. https://doi.org/10.1145/3182657\n5. Barr,"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p5_c5",
+   "page": 5,
+   "text": "R., Coppa, E., D’Elia, D. C., Demetrescu, C., & Finocchi, I. (2018). A survey of symbolic execution\ntechniques. ACM Computing Surveys, 51(3), Article 50. https://doi.org/10.1145/3182657\n5. Barr, E. T., Harman, M., McMinn, P., Shahbaz, M., & Yoo, S. (2015). The oracle problem in software testing:\nA survey. IEEE Transactions on Software Engineering, 41(5), 507–525.\nhttps://doi.org/10.1109/TSE.2014.2372785\n6. Bertolino, A. (2007). Software testing research: Achievements, challenges, dreams. In Future of Software\nEngineering (FOSE 2007) (pp. 85–103). IEEE. https://doi.org/10.1109/FOSE.2007.25\n7. Böhme, M., Pham, V.-T., & Roychoudhury, A. (2017). Coverage-based greybox fuzzing as Markov chain. In\nProceedings of the ACM SIGSAC Conference on Computer and Communications Security (pp. 1032–1043).\nhttps://doi.org/10.1145/3133956.3134020\n8. Cadar, C., Dunbar, D., & Engler, D. (2008). KLEE: Unassisted and automatic generation of high-coverage tests\nfor complex systems programs. In Proceedings of the 8th USENIX Symposium on Operating Systems Design\nand Implementation (OSDI) (pp. 209–224). USENIX Association."
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p6_c1",
+   "page": 6,
+   "text": "Acta Innovations • 2026 • No. 63: 1998-2004 • 2003\n\nwww.actainnovations.com\n\n• ISSN 2300-5599 • © 2026\n9. Celik, & Mahmoud. (2025). A review of large language models for automated test case generation. Machine\nLearning and Knowledge Extraction, 7(3), Article 97. https://doi.org/10.3390/make7030097\n10. Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. de O., Kaplan, J., Edwards, H., et al. (2021). Evaluating large\nlanguage models trained on code. arXiv. https://arxiv.org/abs/2107.03374\n11. Daka, E., & Fraser, G. (2014). A survey on unit testing practices and problems. In Proceedings of the 2014\nIEEE 25th International Symposium on Software Reliability Engineering (pp. 201–211). IEEE.\nhttps://doi.org/10.1109/ISSRE.2014.11\n12. Feng, Z., Guo, D., Tang, D., Duan, N., Feng, X., Gong, M., Shou, L., et al. (2020). CodeBERT: A pre-trained\nmodel for programming and natural languages. In Findings of the Association for Computational Linguistics:\nEMNLP 2020 (pp. 1536–1547). https://doi.org/10.18653/v1/2020.findings-emnlp.139\n13. Fraser, G., & Arcuri, A. (2011). EvoSuite: Automatic test suite generation for object-oriented software. In\nProceedings of the 19th ACM SIGSOFT Symposium and the"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p6_c2",
+   "page": 6,
+   "text": "13. Fraser, G., & Arcuri, A. (2011). EvoSuite: Automatic test suite generation for object-oriented software. In\nProceedings of the 19th ACM SIGSOFT Symposium and the 13th European Conference on Foundations of\nSoftware Engineering (pp. 416–419). https://doi.org/10.1145/2025113.2025179\n14. Fraser, G., & Arcuri, A. (2013). Whole test suite generation. IEEE Transactions on Software Engineering, 39(2),\n276–291. https://doi.org/10.1109/TSE.2012.14\n15. Godefroid, P., Klarlund, N., & Sen, K. (2005). DART: Directed automated random testing. In Proceedings of\nthe ACM SIGPLAN Conference on Programming Language Design and Implementation (pp. 213–223).\nhttps://doi.org/10.1145/1065010.1065036\n16. Godefroid, P., Levin, M. Y., & Molnar, D. (2008). Automated whitebox fuzz testing. In Proceedings of the\nNetwork and Distributed System Security Symposium (NDSS).\n17. Gopinath, R., Jensen, C., & Groce, A. (2014). Code coverage for suite evaluation by developers. In\nProceedings of the 36th International Conference on Software Engineering (pp. 72–82).\nhttps://doi.org/10.1145/2568225.2568278\n18. Harman, M. (2007). The current state and future of search based software engineering. In Future of Software"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p6_c3",
+   "page": 6,
+   "text": "Conference on Software Engineering (pp. 72–82).\nhttps://doi.org/10.1145/2568225.2568278\n18. Harman, M. (2007). The current state and future of search based software engineering. In Future of Software\nEngineering (FOSE 2007) (pp. 342–357). IEEE. https://doi.org/10.1109/FOSE.2007.29\n19. Jia, Y., & Harman, M. (2011). An analysis and survey of the development of mutation testing. IEEE\nTransactions on Software Engineering, 37(5), 649–678. https://doi.org/10.1109/TSE.2010.62\n20. Lemieux, C., Inala, J. P., Lahiri, S. K., & Sen, S. (2023). CodaMosa: Escaping coverage plateaus in test\ngeneration with pre-trained large language models. In Proceedings of the 45th IEEE/ACM International\nConference on Software Engineering (ICSE) (pp. 919–931).\n21. Li, Y., Choi, D., Chung, J., Kushman, N., Schrittwieser, J., Leblond, R., Eccles, T., et al. (2022). Competitionlevel code generation with AlphaCode. Science, 378(6624), 1092–1097.\nhttps://doi.org/10.1126/science.abq1158\n22. McMinn, P. (2004). Search-based software test data generation: A survey. Software Testing, Verification and\nReliability, 14(2), 105–156. https://doi.org/10.1002/stvr.294\n23. Mesbah, A., Rice, A., & Zaidman, A. (2012). Automated"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p6_c4",
+   "page": 6,
+   "text": "software test data generation: A survey. Software Testing, Verification and\nReliability, 14(2), 105–156. https://doi.org/10.1002/stvr.294\n23. Mesbah, A., Rice, A., & Zaidman, A. (2012). Automated testing of AJAX user interfaces: Challenges and tools.\nACM Transactions on the Web. Verify the exact title, volume, issue, pages, and DOI before submission.\n24. Miller, B. P., Fredriksen, L., & So, B. (1990). An empirical study of the reliability of UNIX utilities.\nCommunications of the ACM, 33(12), 32–44. https://doi.org/10.1145/96267.96279\n25. Ouedraogo, W. A. M. C., Kaboré, A. K., Li, Y., et al. (2026). Prompt engineering in LLMs for automated unit\ntest generation: A large-scale study. Empirical Software Engineering, 31(4), Article 103.\nhttps://doi.org/10.1007/s10664-026-10840-4\n26. Pacheco, C., Lahiri, S. K., Ernst, M. D., & Ball, T. (2007). Feedback-directed random test generation. In\nProceedings of the 29th International Conference on Software Engineering (ICSE) (pp. 75–84).\nhttps://doi.org/10.1109/ICSE.2007.37\n27. Schäfer, M., Nadi, S., Eghbali, A., & Tip, F. (2024). An empirical evaluation of using large language models\nfor automated unit test generation. IEEE Transactions on"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p6_c5",
+   "page": 6,
+   "text": "27. Schäfer, M., Nadi, S., Eghbali, A., & Tip, F. (2024). An empirical evaluation of using large language models\nfor automated unit test generation. IEEE Transactions on Software Engineering, 50(1), 85–105.\nhttps://doi.org/10.1109/TSE.2023.3334955\n28. Shang, Y., Zhang, Q., Fang, C., Gu, S., Zhou, J., & Chen, Z. (2025). A large-scale empirical study on finetuning large language models for unit testing. Proceedings of the ACM on Software Engineering, 2(ISSTA),\n1678–1700. https://doi.org/10.1145/3728951\n29. Wang, J., Huang, Y., Chen, C., Liu, Z., Wang, S., & Wang, Q. (2024). Software testing with large language\nmodels: Survey, landscape, and vision. IEEE Transactions on Software Engineering, 50(4), 911–936.\nhttps://doi.org/10.1109/TSE.2024.3368208\n30. Wang, Y., Wang, W., Joty, S., & Hoi, S. C. H. (2021). CodeT5: Identifier-aware unified pre-trained encoderdecoder models for code understanding and generation. In Proceedings of the 2021 Conference on"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p7_c1",
+   "page": 7,
+   "text": "Acta Innovations • 2026 • No. 63: 1998-2004 • 2004\n\nwww.actainnovations.com\n\n• ISSN 2300-5599 • © 2026\nEmpirical Methods in Natural Language Processing (pp. 8696–8708).\nhttps://doi.org/10.18653/v1/2021.emnlp-main.685\n31. Zhang, Q., Fang, C., Gu, S., Shang, Y., Chen, Z., & Xiao, L. (2025). Large language models for unit testing: A\nsystematic literature review. arXiv. https://arxiv.org/abs/2506.15227\n32. Zeller, A., Gopinath, R., Böhme, M., Fraser, G., Holler, C., & Staats, M. (2019). The Fuzzing Book. CISPA and\nSaarland University. https://www.fuzzingbook.org/\n33. Chen, B., et al. (2023). [Research on large language models for software testing and code generation].\nVerify the exact title, authors, venue, and DOI before citation.\n34. Godefroid, P., et al. (2017). [Research on neural or machine-learning-assisted automated software testing].\nVerify the exact title and publication details before citation.\n35. Li, Z., et al. (2023). [Research on LLM-assisted code generation and automated testing]. Verify the exact title,\nauthors, venue, and DOI before citation.\n36. Moradi Dakhel, A., et al. (2024). Effective test generation using pre-trained large language models and\nmutation testing."
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p7_c2",
+   "page": 7,
+   "text": "testing]. Verify the exact title,\nauthors, venue, and DOI before citation.\n36. Moradi Dakhel, A., et al. (2024). Effective test generation using pre-trained large language models and\nmutation testing. Information and Software Technology, 171, Article 107468.\nhttps://doi.org/10.1016/j.infsof.2024.107468\n37. Ryan, G., et al. (2024). Code-aware prompting: A study of coverage-guided test generation in regression\nsetting using LLM. Proceedings of the ACM on Software Engineering, 1(FSE), 951–971.\nhttps://doi.org/10.1145/3643769\n38. Tasarsu, et al. (2026). Test-case generation with large language models: A systematic review. Verify the full\nauthor list, exact title, and publication details. https://doi.org/10.1007/s10586-026-06021-z\n39. Wang, Y., et al. (2024). [Research on LLM-based automated test generation and evaluation]. Verify the exact\ntitle, authors, venue, and DOI before citation.\n40. Automated Unit Test Improvement using Large Language Models at Meta. (2024). In Proceedings of the\nACM International Conference on the Foundations of Software Engineering (FSE).\nhttps://doi.org/10.1145/3663529.3663839\n1. . Wang, J., Huang, Y., Chen, C., Liu, Z., Wang, S., & Wang, Q. (2024)."
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p7_c3",
+   "page": 7,
+   "text": "of the\nACM International Conference on the Foundations of Software Engineering (FSE).\nhttps://doi.org/10.1145/3663529.3663839\n1. . Wang, J., Huang, Y., Chen, C., Liu, Z., Wang, S., & Wang, Q. (2024). Software testing with large language\nmodels: Survey, landscape, and vision. IEEE Transactions on Software Engineering, 50(4), 911–936.\nhttps://doi.org/10.1109/TSE.2024.3368208\n2. Schäfer, M., Nadi, S., Eghbali, A., & Tip, F. (2024). An empirical evaluation of using large language models\nfor automated unit test generation. IEEE Transactions on Software Engineering, 50(1), 85–105.\nhttps://doi.org/10.1109/TSE.2023.3334955\n3. Ouedraogo, W. A. M. C., Kaboré, A. K., Tian, H., et al. (2024). LLMs and prompting for unit test generation: A\nlarge-scale evaluation. In Proceedings of the 39th IEEE/ACM International Conference on Automated\nSoftware Engineering (ASE 2024). https://doi.org/10.1145/3691620.3695330\n4. Ryan, G., Jain, S., Shang, M., Wang, S., Ma, X., Ramanathan, M. K., & Ray, B. (2024). Code-aware prompting:\nA study of coverage-guided test generation in regression setting using LLM. Proceedings of the ACM on\nSoftware Engineering, 1(FSE), 951–971. https://doi.org/10.1145/3643769\n5."
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p7_c4",
+   "page": 7,
+   "text": "Code-aware prompting:\nA study of coverage-guided test generation in regression setting using LLM. Proceedings of the ACM on\nSoftware Engineering, 1(FSE), 951–971. https://doi.org/10.1145/3643769\n5. Moradi Dakhel, A., Nikanjam, A., Majdinasab, V., Khomh, F., & Desmarais, M. C. (2024). Effective test\ngeneration using pre-trained large language models and mutation testing. Information and Software\nTechnology, 171, Article 107468. https://doi.org/10.1016/j.infsof.2024.107468\n6. McMinn, P. (2004). Search-based software test data generation: A survey. Software Testing, Verification and\nReliability, 14(2), 105–156. https://doi.org/10.1002/stvr.294\n7. 2. Schäfer, M., Nadi, S., Eghbali, A., & Tip, F. (2024). An empirical evaluation of using large language models\nfor automated unit test generation. IEEE Transactions on Software Engineering, 50(1), 85–105.\nhttps://doi.org/10.1109/TSE.2023.3334955\n8. 3. Wang, J., Huang, Y., Chen, C., Liu, Z., Wang, S., & Wang, Q. (2024). Software testing with large language\nmodels: Survey, landscape, and vision. IEEE Transactions on Software Engineering, 50(4), 911–936.\nhttps://doi.org/10.1109/TSE.2024.3368208\n9. 4. Celik, A., & Mahmoud, Q. H. (2025). A"
+  },
+  {
+   "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p7_c5",
+   "page": 7,
+   "text": "large language\nmodels: Survey, landscape, and vision. IEEE Transactions on Software Engineering, 50(4), 911–936.\nhttps://doi.org/10.1109/TSE.2024.3368208\n9. 4. Celik, A., & Mahmoud, Q. H. (2025). A review of large language models for automated test case generation.\nMachine Learning and Knowledge Extraction, 7(3), Article 97. https://doi.org/10.3390/make7030097\n10. 5. Tasarsu, M., Tokmak, A. V., & Catal, C. (2026). Test case generation using large language models: A\nsystematic literature review. Cluster Computing, 29, Article 227. https://doi.org/10.1007/s10586-026-\n06021-z"
+  }
+ ]
+}

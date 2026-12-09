@@ -1,0 +1,61 @@
+{
+  "limits": {
+    "chunk_size": 1200,
+    "chunk_overlap": 200,
+    "max_pages": null,
+    "min_chars_per_page": 50.0,
+    "cleaning": "1",
+    "max_papers": null
+  },
+  "papers": [
+    {
+      "paper_id": "W7150931570",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/W7150931570.json",
+      "source_sha256": "b3741f78d4aa14243575d9a802e44d1b57cfec676117a7973b311fc2674a86af",
+      "total_pages": 11,
+      "pages_read": 11,
+      "chars": 57226,
+      "chunks": 62,
+      "empty_pages": 0,
+      "repeated_lines": 0,
+      "truncated": false
+    },
+    {
+      "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/doi-10-62441-actainnovations-v63i-2527.json",
+      "source_sha256": "38fec343a6e9a2531d52bedd6d566cc9cb88b419ab4490963b5326186e863747",
+      "total_pages": 7,
+      "pages_read": 7,
+      "chars": 34741,
+      "chunks": 36,
+      "empty_pages": 0,
+      "repeated_lines": 5,
+      "truncated": false
+    },
+    {
+      "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e.json",
+      "source_sha256": "ea4dbef21376754f7fe75017315a006a409447895f747a1e1f85fda070fa4a7e",
+      "total_pages": 6,
+      "pages_read": 6,
+      "chars": 30466,
+      "chunks": 32,
+      "empty_pages": 0,
+      "repeated_lines": 2,
+      "truncated": false
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "extracted": 3,
+    "failed": 0,
+    "chunks": 130,
+    "skipped_unavailable": 11
+  }
+}

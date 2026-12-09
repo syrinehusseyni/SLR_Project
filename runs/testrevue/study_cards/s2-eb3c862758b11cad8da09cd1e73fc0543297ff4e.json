@@ -1,0 +1,57 @@
+{
+ "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+ "fingerprint": "29ef3d8474b5cefb",
+ "model": "openai/gpt-oss-20b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "Étude expérimentale avec une méthodologie multi-couches intégrant LLMs dans le pipeline de vérification de puces GPU.",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c7",
+   "page": 2,
+   "quote": "This research adopts a multi-layered methodology integrating Large Language Models (LLMs) into the semiconductor chip verification pipeline tailored for next-generation GPU systems.",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "verified",
+   "value": "Un jeu de données de vérification incluant des testbenches HDL, des fichiers d'assertion et des logs d'erreurs provenant de conceptions de puces GPU.",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c1",
+   "page": 2,
+   "quote": "We curated a representative verification dataset that includes HDL testbenches, assertion files, and error logs from realworld chip designs used in GPU systems.",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "verified",
+   "value": "instruction tuning via RLHF et contraintes de domaine dans le prompt",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p3_c2",
+   "page": 3,
+   "quote": "To maintain context integrity and reduce hallucination, we applied instruction tuning via Reinforcement Learning from Human Feedback (RLHF) and included domain constraints within the prompt conditioning.",
+   "note": ""
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "verified",
+   "value": "Réduction de 35,4 % du temps de vérification total et augmentation de 21,8 % de la couverture fonctionnelle lors du premier cycle de simulation.",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p3_c4",
+   "page": 3,
+   "quote": "The LLM-augmented verification flow achieved a 35.4% reduction in total verification time and a 21.8% increase in functional coverage within the first simulation cycle.",
+   "note": ""
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "rejected",
+   "value": "Risques liés aux hallucinations pouvant entraîner des sorties incorrectes.",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p5_c1",
+   "page": null,
+   "quote": "hallucination—the generation of plausible but incorrect outputs—still poses a tangible risk.",
+   "note": "citation absente du chunk cité (et des autres extraits) : recopie-la exactement"
+  }
+ ]
+}

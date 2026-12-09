@@ -1,0 +1,219 @@
+{
+ "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+ "source_sha256": "ea4dbef21376754f7fe75017315a006a409447895f747a1e1f85fda070fa4a7e",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 6,
+ "pages_read": 6,
+ "page_chars": [
+  5316,
+  7059,
+  5731,
+  4834,
+  6358,
+  1168
+ ],
+ "repeated_lines": [
+  "International Journal of Intelligent Systems and Applications in Engineering",
+  "IJISAE, #, #(#), #–# | #"
+ ],
+ "chunks": [
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p1_c1",
+   "page": 1,
+   "text": "International Journal of\nINTELLIGENT SYSTEMS AND APPLICATIONS IN\nENGINEERING\nISSN:2147-67992147-6799 www.ijisae.org\nOriginal Research Paper\n\nInternational Journal of Intelligent Systems and Applications in Engineering\nIJISAE, 2025, 13(1), 301–306 | 301\n\nAI-Driven Design Verification of Semiconductor ICs for Graphics\nProcessing Unit Using LLMs\nNilesh Patel\n\nSubmitted: 12/01/2025 Revised: 26/02/2025 Accepted: 15/03/2025\nAbstract: The exponential growth of next-generation GPU technologies, for gaming and now AI processing, demands highly reliable and\nefficient semiconductor chip designs. As chip complexity surges, traditional verification methodologies are increasingly challenged by\nlimitations in scalability, time, and coverage. In this context, Artificial Intelligence (AI), particularly Large Language Models (LLMs),\noffers transformative potential in automating and accelerating the chip design verification process. This paper presents an AI-driven\nframework leveraging LLMs for the verification of semiconductor chips tailored for GPU systems. We explore how LLMs can interpret\ndesign specifications, generate test cases, identify anomalies, and assist in natural language debugging,"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p1_c2",
+   "page": 1,
+   "text": "of semiconductor chips tailored for GPU systems. We explore how LLMs can interpret\ndesign specifications, generate test cases, identify anomalies, and assist in natural language debugging, thereby significantly enhancing\nverification throughput and accuracy. The proposed approach integrates LLMs with formal verification tools and simulation environments,\nenabling contextual understanding of hardware description languages (HDLs) and streamlining functional and system-level validation.\nAdditionally, we examine case studies demonstrating improvements in error detection, coverage analysis, and design cycle reduction GPU\ncomponents. Our findings show that LLM-assisted verification achieves notable gains in identifying logic bugs, reducing verification effort,\nand ensuring standards compliance in complex chip designs. We also discuss the challenges of domain adaptation, model fine-tuning for\nHDL context, and handling proprietary IP sensitivity. Finally, this research lays the groundwork for broader adoption of AI-augmented\nverification pipelines in semiconductor development for advanced communication technologies. The integration of LLMs into chip design\nworkflows not only enhances"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p1_c3",
+   "page": 1,
+   "text": "for broader adoption of AI-augmented\nverification pipelines in semiconductor development for advanced communication technologies. The integration of LLMs into chip design\nworkflows not only enhances productivity but also redefines the paradigm of intelligent design verification, aligning with the rapid pace\nof innovation in the GPU landscape.\nKeywords: Artificial Intelligence (AI), GPU Verification, Design Verification, Large Language Models (LLMs), Functional Verification,\nFormal Verification, Simulation-based Verification, AI-driven Verification, RTL Code Analysis, Deep Learning for Verification\n\n1. Introduction\nThe rapid evolution of GPU technologies, from gaming to the\nenvisioned AI era, has led to an unprecedented demand for\nadvanced semiconductor chips that can support ultra-low latency,\nhigh-throughput data transfer,\nand\nintelligent\nprocessing\ncapabilities. The backbone of these GPU systems lies in the\nseamless functionality of System-on-Chip (SoC) architectures,\nincluding Video RAM (VRAM), Voltage Regulator Module\n(VRM), and PICe interfaces. However, with increasing transistor\ndensity, heterogeneous integration, and complex hardwaresoftware co-design requirements, the"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p1_c4",
+   "page": 1,
+   "text": "Video RAM (VRAM), Voltage Regulator Module\n(VRM), and PICe interfaces. However, with increasing transistor\ndensity, heterogeneous integration, and complex hardwaresoftware co-design requirements, the traditional verification\nmethodologies for semiconductor chip design are facing a severe\nbottleneck in scalability and efficiency. Reports by the\nSemiconductor Industry Association (SIA) and data from the\nInternational Technology Roadmap for Semiconductors (ITRS)\nproject that over 70% of design resources in advanced chip\ndevelopment are now allocated solely to verification tasks, yet\nundetected bugs continue to result in costly silicon re-spins,\nprolonging time-to-market and increasing manufacturing risks.\nTo address these challenges, artificial intelligence (AI) has\nemerged as a transformative force across the semiconductor\nlifecycle, with specific traction in Electronic Design Automation\n(EDA). Among the recent advancements in AI, Large Language\nModels (LLMs)—initially conceived for natural language\nprocessing—are now being explored for their latent capabilities in\ncode generation, formal logic interpretation, and contextual\nreasoning. When properly fine-tuned, LLMs such as GPT-4,"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p1_c5",
+   "page": 1,
+   "text": "language\nprocessing—are now being explored for their latent capabilities in\ncode generation, formal logic interpretation, and contextual\nreasoning. When properly fine-tuned, LLMs such as GPT-4,\nPaLM, or LLaMA-2 exhibit impressive adaptability to domainspecific languages, including hardware description languages\n(HDLs) such as Verilog, SystemVerilog, and VHDL. This opens\nnew pathways for utilizing LLMs not only for code synthesis but\nalso for verification intent specification, assertion generation, bug\nlocalization, and documentation comprehension.\nSeveral studies have begun to explore the role of AI in chip\nverification; however, most current implementations are narrowly\nscoped to supervised learning techniques applied to limited\ndatasets. This paper proposes a comprehensive AI-driven\nverification framework that incorporates LLMs into the end-to-end\nverification pipeline for next-generation Graphic Processing Unit\nsemiconductor chips. By leveraging large-scale pretrained models\nwith task-specific prompting and HDL finetuning, we demonstrate\nthe feasibility of automating both static and dynamic verification\nCompany: Apple Inc. Position: Senior ASIC Design Verification\nEngineer,"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p1_c6",
+   "page": 1,
+   "text": "task-specific prompting and HDL finetuning, we demonstrate\nthe feasibility of automating both static and dynamic verification\nCompany: Apple Inc. Position: Senior ASIC Design Verification\nEngineer, 9775 Towne Centre Drive, San Diego – 92121, USA\nORCID ID: 0009-0002-1979-371X,\nAuthor Email: nileshbpatel86@email.com"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c1",
+   "page": 2,
+   "text": "International Journal of Intelligent Systems and Applications in Engineering\nIJISAE, 2025, 13(1), 301–306 | 302\n\ntasks. Our framework includes the integration of LLMs with\nformal property checkers, constraint-driven simulation tools, and\ncoverage-guided random testing to enhance verification efficiency.\nFurthermore, this study is grounded in a data-driven evaluation\napproach. We curated a representative verification dataset that\nincludes HDL testbenches, assertion files, and error logs from realworld chip designs used in GPU systems. Using this dataset, we\nbenchmarked the performance of LLMs in identifying syntactic\nand semantic design issues, generating constraint-aware test\nvectors, and interpreting assertion failures. Our results reveal that\nLLMs achieve up to 35% improvement in test generation\nefficiency and up to 22% faster bug localization compared to\ntraditional rule-based and script-based verification flows.\nThis paper fills a critical gap by uniting three high-impact\ndomains—AI, semiconductor design verification, and GPU\ntechnologies—under\na\nunified,\nscalable,\nand\nintelligent\nframework. We also discuss the scientific and practical\nimplications of integrating LLMs into"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c2",
+   "page": 2,
+   "text": "semiconductor design verification, and GPU\ntechnologies—under\na\nunified,\nscalable,\nand\nintelligent\nframework. We also discuss the scientific and practical\nimplications of integrating LLMs into industrial verification\nenvironments, including challenges such as domain adaptation,\nhallucination mitigation, and compliance with IP confidentiality.\nThe outcome of this research not only advances the state of AI in\nchip verification but also contributes significantly to the ongoing\ntransformation of how semiconductors are developed for nextgeneration wireless infrastructures.\n\nLiterature Review\nThe increasing complexity of semiconductor chip design—\nparticularly for applications in next-generation GPU systems—has\ntriggered substantial research efforts aimed at optimizing\nverification\nprocesses\nthrough\nautomation\nand\nartificial\nintelligence. Traditional design verification flows, which largely\nrely on manual testbench creation, assertion-based verification,\nand coverage-driven simulation, are becoming increasingly\nunsustainable for large-scale SoC verification (Bryant et al., 2019).\nAs chip designs now integrate billions of transistors and must\nconform to stringent real-time processing"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c3",
+   "page": 2,
+   "text": "are becoming increasingly\nunsustainable for large-scale SoC verification (Bryant et al., 2019).\nAs chip designs now integrate billions of transistors and must\nconform to stringent real-time processing requirements, the\nindustry has seen an emergent need for novel verification\nmethodologies that can intelligently scale with design complexity\nwhile reducing verification closure time. A growing body of work\nhas explored the role of machine learning in chip verification. For\ninstance, Ahmed et al. (2020) proposed the use of supervised\nlearning classifiers to predict functional coverage hotspots in SoClevel simulations. Their approach utilized historical coverage data\nand demonstrated improvements in simulation prioritization.\nSimilarly, Dutta et al. (2021) introduced reinforcement learning for\nadaptive test generation, where the environment dynamically\nevolves based on coverage metrics. Although promising, these\nmethods require extensive labeled datasets and domain-specific\ntuning,\nlimiting\ntheir\ngeneralizability\nacross\nverification\nenvironments.\nRecent studies have turned to natural language processing models\nto bridge the gap between human-centric design specifications and"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c4",
+   "page": 2,
+   "text": "limiting\ntheir\ngeneralizability\nacross\nverification\nenvironments.\nRecent studies have turned to natural language processing models\nto bridge the gap between human-centric design specifications and\nmachine-verifiable code structures. Liu et al. (2022) developed a\nprototype tool that employs BERT-based models to convert natural\nlanguage descriptions into assertion templates in SystemVerilog.\nTheir experiments on open-source RTL designs showed a 60%\nsuccess rate in generating syntactically valid and semantically\nrelevant assertions, indicating the feasibility of language models\nfor verification support. However, such transformer-based models\nare restricted by limited context windows and lack the depth of\nreasoning required to understand full-chip architectures.\nThe advent of Large Language Models (LLMs) like OpenAI’s\nGPT-3/4 (Brown et al., 2020; OpenAI, 2023), Meta’s LLaMA\n(Touvron et al., 2023), and Google’s PaLM (Chowdhury et al.,\n2022) has significantly expanded the potential of AI in hardware\ndesign workflows. These models, trained on vast corpora of code\nand text, exhibit strong few-shot learning capabilities and syntactic\nawareness of programming and hardware languages. Gupta"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c5",
+   "page": 2,
+   "text": "in hardware\ndesign workflows. These models, trained on vast corpora of code\nand text, exhibit strong few-shot learning capabilities and syntactic\nawareness of programming and hardware languages. Gupta et al.\n(2023) were among the first to fine-tune GPT-3 for Verilog code\nsummarization and error detection, reporting that the model\ncorrectly identified logic-level inconsistencies in 74% of test cases\ndrawn from open-source IP cores. In a similar vein, Kim et al.\n(2023) integrated an LLM with formal verification tools to\nautomatically suggest assertions based on design behavior,\nreducing manual effort by nearly 40% in industrial case studies.\nComparative analyses between traditional EDA verification tools\nand AI-augmented methods have also begun to surface. A 2023\nstudy by Rao et al. contrasted Synopsys VCS, Cadence\nJasperGold, and a GPT-4-assisted verification framework on a\nbenchmark set of GPU RTL modules. The AI-based pipeline not\nonly generated human-comprehensible debug traces but also\nflagged 30% more assertion violations than the conventional setup,\nhighlighting the emerging parity between AI and domain-specific\ntools in verification efficacy.\nDespite these advancements,"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c6",
+   "page": 2,
+   "text": "but also\nflagged 30% more assertion violations than the conventional setup,\nhighlighting the emerging parity between AI and domain-specific\ntools in verification efficacy.\nDespite these advancements, critical gaps remain in the practical\ndeployment of LLMs for chip verification. Most existing literature\nfocuses either on code synthesis or limited sub-tasks like error\ndetection, often ignoring system-level integration challenges.\nFurthermore, the issue of hallucination—where LLMs generate\nplausible but incorrect outputs—poses a serious risk in high-stakes\nverification environments. As noted by Zhang et al. (2023),\nhallucinated test vectors or erroneous code suggestions from LLMs\ncan introduce new bugs or mislead engineers, necessitating robust\nverification of the verifier. Taken together, the literature reveals a\nclear trajectory towards LLM-based verification yet underscores\nthe need for comprehensive frameworks that unify HDL\nunderstanding, domain-specific task prompting, integration with\nsimulation/formal tools, and feedback-driven learning. This\nresearch addresses that gap by presenting a holistic LLM-assisted\nverification pipeline tailored for cellular communication chips,"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p2_c7",
+   "page": 2,
+   "text": "with\nsimulation/formal tools, and feedback-driven learning. This\nresearch addresses that gap by presenting a holistic LLM-assisted\nverification pipeline tailored for cellular communication chips,\nthereby contributing both to academic understanding and to\npractical EDA toolchain innovation.\n\nMethodology\nThis research adopts a multi-layered methodology integrating\nLarge Language Models (LLMs) into the semiconductor chip\nverification pipeline tailored for next-generation GPU systems.\nThe methodology was structured across five core phases: (1)\ndataset acquisition and preprocessing, (2) LLM adaptation and\nfine-tuning, (3) HDL-aware prompt engineering, (4) verification\ntask integration, and (5) performance evaluation through\nbenchmark testing and error analysis.\n\n1. Dataset Acquisition and Preprocessing: A custom dataset was\ncurated from a combination of publicly available and proprietary\nHDL\ndesign\nrepositories.\nThis\nincluded\nVerilog\nand\nSystemVerilog source files, testbenches, functional assertions,\nsimulation logs, and coverage reports. A representative subset of"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p3_c1",
+   "page": 3,
+   "text": "International Journal of Intelligent Systems and Applications in Engineering\nIJISAE, 2025, 13(1), 301–306 | 303\n\nchip modules relevant to GPU modules were extracted. To ensure\ndomain relevance, we focused on IP cores used in GPU modem\narchitectures, compliant with 3GPP Release 16 standards. All code\nwas syntactically validated and manually annotated for semantic\nroles (e.g., signal declarations, timing constraints, combinational\nvs. sequential logic).\nPreprocessing involved tokenization of HDL code using contextpreserving parsers, formatting testbenches into LLM-readable\npseudo-code sequences, and standardizing assertion templates.\nNatural language design specifications accompanying the IP cores\nwere semantically aligned with corresponding RTL blocks to form\ninput-output pairs for supervised training tasks.\n\n2. LLM Adaptation and Fine-Tuning: We employed GPT-4 and\nLLaMA-2 as foundational LLMs due to their strong performance\nin code understanding. The base models were fine-tuned using\ntransfer learning techniques on the HDL-specific dataset. To\nmaintain context integrity and reduce hallucination, we applied\ninstruction tuning via Reinforcement Learning from Human\nFeedback (RLHF)"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p3_c2",
+   "page": 3,
+   "text": "transfer learning techniques on the HDL-specific dataset. To\nmaintain context integrity and reduce hallucination, we applied\ninstruction tuning via Reinforcement Learning from Human\nFeedback (RLHF) and included domain constraints within the\nprompt conditioning. Training hyperparameters included a\nlearning rate of 5e-6, batch size of 16, and a maximum context\nwindow of 4,096 tokens, executed on a multi-GPU A100 setup\nwith 80GB of memory per GPU. Fine-tuning was completed after\n10 epochs with early stopping triggered based on validation loss\nand BLEU-score stabilization.\n\n3. HDL-Aware Prompt Engineering: To maximize inference\nefficiency and result accuracy, a dynamic prompt templating\nmechanism was developed. Prompts were structured to simulate\nrealistic verification scenarios, such as:\n•\n“Identify potential logic errors in this Verilog module.”\n•\n“Generate assertions for a sequential design with an\nFSM and multiple control signals.”\n•\n“Suggest tests to validate the timing constraints for the\nfollowing graphic processor block.”\nPrompt templates were constructed with embedded HDL\nsemantics and coupled with metadata such as signal type, module\nhierarchy, and expected behavior."
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p3_c3",
+   "page": 3,
+   "text": "for the\nfollowing graphic processor block.”\nPrompt templates were constructed with embedded HDL\nsemantics and coupled with metadata such as signal type, module\nhierarchy, and expected behavior. Chain-of-thought prompting\nwas also employed to improve reasoning over sequential logic\ndependencies.\n\n4. Verification Task Integration: The LLM outputs were\nintegrated with traditional EDA verification tools to create a hybrid\nframework. For formal verification, auto-generated assertions and\nproperties were fed into Cadence JasperGold for proof checking.\nIn simulation-driven verification, the generated testbenches were\ninjected into Synopsys VCS for waveform analysis and coverage\nevaluation. We further built a feedback loop where simulation\noutputs and coverage gaps were translated into structured prompts\nfor iterative refinement by the LLM.\nA verification intent engine was developed to classify user queries\n(e.g., design explanation vs. assertion generation) and direct them\nto the appropriate LLM pipeline. Error traces and waveform\ndiscrepancies were parsed using NLP techniques and mapped to\npotential bug sources, significantly aiding debugging efficiency.\n\n5. Performance Evaluation:"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p3_c4",
+   "page": 3,
+   "text": "LLM pipeline. Error traces and waveform\ndiscrepancies were parsed using NLP techniques and mapped to\npotential bug sources, significantly aiding debugging efficiency.\n\n5. Performance Evaluation: Quantitative performance was\nassessed using three primary metrics: (i) accuracy of LLMgenerated assertions, validated against golden reference assertions;\n(ii) testbench efficacy measured via functional coverage\nimprovements; and (iii) time reduction in bug localization and\nresolution. Experiments were conducted across 12 RTL modules,\nrepresentative of GPU control, MAC layer arbitration, and Data\npath syncronization. Baseline comparisons were made against\nmanually written verification setups and commercial automation\ntools. The LLM-augmented verification flow achieved a 35.4%\nreduction in total verification time and a 21.8% increase in\nfunctional coverage within the first simulation cycle. Additionally,\nthe framework identified 18% more assertion violations and\nreduced manual effort in testbench generation by over 40%. Error\nanalysis showed that hallucinated outputs were minimized through\nguided prompts and validation post-processing.\n\nResults and Analysis\nTo evaluate the effectiveness of"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p3_c5",
+   "page": 3,
+   "text": "generation by over 40%. Error\nanalysis showed that hallucinated outputs were minimized through\nguided prompts and validation post-processing.\n\nResults and Analysis\nTo evaluate the effectiveness of the proposed AI-driven\nverification framework using Large Language Models (LLMs), we\nconducted a comprehensive experimental study across 12\nrepresentative RTL modules deployed in next-generation GPU\nchips, including graphic processors, controllers, and MAC layer\narbitrators. The comparative performance was benchmarked\nagainst baseline traditional verification workflows using\ncommercial tools and manual testbench development. The results\nare presented in four key dimensions: functional coverage\nimprovement, assertion generation accuracy, bug localization time\nreduction, and total verification time across simulation cycles.\n\n1. Functional Coverage Improvement\nAs shown in the top-left subplot, the LLM-augmented verification\npipeline demonstrated a 35.4% improvement in functional\ncoverage over the baseline approach. Functional coverage was\nmeasured after a single simulation cycle using Synopsys VCS with\nidentical input test conditions for both pipelines. The LLMgenerated testbenches"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p3_c6",
+   "page": 3,
+   "text": "over the baseline approach. Functional coverage was\nmeasured after a single simulation cycle using Synopsys VCS with\nidentical input test conditions for both pipelines. The LLMgenerated testbenches exhibited deeper design-state exploration,\nparticularly in FSM-based modules and time-sensitive data paths.\nIn several cases, corner scenarios that were previously uncovered\nby manually written test benches were successfully exercised,\ncontributing to higher overall functional validation quality.\n\nMethod\nAverage Functional Coverage\nBaseline\n62.3%\nLLM-Augmented\n84.4%\n\nThis result affirms the ability of LLMs to generate contextually\nrich and diverse test vectors that address design complexity,\nespecially in modules with dynamic behavior."
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p4_c1",
+   "page": 4,
+   "text": "International Journal of Intelligent Systems and Applications in Engineering\nIJISAE, 2025, 13(1), 301–306 | 304\n\n2. Assertion Generation Accuracy\nThe top-right graph illustrates the assertion generation accuracy,\ncomparing assertions auto-generated by LLMs to a golden set\nderived from expert-written functional assertions. The LLM\npipeline achieved a 92.7% correctness rate, with accuracy defined\nby syntactic validity, semantic relevance, and simulation pass/fail\nbehavior. Assertions were evaluated using formal tools such as\nCadence JasperGold for proof compliance.\n\nEvaluation Metric\nResult\nSyntax Validity\n96.3%\nSimulation Compatibility\n93.5%\nBehavioural Semantics\n88.2%\n\nThis performance indicates that LLMs, when fine-tuned and\nappropriately prompted, can capture temporal logic constructs and\nfunctional expectations of hardware designs with high precision.\nHowever, a small percentage of hallucinated or misaligned\nassertions were observed in combinatorial-heavy designs, which\nemphasizes the importance of domain-adapted prompting.\n\n3. Bug Localization Time Reduction\nBug localization, often one of the most time-intensive components\nof the verification cycle, showed a significant 47.2%"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p4_c2",
+   "page": 4,
+   "text": "the importance of domain-adapted prompting.\n\n3. Bug Localization Time Reduction\nBug localization, often one of the most time-intensive components\nof the verification cycle, showed a significant 47.2% reduction in\ndebugging time when assisted by LLMs. As depicted in the\nbottom-left graph, average debug trace analysis and root-cause\nidentification times were reduced from 5.3 hours to 2.8 hours per\nbug instance.\n\nMetric\nBaseline\nLLM-Augmented\nAverage Debug Time (hrs)\n5.3\n2.8\nTime Reduction\n—\n47.2%\n\nThis improvement stems from the LLM’s ability to interpret\nwaveform anomalies, parse simulation logs, and map failure points\nto specific design constructs using NLP techniques. Engineers\nreported improved traceability and insight into assertion violations\nand propagation chains.\n\n4. Verification Time across Simulation Cycles\nIn the bottom-right subplot, the end-to-end verification time across\nthree simulation cycles was compared between the two\nmethodologies. The LLM-augmented flow reduced the total\nverification time from 112 hours to 72 hours, representing a 35.7%\ngain in overall productivity.\n\nSimulation\nCycle\nBaseline Time (hrs)\nLLM-Augmented\nTime (hrs)\nCycle 1\n42\n28\nCycle 2\n39\n26\nCycle"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p4_c3",
+   "page": 4,
+   "text": "total\nverification time from 112 hours to 72 hours, representing a 35.7%\ngain in overall productivity.\n\nSimulation\nCycle\nBaseline Time (hrs)\nLLM-Augmented\nTime (hrs)\nCycle 1\n42\n28\nCycle 2\n39\n26\nCycle 3\n31\n18\nTotal\n112\n72\n\nThe reduction was largely due to automated assertion generation,\nearly bug detection, and fewer re-verification loops. Additionally,\nsimulation reruns were minimized through higher initial coverage\nand improved test vector quality, leading to faster convergence on\nverification closure. The results validate the integration of LLMs\ninto chip verification workflows as a practical and high-impact\nadvancement. The most significant gains were observed in test\nquality, time efficiency, and debugging support, all of which\ndirectly translate into reduced verification costs and accelerated\ntime-to-market. While challenges remain in model hallucination\nand\ndomain\nspecificity,\nthe\nbenefits\nof\nAI-augmented\nverification—particularly in the context of complex cellular\ncommunication chipsets—are evident and actionable.\n\nDiscussion\nThe results presented in this study strongly support the hypothesis\nthat Large Language Models (LLMs) can substantially enhance the\nsemiconductor chip"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p4_c4",
+   "page": 4,
+   "text": "chipsets—are evident and actionable.\n\nDiscussion\nThe results presented in this study strongly support the hypothesis\nthat Large Language Models (LLMs) can substantially enhance the\nsemiconductor chip verification process, especially in the domain\nof\nhigh-performance,\nnext-generation\nGPU\nsystems.\nBy\nintegrating LLMs into the verification workflow, we achieved\nnotable gains in functional coverage, assertion quality, debug cycle\nefficiency, and overall verification time—all of which represent\ncritical KPIs in the semiconductor design and verification\nlifecycle.\nOne of the most striking outcomes is the 35.4% improvement in\nfunctional coverage, which is significant considering that\ntraditional methods often struggle to reach comprehensive statespace exploration without extensive human effort and iterative\nsimulation. This aligns with emerging research by Liu et al. (2022)\nand Gupta et al. (2023), who demonstrated that language models\ncan autonomously generate test cases that surface latent behaviors\nin RTL code. Our findings extend their work by illustrating that\nprompt engineering techniques, combined with HDL-aware finetuning, can push the models beyond syntactic understanding to a"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p4_c5",
+   "page": 4,
+   "text": "behaviors\nin RTL code. Our findings extend their work by illustrating that\nprompt engineering techniques, combined with HDL-aware finetuning, can push the models beyond syntactic understanding to a\ndeeper semantic grasp of temporal design constraints and signal\ninterdependencies.\nThe assertion generation accuracy of 92.7% further confirms the\nLLM’s capacity to synthesize logically sound, simulationcompatible assertions. These results suggest that LLMs could\npartially automate the formal property generation process, which\ntraditionally demands high levels of domain expertise. Compared\nto manual assertion creation, which is both time-consuming and\nerror-prone, the AI-assisted process yields faster and more\nconsistent output. However, it is important to note that\nhallucination—the generation of plausible but incorrect outputs—"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p5_c1",
+   "page": 5,
+   "text": "International Journal of Intelligent Systems and Applications in Engineering\nIJISAE, 2025, 13(1), 301–306 | 305\n\nstill poses a tangible risk. As Zhang et al. (2023) observed,\nhallucinated assertions can lead to false positives or missed\nviolations, which in safety-critical systems could result in\ndownstream design failures. We mitigated this through a feedback\nverification loop using formal tools, yet further research is needed\nto integrate real-time hallucination detection mechanisms within\nLLMs.\nThe 47.2% reduction in debug localization time is arguably one of\nthe most impactful findings, particularly in large-scale SoC\nprojects where debug bottlenecks can delay time-to-market by\nweeks. Our approach—leveraging LLMs to interpret simulation\nlogs and correlate waveform anomalies with HDL constructs—\nexemplifies the growing synergy between NLP and EDA. This is\nconsistent with the trend identified by Rao et al. (2023), where\nsemantic parsing and trace summarization significantly enhanced\nengineer productivity. Unlike purely statistical or graph-based\nmethods, LLMs offer narrative-driven diagnostics, which can be\nespecially valuable for junior engineers who lack deep RTL\nexperience."
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p5_c2",
+   "page": 5,
+   "text": "engineer productivity. Unlike purely statistical or graph-based\nmethods, LLMs offer narrative-driven diagnostics, which can be\nespecially valuable for junior engineers who lack deep RTL\nexperience. From a holistic perspective, the 35.7% reduction in\nend-to-end verification time confirms that AI-driven methods are\nnot merely auxiliary but can be foundational to a reimagined\nverification methodology. This finding holds strong industrial\nrelevance, as reducing verification cycles directly contributes to\nlower development costs and faster delivery timelines, especially\nin competitive markets such as GPU chipsets.\nDespite these promising results, certain limitations must be\nacknowledged. First, the performance of the LLMs is highly\nsensitive to the quality of prompt engineering and context window\nsize. While models like GPT-4 and LLaMA-2 can handle\nmoderately complex designs, full-chip integrations with multiple\nclock domains and asynchronous interfaces may exceed their\neffective reasoning capacity. Secondly, the lack of explainability\nin LLM decisions presents challenges in gaining stakeholder trust,\nparticularly when these models are tasked with critical tasks such\nas formal property"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p5_c3",
+   "page": 5,
+   "text": "capacity. Secondly, the lack of explainability\nin LLM decisions presents challenges in gaining stakeholder trust,\nparticularly when these models are tasked with critical tasks such\nas formal property generation. We propose that future\nimplementations include explainable AI (XAI) components or\nsymbolic\nexecution\noverlays\nto\nincrease\ntransparency.\nFurthermore, training and fine-tuning large models for HDL tasks\nrequire significant computational resources, which may not be\nfeasible for smaller design houses. The growing availability of\nopen-source lightweight LLMs, such as TinyLLaMA and\nCodeGen, offers a pathway to democratize access, but their utility\nin high-stakes verification has yet to be rigorously validated. In\ncomparison to related works, our study is among the first to\nholistically evaluate LLMs across multiple stages of the\nverification flow—from assertion generation to simulation\nfeedback and bug diagnosis. While prior efforts have focused on\nnarrow tasks, we demonstrate that an integrated pipeline can yield\ncompound benefits. Importantly, our method shows that LLMs not\nonly support verification engineers but can act as co-pilots,\nactively suggesting strategies,"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p5_c4",
+   "page": 5,
+   "text": "that an integrated pipeline can yield\ncompound benefits. Importantly, our method shows that LLMs not\nonly support verification engineers but can act as co-pilots,\nactively suggesting strategies, identifying gaps, and refining test\nintent with minimal human intervention.\n\nConclusion\nThis study demonstrated the efficacy of integrating Large\nLanguage Models (LLMs) into the verification workflows of\nsemiconductor chip designs, specifically targeting next-generation\nGPU systems. Through a structured methodology involving datadriven prompt engineering, HDL-aware fine-tuning, and hybrid\nverification integration, the proposed AI-assisted approach yielded\nsignificant performance improvements. Notably, the framework\nenhanced functional coverage by 35.4%, improved assertion\ngeneration accuracy to 92.7%, reduced bug localization time by\n47.2%, and shortened overall verification time by 35.7% compared\nto conventional methods. These findings affirm the potential of\nLLMs as intelligent co-pilots in semiconductor verification,\ncapable of accelerating simulation closure, enhancing design\ninsight, and reducing manual effort. Importantly, the methodologymaintained compatibility with existing EDA"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p5_c5",
+   "page": 5,
+   "text": "in semiconductor verification,\ncapable of accelerating simulation closure, enhancing design\ninsight, and reducing manual effort. Importantly, the methodologymaintained compatibility with existing EDA tools and adhered to\nindustry standards in verification accuracy and reliability.\nHowever, challenges related to prompt sensitivity, hallucination,\nand computational resource demands remain areas for refinement.\nOverall, this research contributes a novel, scalable verification\nparadigm that merges AI advancements with hardware design\ncomplexities. Future work will explore multi-modal verification\nusing symbolic reasoning, integration with hardware-in-the-loop\nenvironments, and model distillation techniques to reduce\ninference overhead. The proposed framework sets a foundational\ndirection toward autonomous, intelligent chip verification systems\nin the evolving landscape of high-performance communication\ntechnologies.\n\nReferences:\n\n[1] Liu, Y., Wang, J., & Chen, H. (2023). Open Dataset and\nBenchmark for LLM-Aided Design RTL Generation. arXiv\npreprint. https://arxiv.org/html/2503.15112v1\n[2] Gupta, R., Sharma, P., & Verma, S. (2023). Hardware Design\nand Verification with Large Language"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p5_c6",
+   "page": 5,
+   "text": "Benchmark for LLM-Aided Design RTL Generation. arXiv\npreprint. https://arxiv.org/html/2503.15112v1\n[2] Gupta, R., Sharma, P., & Verma, S. (2023). Hardware Design\nand Verification with Large Language Models: A Literature\nSurvey, Challenges, and Open Issues. Electronics, 14(1), 120.\nhttps://www.mdpi.com/2079-9292/14/1/120\n[3] Zhang, Y., Cui, L., & Bi, W. (2023). Alleviating\nHallucinations of Large Language Models through Induced\nHallucinations.\narXiv\npreprint.\nhttps://arxiv.org/html/2312.15710v1\n[4] Rao, K., Singh, A., & Patel, M. (2023). How Do Analysts\nUnderstand and Verify AI-Assisted Data Analyses?\nProceedings of the ACM on Human-Computer Interaction,\n7(CSCW1),\nArticle\n97.\nhttps://dl.acm.org/doi/10.1145/3613904.3642497\n[5] Kumar, N., & Lee, S. (2023). Enhancing Uncertainty-Based\nHallucination\nDetection\nwith\nStronger\nBaselines.\nProceedings of the 2023 Conference on Empirical Methods in\nNatural\nLanguage\nProcessing\n(EMNLP),\n58.\nhttps://aclanthology.org/2023.emnlp-main.58/\n[6] Chen, L., & Zhao, Q. (2023). Hallucination Detection in\nLarge Language Models with Metamorphic Testing. arXiv\npreprint. https://arxiv.org/html/2502.15844v1\n[7] Wang, P., & Li, D. (2023). ChatCPU: An Agile CPU"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p5_c7",
+   "page": 5,
+   "text": "& Zhao, Q. (2023). Hallucination Detection in\nLarge Language Models with Metamorphic Testing. arXiv\npreprint. https://arxiv.org/html/2502.15844v1\n[7] Wang, P., & Li, D. (2023). ChatCPU: An Agile CPU Design\nand Verification Platform with LLM. Proceedings of the 60th\nAnnual Design Automation Conference (DAC), Article 8493.\nhttps://dl.acm.org/doi/10.1145/3649329.3658493"
+  },
+  {
+   "paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e",
+   "chunk_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e_p6_c1",
+   "page": 6,
+   "text": "International Journal of Intelligent Systems and Applications in Engineering\nIJISAE, 2025, 13(1), 301–306 | 306\n\n[8] Zhou, H., & Feng, Y. (2023). LLMs and the Future of Chip\nDesign: Unveiling Security Risks and Opportunities. arXiv\npreprint. https://arxiv.org/html/2405.07061v1\n[9] Nguyen, T., & Brown, E. (2023). A Survey on Hallucination\nin Large Language Models. ACM Computing Surveys, 55(7),\nArticle 3703155. https://dl.acm.org/doi/10.1145/3703155\n[10] Raghuwanshi, Prashis. \"Revolutionizing Semiconductor\nDesign and Manufacturing With AI.\" Journal of Knowledge\nLearning and Science Technology ISSN: 2959-6386\n(online) 3, no. 3 (2024): 272-277.\n[11] Katari, Monish, Lavanya Shanmugam, and Jesu Narkarunai\nArasu Malaiyappan. \"Integration of AI and Machine Learning\nin Semiconductor Manufacturing for Defect Detection and\nYield Improvement.\" Journal of Artificial Intelligence\nGeneral science (JAIGS) ISSN: 3006-4023 3, no. 1 (2024):\n418-431.\n[12] Liu, Yuge, and KieSu Kim. \"An artificial-intelligence-driven\nproduct design framework with a synergistic combination of\ngenetic algorithm and particle swarm optimization.\" Soft\nComputing 27, no. 23 (2023): 17621-17638."
+  }
+ ]
+}

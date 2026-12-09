@@ -1,0 +1,490 @@
+{
+ "paper_id": "W4400484796",
+ "source_sha256": "8334ccf3de0555abd0153d01f684f68a76d4bc96b07f0dd07b78a821ae70a45e",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 12,
+ "pages_read": 12,
+ "page_chars": [
+  4982,
+  6594,
+  5539,
+  6883,
+  6454,
+  5685,
+  5191,
+  5528,
+  6930,
+  6783,
+  10538,
+  1297
+ ],
+ "repeated_lines": [
+  "FSE ’#, Mon # - Fri # July #, Porto de Galinhas, Brazil, Brazil",
+  "Alshawan and Harman, et al.",
+  "Automated Unit Test Improvement using Large Language Models at Meta"
+ ],
+ "chunks": [
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p1_c1",
+   "page": 1,
+   "text": "Automated Unit Test Improvement using Large Language Models\nat Meta\nNadia Alshahwan∗\nJubin Chheda\nAnastasia Finegenova\nBeliz Gokkaya\nMark Harman\nInna Harper\nAlexandru Marginean\nShubho Sengupta\nEddy Wang\nMeta Platforms Inc.,\nMenlo Park, California, USA\nABSTRACT\nThis paper describes Meta’s TestGen-LLM tool, which uses LLMs\nto automatically improve existing human-written tests. TestGen-\nLLM verifies that its generated test classes successfully clear a set\nof filters that assure measurable improvement over the original\ntest suite, thereby eliminating problems due to LLM hallucination.\nWe describe the deployment of TestGen-LLM at Meta test-a-thons\nfor the Instagram and Facebook platforms. In an evaluation on\nReels and Stories products for Instagram, 75% of TestGen-LLM’s\ntest cases built correctly, 57% passed reliably, and 25% increased\ncoverage. During Meta’s Instagram and Facebook test-a-thons, it\nimproved 11.5% of all classes to which it was applied, with 73% of\nits recommendations being accepted for production deployment\nby Meta software engineers. We believe this is the first report on\nindustrial scale deployment of LLM-generated code backed by such\nassurances of code improvement."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p1_c2",
+   "page": 1,
+   "text": "accepted for production deployment\nby Meta software engineers. We believe this is the first report on\nindustrial scale deployment of LLM-generated code backed by such\nassurances of code improvement.\nKEYWORDS\nUnit Testing, Automated Test Generation, Large Language Models,\nLLMs, Genetic Improvement.\nACM Reference Format:\nNadia Alshahwan, Jubin Chheda, Anastasia Finegenova, Beliz Gokkaya,\nMark Harman, Inna Harper, Alexandru Marginean, Shubho Sengupta, and Eddy\nWang. 2024. Automated Unit Test Improvement using Large Language Models at Meta. In Proceedings of the 32nd ACM Symposium on the Foundations\nof Software Engineering (FSE ’24), November 15–19, 2024, Porto de Galinhas,\nBrazil. ACM, New York, NY, USA, 12 pages. https://doi.org/XXXXXXX.\nXXXXXXX\n∗Author order is alphabetical. The corresponding author is Mark Harman.\nPermission to make digital or hard copies of all or part of this work for personal or\nclassroom use is granted without fee provided that copies are not made or distributed\nfor profit or commercial advantage and that copies bear this notice and the full citation\non the first page. Copyrights for components of this work owned by others than the\nauthor(s) must be honored."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p1_c3",
+   "page": 1,
+   "text": "for profit or commercial advantage and that copies bear this notice and the full citation\non the first page. Copyrights for components of this work owned by others than the\nauthor(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or\nrepublish, to post on servers or to redistribute to lists, requires prior specific permission\nand/or a fee. Request permissions from permissions@acm.org.\nFSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\n© 2024 Copyright held by the owner/author(s). Publication rights licensed to ACM.\nACM ISBN 978-1-4503-XXXX-X/18/06\nhttps://doi.org/XXXXXXX.XXXXXXX\n1\nINTRODUCTION\nAs part of our overall mission to automate unit test generation\nfor Android code, we have developed an automated test class improver, TestGen-LLM. TestGen-LLM uses two of Meta’s1 Large\nLanguage Models (LLMs) to extend existing, human-written, Kotlin\ntest classes by generating additional test cases that cover previously missed corner cases, and that increase overall test coverage.\nTestGen-LLM is an example of Assured Offline LLM-Based Software\nEngineering (Assured Offline LLMSE) [6].\nThat is, unlike other LLM-based code and test generation"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p1_c4",
+   "page": 1,
+   "text": "that increase overall test coverage.\nTestGen-LLM is an example of Assured Offline LLM-Based Software\nEngineering (Assured Offline LLMSE) [6].\nThat is, unlike other LLM-based code and test generation techniques, TestGen–LLM uses Assured Offline LLMSE to embed the\nlanguage models, as a service, in a larger software engineering\nworkflow that ultimately recommends fully formed software improvements rather than smaller code snippets. These fully-formed\ncode improvements are backed by verifiable guarantees for improvement and non-regression of existing behavior. A filtration\nprocess discards any test case that cannot be guaranteed to meet\nthe assurances.\nThe filtration process can be used to evaluate the performance of\na particular LLM, prompt strategy, or choice of hyper-parameters.\nFor this reason, we include telemetry to log the behavior of every\nexecution so that we can evaluate different choices. However, the\nsame infrastructure can also be used as a kind of ensemble learning\napproach to find test class improvement recommendations. TestGen-\nLLM thus has two use cases:\n(1) Evaluation: To evaluate the effects of different LLMs, prompting strategies, and hyper-parameters on the"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p1_c5",
+   "page": 1,
+   "text": "to find test class improvement recommendations. TestGen-\nLLM thus has two use cases:\n(1) Evaluation: To evaluate the effects of different LLMs, prompting strategies, and hyper-parameters on the automatically\nmeasurable and verifiable improvements they make to existing code.\n(2) Deployment: To fully automate human-independent test\nclass improvement, using a collection of LLMs, prompting\nstrategies, and hyper-parameters to automatically produce\ncode improvement recommendations that are backed by\n1The two LLMs used by TestGen-LLM were constructed at Meta for general purpose\ninternal use, but they are not the focus of this paper, which is about an LLM-agnostic\nensemble approach, its application to test class improvement at Meta and our experience with it at Meta’s Test-a-thons. Because details are commercially sensitive (and\nnot relevant to this paper), we do not give details of the two LLMs, simply calling them\n‘LLM1’ and ‘LLM2’ in this paper.\narXiv:2402.09171v1 [cs.SE] 14 Feb 2024"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p2_c1",
+   "page": 2,
+   "text": "FSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nAlshawan and Harman, et al.\n(a) Detailed automatically-generated documentation that measures the improvement achieved by the new version of\nthe test class;\n(b) Verifiable guarantees that the recommended test class does\nnot regress any important properties of the existing version of the test class.\nTestGen-LLM has been used in both of these modes. The evaluation mode was used as a prelude to deployment, allowing us to\ninvestigate and tune such choices of LLM, prompt strategy and\ntemperature. It was also used after initial deployment to tune parameters for the subsequent, more widespread, release of the tool\nto engineers at Meta. The evaluation mode also allows us to report\nfindings for evaluation (See Section 3.3).\nHaving arrived at sensible parameter choices, based on evaluation, TestGen-LLM was used at Meta to support engineers in\nvarious test improving activities, such as test-a-thons, in which\na focused team of engineers target a particular aspect of one of\nMeta’s products, in order to enhance existing testing.\nInitial planning for TestGen-LLM took place in spring 2023 [5],\nwith initial development in summer"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p2_c2",
+   "page": 2,
+   "text": "engineers target a particular aspect of one of\nMeta’s products, in order to enhance existing testing.\nInitial planning for TestGen-LLM took place in spring 2023 [5],\nwith initial development in summer and autumn, and evaluation\nand onward optimization through winter 2023. This paper describes\nTestGen-LLM and reports our experience in developing and deploying it, through these test-a-thons for Instagram and Facebook. The\nprimary contributions of the paper are:\n(1) The introduction of the first example of Assured LLM-based\nSoftware Engineering (Assured LLMSE) [6]. In particular, we\nbelieve this is the first paper to report on LLM-generated code\nthat has been developed independent of human intervention\n(other than final review sign off), and landed into large scale\nindustrial production systems with guaranteed assurances\nfor improvement over the existing code base.\n(2) In an evaluation on Reels and Stories products for Instagram,\n75% of TestGen-LLM test cases generated built correctly, 57%\npassed reliably, and 25% increased coverage.\n(3) A report on the qualitative and quantitative results of development, deployment and evolution at Meta in 2023. When\ndeployed to incrementally"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p2_c3",
+   "page": 2,
+   "text": "57%\npassed reliably, and 25% increased coverage.\n(3) A report on the qualitative and quantitative results of development, deployment and evolution at Meta in 2023. When\ndeployed to incrementally improve the coverage of production test classes on Instagram and Facebook more generally, TestGen-LLM was able to improve 10% of all classes to\nwhich it was applied and 73% of its test improvements were\naccepted by developers, and landed into production.\n(4) A description of the lessons learned, open problems and\nresearch challenges raised by this application of Assured\nLLMSE to software test improvement.\n2\nTHE TESTGEN-LLM SYSTEM\nTestGen-LLM achieves the assurances it offers to code reviewers\nby applying a series of progressively demanding semantic filters\nto candidate solutions generated by the language models. Figure 1\ndepicts the top level architecture of the TestGen-LLM system.\nThe first filter simply checks that the candidate code is fully\nbuildable within the existing infrastructure of the app under test.\nAny code that does not build is immediately discarded and thereby\nremoved from further consideration.\nThe second filter executes the generated tests, which build by\ndefinition, due"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p2_c4",
+   "page": 2,
+   "text": "the app under test.\nAny code that does not build is immediately discarded and thereby\nremoved from further consideration.\nThe second filter executes the generated tests, which build by\ndefinition, due to their clearing the first filter. Any test that does not\npass may reveal a fault. However, it is more likely that the test simply contains an incorrect assertion. We want an entirely automated\nworkflow. Without an automatable test oracle [7], TestGen-LLM\ncannot automatically determine whether a failing test has found\na bug, or whether it merely contains an incorrect test assertion.\nTherefore, TestGen-LLM discards any test case that does not pass\non first execution. The effect of this filter is to preserve only tests\nthat can be used for regression testing [50]. Such tests, since they\npass, protect the existing functionality of the system under test\nagainst future regressions.\nA test that passes on first execution, may only coincidentally pass\non the first occasion on which it is executed. More generally, a test\nthat passes on some occasions and fails on others, when executed\nin an entirely identical environment, is called a ‘flaky’ test [28].\nFlaky tests are one of the most"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p2_c5",
+   "page": 2,
+   "text": "executed. More generally, a test\nthat passes on some occasions and fails on others, when executed\nin an entirely identical environment, is called a ‘flaky’ test [28].\nFlaky tests are one of the most significant problems for industrial\nsoftware testing [19], and so we clearly do not want TestGen-LLM\nto introduce flakiness. TestGen-LLM thus uses the ‘passes’ filter\nto discard any flaky tests. The filter uses the simple, widely-used\nand effective approach of repeated execution [10, 28]; a test that\ndoes not pass on every one of five executions is deemed flaky. Since\nthe generated test cases are unit level tests, repeated execution is\na relatively computationally inexpensive approach to filtering out\nflaky tests.\nA candidate test case that passes through the first two filters is\nguaranteed to provide reliable signal for regression testing. However, it may simply repeat the test behaviour of one of the existing\ntests. Such duplication of test effort would be a waste of resources.\nFurthermore, there will be no meaningful way in which TestGen-\nLLM could reliably claim that the original test class had been improved in some measurable way. Therefore, the final filter applied\nto non-flaky"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p2_c6",
+   "page": 2,
+   "text": "there will be no meaningful way in which TestGen-\nLLM could reliably claim that the original test class had been improved in some measurable way. Therefore, the final filter applied\nto non-flaky passing tests measures their coverage. Any test that\ndoes not improve coverage is also discarded.\nThe candidate test cases that pass through all three filters are\nthus guaranteed to improve the existing test class, and to provide\nreliable regression test signal. The pre- and post-processing are\nsteps used to extract test cases and re-construct test classes.\n2.1\nAdvantages of code improvement style LLM\ncode generation\nTestGen-LLM uses an approach called ‘Assured LLM-based Software Engineering’ (Assured LLMSE) [6]. In the remainder of this\nsection, we set the principal advantages we have experienced from\nour development and deployment of TestGen-LLM, focusing on\nthose we believe likely to carry over to other Assured LLMSE applications, and are not confined merely to test generation.\n2.1.1\nMeasurable improvement. At Meta, a code change submitted\nto the Continuous Integration (CI) system is called a ‘diff’ (short\nfor differential). The diffs that TestGen-LLM generates include a\nprecise"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p2_c7",
+   "page": 2,
+   "text": "Measurable improvement. At Meta, a code change submitted\nto the Continuous Integration (CI) system is called a ‘diff’ (short\nfor differential). The diffs that TestGen-LLM generates include a\nprecise measurement of the improvement they offer. For testing, the\ngoal is to increase coverage, especially of corner cases that might\nhave been missed. The diffs submitted by TestGen-LLM document\ntheir own coverage improvement to support the claim that they\nimprove the code base.\n2.1.2\nVerifiable guarantees of non-regression. The diffs also include\nevidence of how they guard against regression. For test generation,"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p3_c1",
+   "page": 3,
+   "text": "Automated Unit Test Improvement using Large Language Models at Meta\nFSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nPre-Process\nPasses\nCandidate\ntest cases\nAssuredly\nimproved\ntest class\nLLMs\nYes\nYes\nYes\nNo\nNo\nNo\nOnward\ncode\nreview\nin CI\nBuilds\nImproves\ncoverage\nPost-Process\nFigure 1: TestGen-LLM top level architecture (an instance of Assured Offline LLMSE [6]).\nTestGen-LLM simply augments an existing test class with additional\ntest cases, retaining all existing test cases and thereby guaranteeing\nthere will be no regression, by construction.\nAssured LLMSE can also target operational characteristics, such\nas performance, for which it will necessarily rely on tests to guard\nagainst regression [6]. This was the motivation for our initial focus\non test generation: once we have reliable automated regression\ntesting at scale, we can use Assured LLMSE to target operational\ncode properties, such as performance.\n2.1.3\nEnsemble approach. Different LLMs have different strengths.\nEven the same LLM can produce multiple candidate solutions for\na given prompt. As our results show, although some prompts, parameters and underlying LLM technologies perform better than\nothers"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p3_c2",
+   "page": 3,
+   "text": "Even the same LLM can produce multiple candidate solutions for\na given prompt. As our results show, although some prompts, parameters and underlying LLM technologies perform better than\nothers for a given test class, each combination tends to contribute\nuniquely to the overall number of test cases found (See Section 3.3).\nIt is therefore highly advantageous to formulate the problem in such\na way that it is amenable to an ensemble-style learning approach\n[11]. In such an ensemble approach, the best aspects of many LLMs,\ntheir prompts and parameters, can also be combined to give an\noverall improvement recommendation.\nThe LLM produces code components, not entire programs. Components are composable, and therefore can be provided by multiple\ndifferent LLMs, working as an ensemble. For the test improvement\ninstance of Assured LLMSE, each component is a test case. Test\ncases compose very naturally to form a test classes and test suites.\nIn the more general case of Assured LLMSE [6], LLM recommendations can be defined as code modifications as they typically are\nfor automated repair [14, 15, 22, 31, 47]. Code modifications are also\ncomposable, and thereby support the overall ensemble"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p3_c3",
+   "page": 3,
+   "text": "recommendations can be defined as code modifications as they typically are\nfor automated repair [14, 15, 22, 31, 47]. Code modifications are also\ncomposable, and thereby support the overall ensemble approach to\nAssured LLMSE.\n2.1.4\nHelps humans; does not replace them. By seeking to improve\nexisting code and tests, rather than constructing them from scratch,\nTestGen-LLM works in concert with human engineering effort,\ninsights and domain expertise; it does not seek to replace them.\nTestGen-LLM builds on the positive aspects of language models,\nwhile simultaneously sidestepping two of the most pressing concerns, raised in the literature and wider community:\n• Whether language models will replace human coders (TestGen-\nLLM is a support not a replacement for humans).\n• Whether language model results can be relied upon (TestGen-\nLLM results come with guarantees that ensure they can be\nrelied upon).\nMore specifically, there has been much discussion on whether\nlanguage models will replace human coders, with many arguments\non all sides, and no shortage of opinions [12]. A debate also continues concerning whether LLMs are beneficial or harmful to education, for example, with arguments"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p3_c4",
+   "page": 3,
+   "text": "human coders, with many arguments\non all sides, and no shortage of opinions [12]. A debate also continues concerning whether LLMs are beneficial or harmful to education, for example, with arguments against [33], and broadly in\nfavor [20] of their use as educational tools, or as ways to support\nexisting human-led education efforts [30, 38, 42]. However, since\nTestGen-LLM is designed to be used as a support tool (to help engineers rather than to replace them), it is unnecessary for us to enter\ninto this discussion in this paper. Rather, TestGen-LLM’s goal is to\nprovide a recommender system [1], that leaves the software engineer in ultimate control of the code that lands into the code base.\nThis also ensures proper engineering oversight and accountability.\nThere has also been much discussion of the problems of relying\non machine-generated code, especially the problem of hallucination\n[12, 29]. The TestGen-LLM approach in particular (and the overall\nAssured LLMSE approach more generally), overcomes hallucination\nby providing automated verifiable guarantees about the semantic\nproperties of the code it recommends. These guarantees mean that\nthe language model itself plays its own role"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p3_c5",
+   "page": 3,
+   "text": "overcomes hallucination\nby providing automated verifiable guarantees about the semantic\nproperties of the code it recommends. These guarantees mean that\nthe language model itself plays its own role in self accountability,\nproviding at least as strong a semantic guarantee as many human\nengineers for the recommendations it makes.\n2.1.5\nCaters well to LLMs with limited token window size. The\nspecific formulation we used for test generation (as the problem\nof extending an existing test class), means that the test generation\napproach can be effective, even with a very small token window\nsize. This is because the test class is typically much smaller than\nthe class under test. TestGen-LLM can and does use prompts that\nprovide both the test class and the class under test.\nProviding the class under test does produce better results (as\none would expect, since Retrieval Augmented Generation is known\nto perform well [12]). Nevertheless, we have also been able to\nsuccessfully extend test classes by providing solely the existing test\nclass, and omitting the class under test and any other details from\nthe prompt. As our results show, prompts that use solely the test\nclass (and not the class"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p3_c6",
+   "page": 3,
+   "text": "by providing solely the existing test\nclass, and omitting the class under test and any other details from\nthe prompt. As our results show, prompts that use solely the test\nclass (and not the class under test) as part of the prompt context,\ncan still find additional tests. Moreover, such prompts found unique\ntests not found by other prompts (see results Section 3.3 for more\ndetails).\n3\nTESTGEN-LLM DEPLOYMENT\nIn a large company like Meta, it is typically not possible to simply\nswitch on a new technology once developed, and apply it at scale."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p4_c1",
+   "page": 4,
+   "text": "FSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nAlshawan and Harman, et al.\nFirst, we must perform initial trials, and then cautiously deploy a\nMinimal Viable Product (MVP), in a well-controlled environment\nthat allows us to gain experience, before migrating the technology to full deployment. If we simply deploy an MVP without first\ngaining this experience, then relatively small issues in the behavior of the technology can become considerably magnified at scale.\nThe magnifying effect of small inefficiencies, errors or overlooked\ndetails, force multiply at this kind of scale. To give a sense of the\nscale, note that the central repository receives well over 100,000\ncommits per week [19], while the apps under test have client-side\ncode bases of tens of millions of lines of code each, communicating\nwith back-end server-side infrastructure of hundreds of millions of\nlines of code.\nThe deployment workflow thus follows a gradual incremental\ndeployment plan, in which the MVP is gradually evolved and matured from proof of concept to deployed tool/infrastructure, over\na series of increasingly larger-scale, and increasingly less tightly\nconstrained trials. In the"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p4_c2",
+   "page": 4,
+   "text": "the MVP is gradually evolved and matured from proof of concept to deployed tool/infrastructure, over\na series of increasingly larger-scale, and increasingly less tightly\nconstrained trials. In the initial phases, the proto-MVP is applied\nat a very small scale, and in a tightly-controlled environment. In\nthe later stages, after working in changes from the feedback on\nthese initial deployments, the MVP becomes a more fully-fledged\nsoftware engineering tool and is deployed freestanding (without\ndetailed human oversight). In this section we describe the process\nby which we migrated from initial proof of concept to deployment.\n3.1\nInitial Trial\nAs an initial trial, we used an initial version of TestGen-LLM to create eight diffs and submitted these into Meta’s standard continuous\nintegration code review system.\nThe initial trial re-enforced the importance of giving individual\nguarantees per test case, and the value of the improvement assurances. The engineers who reviewed the initial diffs reported that\nthe following two additional features would maximize the ease and\nspeed with which they could review the recommendations from\nTestGen-LLM:\n1. The importance of individual test level"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p4_c3",
+   "page": 4,
+   "text": "reported that\nthe following two additional features would maximize the ease and\nspeed with which they could review the recommendations from\nTestGen-LLM:\n1. The importance of individual test level guarantees. In the\ninitial MVP, we had only implemented class-level improvement\nguarantees. That is, the overall test class is improved, but there\nwas no guarantee that each individual test case contributes to this\nimprovement. For example, one of the diffs that ultimately landed\ninitially contained four test cases. However, all four were only\nsuperficially different. By measuring the individual coverage contributed by each test case, the updated version of TestGen-LLM now\nautomatically weeds out such duplicated test effort. This ‘per test\ncase’ approach (rather than ‘per test class’) is slower to compute,\nbut it gives TestGen-LLM the overall ability to more easily mix and\nmatch the results from different LLMs and different responses from\nthe same LLM; the ensemble-style approach.\n2. Useful to give more coverage details: The TestGen-LLM initial\nMVP reported only the files for which the improvement suggestion\nachieves extra coverage. Some of the engineers who reviewed the\ndiffs asked"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p4_c4",
+   "page": 4,
+   "text": "to give more coverage details: The TestGen-LLM initial\nMVP reported only the files for which the improvement suggestion\nachieves extra coverage. Some of the engineers who reviewed the\ndiffs asked whether the tool could provide full specific coverage\ninformation for each file, compared to the original. The TestGen-\nLLM MVP was therefore updated to report all details of the coverage\nachieved.\nIn this way we are able to gain valuable insights on the initial\nversion of the tooling before deploying at wider scale. Based on\nthe lessons learnt from this initial trail, we went on to develop\na new version of TestGen-LLM, which was used as part of the\nnext available test-a-thon exercise, in which engineers specifically\nsought to write new tests and extend existing test cases. We describe\nthis next phase of deployment in the next section.\n3.2\nInstagram Test-a-thon November 2023\nWe used the the second version of the TestGen-LLM MVP to generate extra tests as part of the Instagram test-a-thon, which ran from\nNovember 15th - 20th 2023. Test-a-thons are regular human-centric\nactivities in which engineers seek allocate specific focused time to\nwriting test cases. In the November Instagram"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p4_c5",
+   "page": 4,
+   "text": "which ran from\nNovember 15th - 20th 2023. Test-a-thons are regular human-centric\nactivities in which engineers seek allocate specific focused time to\nwriting test cases. In the November Instagram test-a-thon, TestGen-\nLLM was used in a carefully managed way in order to assess its\nsuitability for wider and less closely-managed use.\nInitial calibration: The engineer leading the test-a-thon first identified an initial component of interest for her team, so that she could\nconfirm (or refute) that the diffs generated by the TestGen-LLM\nMVP would be suitable for consideration. TestGen-LLM produced\nthree diffs for this component, each with a single test class extension for one of three different sub-components. In all three cases,\nthe test class improvements were deemed acceptable. It was found\nthat the verifiable claims for improvement made it easy to accept\nand land these tests into production. The engineer also greatly appreciated the way in which the generated tests’ coding style closely\nmimicked that of the existing human–written test classes for each\nsub-component. Therefore, based on this initial trial, it was agreed\nto deploy TestGen-LLM as part of the test-a-thon.\nIdentifying"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p4_c6",
+   "page": 4,
+   "text": "mimicked that of the existing human–written test classes for each\nsub-component. Therefore, based on this initial trial, it was agreed\nto deploy TestGen-LLM as part of the test-a-thon.\nIdentifying the test classes to be targeted: During the three days\nof the test-a-thon, 36 engineers spent significant portions of their\ntime focused on writing additional test cases for specific Instagram\nproducts targeted by the test-a-thon. The test classes and products\nchosen for the test-a-thon were those that had been the subject of\nrecent intensive re-factoring activity.\nWhenever a diff was submitted by an engineer as part of the\ntest-a-thon process between 15th and 18th November 2023, TestGen-\nLLM was executed on the directory in which the test class resided,\nseeking to extend any of the test classes that reside in that directory.\nThere is a generally close correspondence between directories and\nsub-components. In particular, all test classes in the directory are\ntypically built using the same build rule and, therefore, TestGen-\nLLM thus automatically measures the additional coverage achieved\nover and above all the existing test classes residing in the same\ndirectory as the human-written test"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p4_c7",
+   "page": 4,
+   "text": "rule and, therefore, TestGen-\nLLM thus automatically measures the additional coverage achieved\nover and above all the existing test classes residing in the same\ndirectory as the human-written test class.\nSimulating a diff time deployment: There are two primary\nmodes in which automated testing can interpose in continuous\nintegration, which we typically call ‘diff’ time and ‘post-land’ time\n[2, 4]. At diff time, the tests are recommended to the engineer at\nthe time they submit a related diff, whereas at post-land time, the\ntest is recommended to the engineer at some arbitrary point after\nthey have landed the relevant diff.\nIn previous work on deployment of automated testing technology\nat Meta, we have repeatedly found that diff time deployment is far\nmore effective, because it maximizes relevance [19]. When a test is\nrecommended at diff time, the engineer concerned already has the"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p5_c1",
+   "page": 5,
+   "text": "Automated Unit Test Improvement using Large Language Models at Meta\nFSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nfull context of the existing testing in place, and the code under test.\nAs such, the engineer is in a much better position to quickly and\ncorrectly assess the recommended test. This increased relevance\ntypically maximizes the impact of the test recommender system\nand the signals it provides. For this reason, we seek to prioritize\ndiff time deployment, wherever possible.\nThrough the test-a-thon, we were able to gain experience of difftime deployment mode, and thereby gain insights and experience\non how this technology would play out when deployed in this mode.\nAlthough the potential reviewers had technically already landed\nsome of the diffs containing test classes extended by TestGen-LLM,\nthey were much more likely to have context, and to have only\nvery recently landed test classes in the same directory. However, we\ncannot claim that this was a perfect example of diff time deployment:\nTestGen-LLM might also have benefited from the fact that this was\na test-a-thon, and therefore, there was a greater-than-usual focus\non testing and the context in"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p5_c2",
+   "page": 5,
+   "text": "example of diff time deployment:\nTestGen-LLM might also have benefited from the fact that this was\na test-a-thon, and therefore, there was a greater-than-usual focus\non testing and the context in which the tests were being deployed.\nHow the TestGen-LLM diffs were constructed for the November Instagram Test-a-thon: We constructed the diff summaries\nand test plans and submitted them manually, but used only information computed directly by TestGen-LLM. Where we included\nany text in the summary indicating our own interpretation of the\nresults, this was contained in a blue-box “Note” to distinguish this\ntext as human-generated and not machine-generated. In the second Instagram test-a-thon (see Section 3.4) we fully automated the\nconstruction of the content and claims made by TestGen-LLM in\ndiff comments and test plans.\n3.2.1\nOutcomes from the first Instagram Test-a-thon. During the\nfirst test-a-thon, 36 engineers landed 105 unit test diffs, of which\n16 were generated by TestGen-LLM. In total, TestGen-LLM created\n17 diffs. One diff was abandoned because the test case did not\ninclude any assertion. 16 landed into production. The test case in\nthe rejected diff attempted to test a"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p5_c3",
+   "page": 5,
+   "text": "In total, TestGen-LLM created\n17 diffs. One diff was abandoned because the test case did not\ninclude any assertion. 16 landed into production. The test case in\nthe rejected diff attempted to test a partially implemented function,\nfor which the LLM code left a comment indicating that an assertion\nwas to be added as a “TODO”. The test case did extend coverage\n(simply by executing the previously unexecuted method-undertest), but it was rejected by the engineer reviewing the diff because\nit failed to contain an assertion.\nThe largest coverage improvement was achieved by a TestGen-\nLLM diff that covered a method not previously covered, and thus\ngenerated a lot of additional coverage, including:\n• 28 new files covered that were not previously covered.\n• 13 files which were previously partially covered, but for\nwhich the improved test class extended coverage\n• 3 A/B testing gate keepers (for which generated A/B decision\nmaking code was additionally covered).\nThe smallest coverage improvement was produced by a diff that\ncovered a single additional line (an early return) in a file that was\nalready partially covered by the existing test classes.\nAnonymized results for top 10 performers"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p5_c4",
+   "page": 5,
+   "text": "was produced by a diff that\ncovered a single additional line (an early return) in a file that was\nalready partially covered by the existing test classes.\nAnonymized results for top 10 performers among the 36 engineers at the the test-a-thon are shown in Table 1. As can be seen,\nTestGen-LLM landed in sixth place in rank order by number of tests\ngenerated. The table also reveals the way in which TestGen-LLM\nbehaves differently to test engineers. Whereas test engineers will\ntend to write a whole class of tests in a single diff, TestGen-LLM\nsubmits each test as a separate diff.\nrank\ntest author\nNo, of\nlines\ndiffs\ntests\ncovered\n1.\nThreads Engineer\n40\n1,047\n8\n2.\nHome Engineer\n34\n650\n6\n3.\nBusiness Engineer\n34\n443\n3\n4.\nSharing Engineer\n33\n816\n8\n5.\nMessaging Engineer\n18\n157\n2\n6.\nTestGen-LLM\n17\n1,460\n17\n7.\nFriends Engineer\n12\n143\n2\n8.\nHome Engineer\n10\n273\n2\n9.\nCreators Engineer\n10\n198\n3\n10.\nFriends Engineer\n10\n196\n5\nTable 1: Results from the First Instagram Test-a-thon, conducted in November 2023. Human test authors are named by\nthe product component on which they worked. The TestGen-\nLLM tool landed in sixth place overall, demonstrating its\nhuman-competitive added value.\nThis is because"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p5_c5",
+   "page": 5,
+   "text": "2023. Human test authors are named by\nthe product component on which they worked. The TestGen-\nLLM tool landed in sixth place overall, demonstrating its\nhuman-competitive added value.\nThis is because TestGen-LLM is extending existing test classes,\nwith additional test cases. It also allows the engineers to more easily\naccept or reject the recommendations, per test case. As a result,\nTestGen-LLM’s number of test cases per diff is always one; a fact\nwhich makes it superficially appear to be more productive in terms\nof diffs. However, since the ranking was computed in terms of the\nnumber of test cases landed, the rank position of TestGen-LLM is\na fair reflection of its productivity compared to human engineers\nduring the test-a-thon.\nAnother apparently anomalous result from the table is the number of lines covered by the 17 test cases generated by TestGen-LLM.\nAt first glance, it might appear that TestGen-LLM is able to cover\na great deal more than the human engineers. However, this result\narose due to a single test case, which achieved 1,326 lines covered.\nThis test case managed to ‘hit the jackpot’ in terms of unit test\ncoverage for a single test case. Because TestGen-LLM is"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p5_c6",
+   "page": 5,
+   "text": "result\narose due to a single test case, which achieved 1,326 lines covered.\nThis test case managed to ‘hit the jackpot’ in terms of unit test\ncoverage for a single test case. Because TestGen-LLM is typically\nadding to the existing coverage, and seeking to cover corner cases,\nthe typical expected number of lines of code covered per test case is\nmuch lower. For example, 6 of the 17 test cases it generated covered\nonly a single extra line. However, in all 17 cases, we manually verified that the generated test did, indeed, cover at least one additional\nvalid corner case, such as an early return and/or special processing\nfor special values such as null and empty list. The median number\nof lines of code added by a TestGen-LLM test in the test-a-thon was\n2.5. This is a more realistic assessment of the expected additional\nline coverage from a single test generated by TestGen-LLM.\n3.3\nEvaluation of LLMs and Prompts\nThe outcome of the first November Instagram test-a-thon gave us\nconfidence that we had a usable tool in TestGen-LLM. In particular,\nthe manual verification that the tests added valid corner cases,\nthe fact that the test style was appreciated by engineers, and the\noverall"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p5_c7",
+   "page": 5,
+   "text": "that we had a usable tool in TestGen-LLM. In particular,\nthe manual verification that the tests added valid corner cases,\nthe fact that the test style was appreciated by engineers, and the\noverall performance relative to human effort (see Table 1), provided\nthe evidence that it was worth developing the tool further, and\ndeploying it more widely.\nHowever, before deploying more widely, we needed to choose\nsuitable defaults for hyper parameters so that engineers could use"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p6_c1",
+   "page": 6,
+   "text": "FSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nAlshawan and Harman, et al.\nFigure 2: Sankey diagram showing the filtration process outcomes (as percentages of all test cases) from the Experimental\nStudy on Instagram components for Reels and Stories products, using the four prompt strategies from Table 2 and the\ntwo language models, LLM1 and LLM2.\nthe tool out-of-the-box without having to consider choices of settings. To tackle this need we switched TestGen-LLM from deployment mode to evaluation mode.\nWe undertook experiments to determine the the most favorable\nparameters among different temperatures, language models available, and prompts. We conducted experiments on two products for\nInstagram, Reels and Stories, to determine the differential performance of the two different language models (LLM1 and LLM2), and\nalso to investigate the unique contribution of each of four prompting strategies. This produced results over 86 Kotlin components\nwith existing human-written test classes (31 for Stories and 55 for\nReels) as follows:\n(1) 75% of test classes had at least one new test case that builds\ncorrectly.\n(2) 57% of test classes had at least one test case that"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p6_c2",
+   "page": 6,
+   "text": "test classes (31 for Stories and 55 for\nReels) as follows:\n(1) 75% of test classes had at least one new test case that builds\ncorrectly.\n(2) 57% of test classes had at least one test case that builds correctly and passes reliably.\n(3) 25% of test classes had at least one test case that builds correctly, passes and increases line coverage compared to all\nother test classes that share the same build target.\nThese results are depicted2 in the Sankey diagram [39] in Figure 2.\nIt was particularly striking that, although 57% of test classes have a\ntest that builds correctly and passes reliably, only 25% of classes had\na test that builds reliably, passes non-flakily and adds additional\nline coverage3.\nThe prompts used are set out in Table 2. We wanted to experiment with a variety of different prompting strategies. The\nprompt extend_coverage is the canonical example, which gives\nmaximal information and clear direction to the language model.\ncorner_cases was included specifically to focus on corner cases,\nwhile extend_test was included to investigate the potential to\n2This image was created from the data using the freely-available tool SankeyMatic\n(https://sankeymatic.com/build/)."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p6_c3",
+   "page": 6,
+   "text": "on corner cases,\nwhile extend_test was included to investigate the potential to\n2This image was created from the data using the freely-available tool SankeyMatic\n(https://sankeymatic.com/build/).\n3Unfortunately, although Jacoco is theoretically capable of collecting branch coverage,\nthis is not available at the scale of testing required by Meta, so we currently rely solely\non line coverage.\nfind solutions when only the test class is provided (and not the\nclass under test). Finally, statement_to_complete was included\nto investigate the alternative prompting style of making a statement\nthat should be completed by the language model. This is inspired by\nthe fact that language models are, inherently, predictive models for\ntext completion. As such, it seems reasonable that such a prompt\nought to have an advantage.\nUsing these four prompts and the two language models available,\nwe obtained the following results over the 86 test classes: Using\njust LLM1, TestGen-LLM was able to find 13 tests (15% of files have\nat least one new test). Three of the four prompts added unique\nvalue to the overall search: extend_coverage added 2 unique tests,\nwhile corner_cases and extend_test each added one"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p6_c4",
+   "page": 6,
+   "text": "(15% of files have\nat least one new test). Three of the four prompts added unique\nvalue to the overall search: extend_coverage added 2 unique tests,\nwhile corner_cases and extend_test each added one unique\ntest. Although it did succeed in finding test cases, the prompt\nstatement_to_complete failed to add any unique test cases, and\ntherefore made no unique individual contribution when using the\nLLM.\nUsing just LLM2, TestGen-LLM was able to find 16 tests (19%\nof files have at least one new test). All four prompts added unique\nvalue to the overall search: extend_coverage added 5 unique tests,\nwhile statement_to_complete and extend_test each added 2\nunique tests. corner_cases added 1 unique test.\nWe also found that generated test cases were most likely to build,\npass and extend coverage, with LLM temperature zero. However, the\neffect size was low compared to the nearest next-best temperatures\nof 0.2 and 0.5; all had approximately 4% success over all test cases\nsuggested4. We therefore set the default temperature to zero.\nBased on these results, it was decided to deploy TestGen-LLM for\nsubsequent test-a-thons with default temperature zero, default LLM\nset to LLM2 and default prompt"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p6_c5",
+   "page": 6,
+   "text": "set the default temperature to zero.\nBased on these results, it was decided to deploy TestGen-LLM for\nsubsequent test-a-thons with default temperature zero, default LLM\nset to LLM2 and default prompt extend_coverage. However, users\nwere free to deploy using other settings when applying the TestGen-\nLLM tool. In particular, for subsequent Instagram and Facebook\ntest-a-thons, the tool offered the option to perform a temperature\nsweep over all temperature settings (from 0.0 to 1.0 in steps of 0.1),\nthe option to select a particular prompt and the option to select\na particular LLM. The tool also offered an ‘LLM ensemble’ that\ncombines results from both then-available LLMs.\n3.4\nDeployment in TestGen-LLM-only\nInstagram Test-a-thon December 2023\nDuring the period 18th to the 20th of December 2023, the (now further improved) TestGen-LLM tool was run on the same directories\nthat were updated in the November test-a-thon. We chose these\nbecause they have been the target of recent human development so\nthey presented a challenge: to improve further on the combination\nof recent human and previous TestGen-LLM test effort.\nAlthough there was no human intervention in the generation\nof the diffs by"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p6_c6",
+   "page": 6,
+   "text": "so\nthey presented a challenge: to improve further on the combination\nof recent human and previous TestGen-LLM test effort.\nAlthough there was no human intervention in the generation\nof the diffs by TestGen-LLM, the recommendations were first considered by two of authors before being passed on to engineers.\nEngineers were also pre-warned that they may be receiving test\ncases generated by TestGen-LLM, although there was no other pretraining involved other than providing the context that the diffs\n4For a given attempt to extend a test class, there can be many attempts to generate a\ntest case, so the success rate per test case is typically considerably lower than that per\ntest class."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p7_c1",
+   "page": 7,
+   "text": "Automated Unit Test Improvement using Large Language Models at Meta\nFSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nPrompt\nPrompt\nname\nTemplate\nextend_test\nHere is a Kotlin unit test class: {existing_test_class}. Write an extended version of the test class that includes\nadditional tests to cover some extra corner cases.\nextend_coverage\nHere is a Kotlin unit test class and the class that it tests: {existing_test_class} {class_under_test}. Write an\nextended version of the test class that includes additional unit tests that will increase the test coverage of the\nclass under test.\ncorner_cases\nHere is a Kotlin unit test class and the class that it tests: {existing_test_class} {class_under_test}. Write an\nextended version of the test class that includes additional unit tests that will cover corner cases missed by the\noriginal and will increase the test coverage of the class under test.\nstatement_to_complete\nHere is a Kotlin class under test {class_under_test} This class under test can be tested with this Kotlin unit test\nclass {existing_test_class}. Here is an extended version of the unit test class that includes additional unit test\ncases that will cover methods,"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p7_c2",
+   "page": 7,
+   "text": "under test can be tested with this Kotlin unit test\nclass {existing_test_class}. Here is an extended version of the unit test class that includes additional unit test\ncases that will cover methods, edge cases, corner cases, and other features of the class under test that were\nmissed by the original unit test class:\nTable 2: The four primary prompts used in the deployment for the December 2023 Instagram and Facebook app test-a-thons\nthey would be receiving were generated by an MVP TestGen-LLM\ndeployment.\nThis deployment was entirely automated, with TestGen-LLM\nnow running automatically on these directories without human\nintervention. TestGen-LLM automatically generated 42 diffs that\nwere submitted for review. Of the 42 diffs:\n• 36 were accepted by the engineer reviewing them.\n• 4 were rejected and/or abandoned.\n• 2 were withdrawn.\nThe 2 withdrawn diffs each added coverage, but we recognized\nthat the files covered were unimportant. The reasons for the four\nrejected diffs were:\n(1) Generating tests for trivial methods under test (a getter\nmethod).\n(2) Failing to follow the ‘single responsibility per test case’ principle (2 rejected for this reason).\n(3) Failing to include an"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p7_c3",
+   "page": 7,
+   "text": "(1) Generating tests for trivial methods under test (a getter\nmethod).\n(2) Failing to follow the ‘single responsibility per test case’ principle (2 rejected for this reason).\n(3) Failing to include an assertion in the test case.\n3.4.1\nDeployment at the Facebook App Test-a-thon December 2023.\nIn this deployment, we had sufficient confidence to automatically\nsubmit recommendations from TestGen-LLM to engineers. There\nwas no engineer pre-training process, no specific test-a-thon expectations, and no additional context provided to the engineers.\nThis gave us a realistic assessment of the engineers’ response to\nLLM-generated test recommendations provided ‘out of the box’.\nOverall, over 50% of the diffs submitted were accepted by developers, a figure which rises to almost 70% of those which received\na review by developers. Specifically, of the 280 diffs generated by\nTestGen-LLM:\n• 144 were accepted by the engineer reviewing them.\n• 64 were rejected and/or abandoned.\n• 61 did not receive a review.\n• 11 were withdrawn.\n4\nQUANTITATIVE RESULTS FROM\nDEPLOYMENT\nThis section reports the overall results from the fully freestanding deployment at the November and December Instagram and\nPlatform"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p7_c4",
+   "page": 7,
+   "text": "review.\n• 11 were withdrawn.\n4\nQUANTITATIVE RESULTS FROM\nDEPLOYMENT\nThis section reports the overall results from the fully freestanding deployment at the November and December Instagram and\nPlatform\nSuccessful\nTotal\nSuccess\ntrials\ntrials\nrate\nFacebook\n490\n8,996\n0.05\nInstagram\n831\n23,535\n0.04\nTable 3: Results for the two different platforms. The technology was initially developed by the Instagram Product\nPerformance Organisation within Meta, hence its greater\nnumber of overall trials. The highest success rate for the\nFacebook platform may arise from the fact that there are 10x\nmore examples of human–written test cases for Facebook\ncompared to Instagram.\nFacebook app test-a-thons. All deployment data collection took\nplace between 29th Oct 2023 - 29th Dec 2023, during which period\nTestGen–LLM was deployed (and redeployed) through three different test-a-thons, with evolution an improvement in between each\niteration.\nIn total, over the three test-a-thons, 196 test classes were successfully improved, while the TestGen-LLM tool was applied to a\ntotal of 1,979 test classes. TestGen-LLM was therefore able to automatically improve approximately 10% of the test classes to which\nit was"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p7_c5",
+   "page": 7,
+   "text": "improved, while the TestGen-LLM tool was applied to a\ntotal of 1,979 test classes. TestGen-LLM was therefore able to automatically improve approximately 10% of the test classes to which\nit was applied. Over all, 73% of TestGen-LLM test improvements\nwere accepted by developers. This is an encouraging result for an\nautomated code improvement recommender system. For example,\nit compares favorably with previous attempts to deploy automated\nrepair at Meta (where 50% of recommended fix improvements were\naccepted and landed into production [31]).\nTable 3 shows the overall success rate, per test case generation\ntrial, over the two platforms: Facebook and Instagram. In this table,\na trial is an attempt to generate a new test case. A trial is only\nconsidered successful if the generated test case builds, passes, and\nincreases coverage over all existing test cases. As can be seen, the\nsuccess rate is similar for both platforms, although slightly higher\nfor Facebook than for Instagram. We believe that this difference\nmay be due to the difference in available training data. There is\napproximately one order of magnitude more human-written Kotlin\ntest code for Facebook then there is for Instagram."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p8_c1",
+   "page": 8,
+   "text": "FSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nAlshawan and Harman, et al.\nTemperature\nSuccessful\nTotal\nSuccess\ntrials\ntrials\nrate\n0.9\n50\n1,580\n0.03\n0.8\n18\n703\n0.03\n0.7\n12\n552\n0.02\n0.6\n7\n536\n0.01\n0.5\n4\n500\n0.01\n0.4\n16\n334\n0.05\n0.3\n5\n324\n0.02\n0.2\n3\n505\n0.01\n0.1\n4\n552\n0.01\n0.0\n1,215\n30,483\n0.04\nTable 4: Results for different temperature settings. After initial experimentation, zero was chosen as the default, hence\nits far greater number of overall trials.\nTable 4 shows the performance over both language models and\nall four prompts for different temperature settings. A ‘successful’\ntrial is one in which a test case is generated that passes all filters\n(successfully builds, passes reliably, and adds additional coverage\nover all existing tests, including previous LLM-generated tests).\nSince the default temperature setting was 0.0, this received by\nfar the greatest number of trials (30,483) during the test-a-thons.\nHowever, as can be seen, other temperature settings were used in\nthe deployment, since engineers applying the tool had the ability\nto select different temperatures.\nIt is interesting to note that good results were obtained for a\ntemperature of 0.4. It"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p8_c2",
+   "page": 8,
+   "text": "were used in\nthe deployment, since engineers applying the tool had the ability\nto select different temperatures.\nIt is interesting to note that good results were obtained for a\ntemperature of 0.4. It might be tempting to speculate that these\nresults should occasion a change in the default temperature setting.\nHowever, care is required in interpreting such results. In particular,\nthe results are based on very different sample sizes. Furthermore,\ndue to these results being obtained from deployment mode not\nexperimental mode, there are unavoidable confounding factors.\nThe primary comfounding factor is that tests are generated and\ndeployed incrementally in production (as stacks of diffs), accumulating coverage as they are deployed. Therefore, it becomes incrementally harder to increase coverage over additional production trails.\nExperimental mode is a kind of ‘dry run’ in which no tests are actually added and therefore additional coverage is always measured\nwith respect to the same baseline.\nCoverage growth is inherently logarithmic (over the number of\ntest cases generated). Therefore, as more coverage is achieved, it\nbecomes incrementally harder to achieve further improvements\nfrom"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p8_c3",
+   "page": 8,
+   "text": "Coverage growth is inherently logarithmic (over the number of\ntest cases generated). Therefore, as more coverage is achieved, it\nbecomes incrementally harder to achieve further improvements\nfrom the diminishing number of remaining coverage improvement\nopportunities. Therefore, any configuration setting (such as temperature) that receives a larger share of overall production deployment\ntrials is at a disadvantage compared to those that receive a smaller\nshare.\nFinally, we report the results for the two different language\nmodels used in the test-a-thons, overall (Table 5) and per platform\n(Table 6). Since LLM2 was the default model, it received a far greater\nnumber of trials and therefore care is required and interpreting the\nslight differences in performance between the models. These results\ndo, nevertheless, provide further confirmation of the finding that\nperformance overall is slightly better for the Facebook platform,\nLLM\nSuccessful\nTotal\nSuccess\ntrials\ntrials\nrate\nLLM1\n163\n3,173\n0.05\nLLM2\n1,157\n28,654\n0.04\nTable 5: Results for the two different LLMs. After initial execution LLM2 was chosen as the default, hence its greater\nnumber of overall trials.\nPlatform\nLLM\nSuccessful"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p8_c4",
+   "page": 8,
+   "text": "0.05\nLLM2\n1,157\n28,654\n0.04\nTable 5: Results for the two different LLMs. After initial execution LLM2 was chosen as the default, hence its greater\nnumber of overall trials.\nPlatform\nLLM\nSuccessful\nTotal\nSuccess\nused\ntrials\ntrials\nrate\nFacebook\nLLM1\n47\n719\n0.07\nInstagram\nLLM1\n116\n2,454\n0.05\nFacebook\nLLM2\n443\n8,146\n0.05\nInstagram\nLLM2\n714\n20,508\n0.03\nTable 6: Results for the two different platforms and LLMs.\nwhich enjoys a larger number of existing Kotlin human-written\ntests, compared to Instagram.\n5\nQUALITATIVE OBSERVATIONS FROM\nDEPLOYMENT\nIn this section we present observations and lessons learned from\ndeployment of a more qualitative nature. These will form the most\nimmediate future work in the technical development of current\nTestGen-LLM deployment, while Section 7 presents higher-level\ndirections for future work and open research problems on which\nwe would be interested in collaborating with and/or learning from\nthe wider research community.\nSource code analysis and manipulation have always been, and\nwill likely always remain important in Software Engineering [16].\nPrevious work has successfully used hybrids of static analysis and\nlanguage models, in which both applications of"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p8_c5",
+   "page": 8,
+   "text": "always been, and\nwill likely always remain important in Software Engineering [16].\nPrevious work has successfully used hybrids of static analysis and\nlanguage models, in which both applications of static analysis and\napplications of language models benefited [3, 24, 27, 36]. Many of\nour observations further underscore the potential of static analysis,\nand highlight the opportunities for combining static analysis with\nlanguage model inference. In particular, we envisage the following\nfour avenues for static analyses to improve LLM inference:\n1. LLM ‘self-plagiarism’: Since an LLM is, at heart, a probabilistic\ninference engine, it can be expected that it may produce the same\n(or similar) responses for the same prompt over multiple samples.\nWe observed that both LLM1 and LLM2 often generated almost\nidentical tests for the same prompt; different in name only. This\nmay also be a byproduct of the default temperature setting (zero),\nwhich is the most deterministic.\nAnecdotally, it seemed that tests generated were either almost\nverbatim copies of others previously generated, or very different.\nThey were never just ‘somewhat different’ on a ‘sliding scale’ of\nsyntactic and semantic"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p8_c6",
+   "page": 8,
+   "text": "that tests generated were either almost\nverbatim copies of others previously generated, or very different.\nThey were never just ‘somewhat different’ on a ‘sliding scale’ of\nsyntactic and semantic difference; the similarity between generated\ntests was ‘all or nothing’.\nPerhaps the nature of the conditional probability sampling makes\nthis behavior highly likely, and thus expected. In later, more mature,\nversions of TestGen-LLM we doubled down on this observation\nand included an extra filter to remove previously seen test cases."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p9_c1",
+   "page": 9,
+   "text": "Automated Unit Test Improvement using Large Language Models at Meta\nFSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nThe observation that similarity between generated tests was ‘all\nor nothing’ greatly simplified this filter, because it simply needed\nto check for syntactic equality of test bodies. Analyses that detect\nsemantically similar code, such as Type 2 and Type 3 clones [45]\nmay also be helpful here.\n2. Nuanced coverage reporting: It can happen that TestGen-LLM\nobtains valuable additional coverage, but not necessarily solely for\nthe class under test. It would be easy to automate the process of\nidentifying this case. Sometimes this could be very valuable, because\nit may test parts of the code that are hard to reach in other ways.\nAlternatively, where the class under test has little coverage and\nmost of the coverage improvement concerns other units, it may be\na sign of inadequate mocking.\nTestGen-LLM includes a filter for test flakiness. This tends to reduce any concerns about inadequate mocking. Nevertheless, further\nautomated static analysis and post processing can be applied, based\non a more nuanced analysis of the coverage achieved. As the most"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p9_c2",
+   "page": 9,
+   "text": "reduce any concerns about inadequate mocking. Nevertheless, further\nautomated static analysis and post processing can be applied, based\non a more nuanced analysis of the coverage achieved. As the most\nimmediate next step, we plan to flag the issue to code reviewers,\nso that they are more aware of situations in which generated tests\nmay be playing the role more of integration tests.\n3. Highlighting test need: Sometimes the generated tests included\na \"TODO\" (e.g., to write the assertion; see, for example, Section 3.2.1).\nWe did not land these tests into production. However, in some cases,\nthey indicated considerable potential coverage wins. In one case,\na series of such tests were generated for the class under test, each\nof which covered a non-trivial function in the class under test that\nwas not previously covered.\nAlthough these test cases did not include any assertions, they\ncould nevertheless add value simply by covering these functions\nand using the so-called ‘implicit oracle’ [7] (that the code should\nnot raise an exception). Furthermore, such cases might be useful as\nhints to human test writers, and may also create the initial template\nfor such a follow-up human-written test."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p9_c3",
+   "page": 9,
+   "text": "(that the code should\nnot raise an exception). Furthermore, such cases might be useful as\nhints to human test writers, and may also create the initial template\nfor such a follow-up human-written test. After all, the task ‘add\na suitable assertion to this generated test’ involves considerably\nless human effort than the task ‘write a brand new test case from\nscratch’.\n4. Re-prompting: Sometimes, newly-generated tests covered a\nsubset of the lines of the method under test, that had not previously\nbeen covered at all. This could be a situation where TestGen-LLM\nshould automatically recognize and re-prompt the LLM to try and\nachieve further coverage for this method. If it can: fine. If not,\nTestGen-LLM should flag this situation to the engineer. The human\nengineer will likely more easily fill in the gaps, now they have a\nstarting test template to work from.\n6\nRELATED WORK\nSoftware test generation is one of the most widely-studied topics within the more general area of what might be termed ‘Large\nLanguage Model-based Software Engineering’ (LLMSE) [12]. Wang\net al. [48] presented a literature review of 102 papers on testing,\ndebugging and repair, while Fan et al. [12] present a general"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p9_c4",
+   "page": 9,
+   "text": "‘Large\nLanguage Model-based Software Engineering’ (LLMSE) [12]. Wang\net al. [48] presented a literature review of 102 papers on testing,\ndebugging and repair, while Fan et al. [12] present a general survey,\nacross all software engineering applications, including software\ntesting.\nAlthough both surveys confirm the prevalence of LLM-based\ntest generation in the literature, no previous paper has tackled the\nproblem of extending existing test classes, nor reporting results on\nthe provision of measurable assurances for both the improvement\nand the absence of regressions. The primary technical novelty of\nthe present paper is to introduce this test extension application, as a\nspecific example of Assured LLMSE [6], while the main contribution\nis the experience report describing its development and deployment\nat Meta, where it has been applied to Facebook and Instagram. We\nbelieve this is the first instance of industrial deployment of Assured\nLLMSE.\nResults vary quite widely in the literature for coverage achieved\nby LLM-based test generation. For example, Siddiq et al. [44] reported that by generating tests from scratch (rather than seeking to\nimprove on existing tests) it is possible to"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p9_c5",
+   "page": 9,
+   "text": "for coverage achieved\nby LLM-based test generation. For example, Siddiq et al. [44] reported that by generating tests from scratch (rather than seeking to\nimprove on existing tests) it is possible to achieve 80% coverage on\nthe small examples in the ‘HumanEval’ data set using CodeX [32].\nHowever, they also report that generation from scratch achieved\nno more than 2% coverage on the EvoSuite SF110 data set [13].\nNaturally, one might expect that the coverage achievable would\ndepend partly on the size of the system, since larger systems have\nmore scope for complex interactions, and deeply nested code that is\nharder to cover. Schafer et al. [43] also report high statement level\ncoverage (70%), but also for relatively smaller systems (25 packages,\nranging in size from 25 lines of code to 3,100 lines of code). This\nindicates the importance of studying and reporting experience\nfrom deployment on large complex industrial software systems, as\na complement to results on such smaller systems, benchmarks and\nopen source software.\nNotwithstanding the high degree of variability for coverage reported in the present literature, our empirical findings are broadly\nconsistent with previous results"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p9_c6",
+   "page": 9,
+   "text": "benchmarks and\nopen source software.\nNotwithstanding the high degree of variability for coverage reported in the present literature, our empirical findings are broadly\nconsistent with previous results reported on larger open source\nsystems. We found that approximately approximately 57% of Kotlin\ntest cases generated are executable (with 25% improving coverage).\nThis compares relatively favorably with recently reported results.\nFor example Nie et al. [37] report 29% of tests generated using\nTeCo are executable, while Yuan et al. [51] report approximately\none third Chat-GPT-generated tests are executable with suitable\nprompt engineering. However, the language model technologies\nused, the training set, fine tuning another characteristics play a\ncrucial role [12].\nTestGen-LLM embeds the language model within a wider software engineering process that filters candidates, in order to provide\nthe assurances that guard against hallucination, and otherwise\nsub-optimal results, that might accrue from the unfettered application of language models without such filtering. In this regard,\nTestGen-LLM is a hybrid approach combining traditional software\nengineering and software testing with"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p9_c7",
+   "page": 9,
+   "text": "accrue from the unfettered application of language models without such filtering. In this regard,\nTestGen-LLM is a hybrid approach combining traditional software\nengineering and software testing with language models as an engine\nfor code generation. Previous authors have also considered hybrid\nforms of LLM applications in testing, for example, hybridizing with\nSearch Based Software Testing (SBST) [26], Mutation Testing [35]\nand Fuzzing [21].\nA wide variety of LLMs have been used in previous work on\nproblems relating to software testing, including BART, CodeBert,\nChatGPT, CodeX, CodeT5, and T5 [12, 48]. Meta released public\nversions of LLaMA and CodeLlama, including source code, in February and August 2023 respectively. Llama is a general purpose\nLLM with a variety of model sizes ranging from 7 billion to 65\nbillion parameters [46]. CodeLlama is a model more specifically\ntrained on software and has model sizes 7B, 13B, and 34B (and, as of"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p10_c1",
+   "page": 10,
+   "text": "FSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nAlshawan and Harman, et al.\n29th Jan 2024, 70Bn) [41]. These two freely available LLMs, LLaMA\nand CodeLlama, have also been used in previous work on testing\ntopics by other researchers [34, 49]. Although the results presented\nhere are based on TestGen-LLM using two internal LLMs built by\nMeta, the Assured LLMSE design is LLM-agnostic and allows for\nan arbitrary number of LLMs to each contribute test cases to the\nextended test class.\nTestGen-LLM’s approach to test improvement draws inspiration\nfrom previous research on Genetic Improvement[40] and automated\nrepair [15]. Genetic Improvement treats existing software code as\n‘genetic material’ to be mutated and recombined to improve existing code according to measurable improvement criteria. Many\napproaches to automated repair adopt a generate-and-test approach,\nin which multiple candidate solutions are generated using a cheap\ngeneration technology, and subsequently filtered and discarded according to evaluation criteria. Like automated repair, TestGen-LLM\nuses a generate-and-test approach; filtering out those candidates\nthat do not meet well-defined semantic"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p10_c2",
+   "page": 10,
+   "text": "filtered and discarded according to evaluation criteria. Like automated repair, TestGen-LLM\nuses a generate-and-test approach; filtering out those candidates\nthat do not meet well-defined semantic criteria, such as passing\nreliably. Like genetic improvement, TestGen-LLM treats code as\ngenetic material to be mixed and matched.\nHowever, unlike Genetic Improvement, TestGen-LLM uses an\n‘ensemble’ of language models and configurations, rather than genetic programming. By contrast, in its original formulation [25],\nGenetic Improvement envisaged Genetic Programming as the core\ntechnology for creating candidate code variations. Much of the work\non automated program repair has also used similar computational\nsearch techniques [15]. However, the advent of LLMs provides us\nwith an additional route to achieve the same goal. Essentially, our\napproach can be thought of as a form of Search Based Software\nEngineering (SBSE)[17, 18], in which the search is over a set of\ncandidate test class improvements, which are evaluated using a\ngenerate-and-test search process, and for which the core technology for generation is based on language models.\n7\nFUTURE WORK AND OPEN PROBLEMS\nThere are many avenues"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p10_c3",
+   "page": 10,
+   "text": "which are evaluated using a\ngenerate-and-test search process, and for which the core technology for generation is based on language models.\n7\nFUTURE WORK AND OPEN PROBLEMS\nThere are many avenues for future work and open problems concerning automated test improvement using Assured LLMSE. In this\nsection we outline three such open problems.\n1. Assessing improvement: The measurement of improvement\nis clearly a key factor in any Assured LLMSE [6]. We have taken\nthe simple approach of measuring line coverage as a proxy for improvement, but it is merely an expedient proxy for ‘improvement’.\nWhen we use TestGen-LLM in its experimental mode (free from\nthe confounding factors inherent in deployment), we found that\nthe success rate per test case was 25% (See Section 3.3). However,\nline coverage is a stringent requirement for success. Were we to\nrelax the requirement to require only that test cases build and pass,\nthen the success rate rises to 57%.\nFuture work will therefore consider other test improvement criteria. Mutation coverage [23] would likely be the best performing\ncriterion. This is because strong mutation coverage has been empirically demonstrated to outperform other forms of"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p10_c4",
+   "page": 10,
+   "text": "test improvement criteria. Mutation coverage [23] would likely be the best performing\ncriterion. This is because strong mutation coverage has been empirically demonstrated to outperform other forms of coverage [9].\nHowever, it is challenging to deploy such computationally demanding techniques at the scale we would require [8].\n2. Application–aware probability distribution resolution\nLanguage models ultimately produce a conditional probability\ndistribution. This is typically ‘resolved’ to a single answer using a\nsearch algorithm over the distribution, for which the ‘temperature’\nparameter is often used to control for variability of outcomes over\nrepeated trials. Loosely speaking, the temperature determines how\n‘creative’ or ‘exploratory’ the overall process becomes. Most of the\nexisting work on LLMSE has used default temperature settings [12].\nMore research is required to define application-specific techniques\nfor transforming the LLM probability distribution into code [6].\n3. LLMs are dedicated followers of fashion: LLMs are ‘fashion\nfollowers’ that mimic existing test writing styles, adopting (and\noften very faithfully replicating) the mode of expression prevalent\nin the test"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p10_c5",
+   "page": 10,
+   "text": "are dedicated followers of fashion: LLMs are ‘fashion\nfollowers’ that mimic existing test writing styles, adopting (and\noften very faithfully replicating) the mode of expression prevalent\nin the test class itself and, more generally, in the code-base on\nwhich they have been trained. This is a natural consequence of\nthe probabilistic nature of the language model. Often this ‘fashion\nfollowing’ is a very desirable characteristic. Feedback from our\nengineers was very positive regarding the way in which TestGen-\nLLM tests followed the style of the existing test class. For example,\ndifferent components use different assertion styles (standard JUnit\nstyle and also bespoke assertion styles, written by engineers as\nutilities specifically for the component under test).\nTestGen-LLM tests follow these styles faithfully. In particular,\nwhere there was a bespoke style, TestGen-LLM tests use the corresponding utilities. Furthermore, the generated tests also followed\nexisting naming conventions, commenting styles, and overall test\nstructure. It would be highly challenging to define algorithms for\nreplicating these bespoke styles using a more rule-based approach,\nbut using an LLM, this useful"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p10_c6",
+   "page": 10,
+   "text": "commenting styles, and overall test\nstructure. It would be highly challenging to define algorithms for\nreplicating these bespoke styles using a more rule-based approach,\nbut using an LLM, this useful behaviour simply comes naturally.\nNevertheless, fashion following also means that the language\nmodel can pick up deprecated coding habits where these remain\nprevalent in the code on which the model is trained. Since training\nis a periodic and computationally demanding exercise, we cannot\nsimply retrain every time we wish to deprecate a particular style. In\nfuture work we will further augment TestGen-LLM using prompt\nengineering and additional linter-based filters, and static analysis\npost processing to address coding style.\n8\nCONCLUSIONS\nThis paper introduced TestGen-LLM which has been used to land\ntest cases in production at Meta. The paper described the evolution\nof TestGen-LLM from proof of concept, through minimal viable\nproduct, to deployed test support tool. The primary TestGen-LLM\ncharacteristic of interest is the way in which TestGen-LLM guards\nagainst LLM hallucination: it submits, for human review, only test\ncases that it can guarantee improve on the existing code base. We"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p10_c7",
+   "page": 10,
+   "text": "characteristic of interest is the way in which TestGen-LLM guards\nagainst LLM hallucination: it submits, for human review, only test\ncases that it can guarantee improve on the existing code base. We\nbelieve this is the first report of Assured Large Language Model\nSoftware Engineering deployed at scale in industry.\nAcknowledgements: We wish to thank the many AI and developer\ninfrastructure teams at Meta for their work on the LLMs, build, test and\ncontinuous integration systems, without which TestGen-LLM would not\nbe possible. We also want to thank the Instagram and Facebook platform\norganizations, and leadership for their support, and the many Meta engineers who reviewed the code produced by TestGen-LLM, providing valuable\nfeedback and insights on its development, deployment and evolution."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c1",
+   "page": 11,
+   "text": "Automated Unit Test Improvement using Large Language Models at Meta\nFSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nREFERENCES\n[1] Adomavicius and Tuzhilin. 2005. Toward the Next Generation of Recommender\nSystems: A Survey of the State-of-the-Art and Possible Extensions. IEEE Transactions on Knowledge and Data Engineering 17 (2005).\n[2] John Ahlgren, Maria Eugenia Berezin, Kinga Bojarczuk, Elena Dulskyte, Inna\nDvortsova, Johann George, Natalija Gucevska, Mark Harman, Maria Lomeli, Erik\nMeijer, Silvia Sapora, and Justin Spahr-Summers. 2021. Testing Web Enabled\nSimulation at Scale Using Metamorphic Testing. In International Conference on\nSoftware Engineering (ICSE) Software Engineering in Practice (SEIP) track. Virtual.\n[3] Toufique Ahmed, Kunal Suresh Pai, Premkumar Devanbu, and Earl T. Barr.\n2023. Improving Few-Shot Prompts with Relevant Static Analysis Products.\narXiv:2304.06815.\n[4] Nadia Alshahwan, Xinbo Gao, Mark Harman, Yue Jia, Ke Mao, Alexander Mols,\nTaijin Tei, and Ilya Zorin. 2018. Deploying Search Based Software Engineering\nwith Sapienz at Facebook (keynote paper). In 10𝑡ℎInternational Symposium\non Search Based Software Engineering (SSBSE 2018)."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c2",
+   "page": 11,
+   "text": "Tei, and Ilya Zorin. 2018. Deploying Search Based Software Engineering\nwith Sapienz at Facebook (keynote paper). In 10𝑡ℎInternational Symposium\non Search Based Software Engineering (SSBSE 2018). Montpellier, France, 3–45.\nSpringer LNCS 11036.\n[5] Nadia Alshahwan, Mark Harman, and Alexandru Marginean. 2023. Software\nTesting Research Challenges: An Industrial Perspective. In 2023 IEEE Conference\non Software Testing, Verification and Validation (ICST 2023). IEEE, 1–10.\n[6] Nadia Alshahwan, Mark Harman, Alexandru Marginean, Shubho Sengupta, and\nEddy Wang. 2024. Assured LLM-Based Software Engineering (keynote paper).\nIn 2𝑛𝑑. ICSE workshop on Interoperability and Robustness of Neural Software\nEngineering (InteNSE) (Lisbon, Portugal). To appear.\n[7] Earl T. Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz, and Shin Yoo.\n2015. The Oracle Problem in Software Testing: A Survey. IEEE Transactions on\nSoftware Engineering 41, 5 (May 2015), 507–525.\n[8] Moritz Beller, Chu-Pan Wong, Johannes Bader, Andrew Scott, Mateusz Machalica,\nSatish Chandra, and Erik Meijer. 2021. What it would take to use mutation testing\nin industry—a study at Facebook. In 2021 IEEE/ACM 43rd International Conference\non"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c3",
+   "page": 11,
+   "text": "Andrew Scott, Mateusz Machalica,\nSatish Chandra, and Erik Meijer. 2021. What it would take to use mutation testing\nin industry—a study at Facebook. In 2021 IEEE/ACM 43rd International Conference\non Software Engineering: Software Engineering in Practice (ICSE-SEIP). IEEE, 268–\n277.\n[9] Thierry Titcheu Chekam, Mike Papadakis, Yves Le Traon, and Mark Harman.\n2017. An empirical study on mutation, statement and branch coverage fault\nrevelation that avoids the unreliable clean program assumption. In Proceedings\nof the 39th International Conference on Software Engineering, ICSE 2017, Buenos\nAires, Argentina, May 20-28, 2017. 597–608.\n[10] Maxime Cordy, Renaud Rwemalika, Adriano Franci, Mike Papadakis, and Mark\nHarman. 2022. FlakiMe: Laboratory-Controlled Test Flakiness Impact Assessment.\nIn 44th IEEE/ACM 44th International Conference on Software Engineering, ICSE\n2022, Pittsburgh, PA, USA, May 25-27, 2022. ACM, 982–994. https://doi.org/10.\n1145/3510003.3510194\n[11] Xibin Dong, Zhiwen Yu, Wenming Cao, Yifan Shi, and Qianli Ma. 2020. A survey\non ensemble learning. Frontiers of Computer Science 14 (2020), 241–258.\n[12] Angela Fan, Beliz Gokkaya, Mitya Lyubarskiy, Mark Harman, Shubho"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c4",
+   "page": 11,
+   "text": "Yu, Wenming Cao, Yifan Shi, and Qianli Ma. 2020. A survey\non ensemble learning. Frontiers of Computer Science 14 (2020), 241–258.\n[12] Angela Fan, Beliz Gokkaya, Mitya Lyubarskiy, Mark Harman, Shubho Sengupta,\nShin Yoo, and Jie Zhang. 2023. Large Language Models for Software Engineering:\nSurvey and Open Problems. In ICSE Future of Software Engineering (FoSE 2023).\nTo Appear.\n[13] Gordon Fraser and Andrea Arcuri. 2014. A large-scale evaluation of automated\nunit test generation using evosuite. ACM Transactions on Software Engineering\nand Methodology (TOSEM) 24, 2 (2014), 1–42.\n[14] Claire Le Goues, Stephanie Forrest, and Westley Weimer. 2013. Current Challenges in Automatic Software Repair. Software Quality Journal 21, 3 (2013),\n421–443.\n[15] Claire Le Goues, Michael Pradel, and Abhik Roychoudhury. 2019. Automated\nprogram repair. Commun. ACM 62, 12 (2019), 56–65.\n[16] Mark Harman. 2010. Why Source Code Analysis and Manipulation Will Always\nBe Important (Keynote Paper). In 10𝑡ℎIEEE International Working Conference on\nSource Code Analysis and Manipulation. Timisoara, Romania.\n[17] Mark Harman and Bryan F. Jones. 2001. Search Based Software Engineering.\nInformation and Software"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c5",
+   "page": 11,
+   "text": "International Working Conference on\nSource Code Analysis and Manipulation. Timisoara, Romania.\n[17] Mark Harman and Bryan F. Jones. 2001. Search Based Software Engineering.\nInformation and Software Technology 43, 14 (Dec. 2001), 833–839.\n[18] Mark Harman, Afshin Mansouri, and Yuanyuan Zhang. 2012. Search Based\nSoftware Engineering: Trends, Techniques and Applications. Comput. Surveys\n45, 1 (November 2012), 11:1–11:61.\n[19] Mark Harman and Peter O’Hearn. 2018. From Start-ups to Scale-ups: Opportunities and Open Problems for Static and Dynamic Program Analysis (keynote\npaper). In 18𝑡ℎIEEE International Working Conference on Source Code Analysis\nand Manipulation (SCAM 2018). Madrid, Spain, 1–23.\n[20] Will Douglas Heaven. 2023. ChatGPT is going to change education, not destroy\nit. MIT Technology review (April 2023).\n[21] Jie Hu, Qian Zhang, and Heng Yin. 2023. Augmenting Greybox Fuzzing with\nGenerative AI. arXiv:2306.06782.\n[22] Kai Huang, Zhengzi Xu, Su Yang, Hongyu Sun, Xuejun Li, Zheng Yan, and\nYuqing Zhang. 2023.\nA Survey on Automated Program Repair Techniques.\narXiv:2303.18184 [cs.SE]\n[23] Yue Jia and Mark Harman. 2011. An Analysis and Survey of the Development of\nMutation"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c6",
+   "page": 11,
+   "text": "Zheng Yan, and\nYuqing Zhang. 2023.\nA Survey on Automated Program Repair Techniques.\narXiv:2303.18184 [cs.SE]\n[23] Yue Jia and Mark Harman. 2011. An Analysis and Survey of the Development of\nMutation Testing. IEEE Transactions on Software Engineering 37, 5 (September–\nOctober 2011), 649 – 678.\n[24] Matthew Jin, Syed Shahriar, Michele Tufano, Xin Shi, Shuai Lu, Neel Sundaresan,\nand Alexey Svyatkovskiy. 2023. Inferfix: End-to-end program repair with LLMs.\narXiv preprint arXiv:2303.07263 (2023).\n[25] William B. Langdon and Mark Harman. 2015. Optimising Existing Software with\nGenetic Programming. IEEE Transactions on Evolutionary Computation (TEVC)\n19, 1 (Feb 2015), 118–135.\n[26] Caroline Lemieux, Jeevana Priya Inala, Shuvendu K Lahiri, and Siddhartha Sen.\n2023. CODAMOSA: Escaping Coverage Plateaus in Test Generation with Pretrained Large Language Models. (2023).\n[27] Haonan Li, Yu Hao, Yizhuo Zhai, and Zhiyun Qian. 2023. Assisting static analysis\nwith large language models: A ChatGPT experiment. In Proceedings of the 31st\nACM Joint European Software Engineering Conference and Symposium on the\nFoundations of Software Engineering. 2107–2111.\n[28] Qingzhou Luo, Farah Hariri, Lamyaa"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c7",
+   "page": 11,
+   "text": "experiment. In Proceedings of the 31st\nACM Joint European Software Engineering Conference and Symposium on the\nFoundations of Software Engineering. 2107–2111.\n[28] Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, and Darko Marinov. 2014. An\nempirical analysis of flaky tests. In 22𝑛𝑑International Symposium on Foundations\nof Software Engineering (FSE 2014), Shing-Chi Cheung, Alessandro Orso, and\nMargaret-Anne Storey (Eds.). ACM, Hong Kong, China, 643–653.\n[29] Wei Ma, Shangqing Liu, Wenhan Wang, Qiang Hu, Ye Liu, Cen Zhang, Liming\nNie, and Yang Liu. 2023. The Scope of ChatGPT in Software Engineering: A\nThorough Investigation. arXiv:2305.12138.\n[30] Stephen MacNeil, Andrew Tran, Arto Hellas, Joanne Kim, Sami Sarsa, Paul\nDenny, Seth Bernstein, and Juho Leinonen. 2023. Experiences from Using Code\nExplanations Generated by Large Language Models in a Web Software Development E-Book. In Proceedings of the 54th ACM Technical Symposium on\nComputer Science Education V. 1. ACM, Toronto ON Canada, 931–937.\nhttps:\n//doi.org/10.1145/3545945.3569785\n[31] Alexandru Marginean, Johannes Bader, Satish Chandra, Mark Harman, Yue Jia,\nKe Mao, Alexander Mols, and Andrew Scott. 2019. SapFix: Automated End-to-"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c8",
+   "page": 11,
+   "text": "https:\n//doi.org/10.1145/3545945.3569785\n[31] Alexandru Marginean, Johannes Bader, Satish Chandra, Mark Harman, Yue Jia,\nKe Mao, Alexander Mols, and Andrew Scott. 2019. SapFix: Automated End-to-\nEnd Repair at Scale. In International Conference on Software Engineering (ICSE)\nSoftware Engineering in Practice (SEIP) track. Montreal, Canada.\n[32] Mark Chen et al. 2021. Evaluating Large Language Models Trained on Code.\narXiv:2107.03374.\n[33] Laura Meckler and Pranshu Verma. 2022. Teachers are on alert for inevitable\ncheating after release of ChatGPT. The Washington post (December 2022).\n[34] Seungjun Moon, Yongho Song, Hyungjoo Chae, Dongjin Kang, Taeyoon Kwon,\nKai Tzu-iunn Ong, Seung-won Hwang, and Jinyoung Yeo. 2023. Coffee: Boost\nYour Code LLMs by Fixing Bugs with Feedback. arXiv preprint arXiv:2311.07215\n(2023).\n[35] Arghavan Moradi Dakhel, Amin Nikanjam, Vahid Majdinasab, Foutse Khomh,\nand Michel C Desmarais. 2023. Effective Test Generation Using Pre-trained Large\nLanguage Models and Mutation Testing. arXiv e-prints (2023), arXiv–2308.\n[36] Ruba Mutasim, Gabriel Synnaeve, David Pichardie, and Baptiste Rozière. 2023.\nLeveraging Static Analysis for Bug Repair. arXiv:2304.10379"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c9",
+   "page": 11,
+   "text": "and Mutation Testing. arXiv e-prints (2023), arXiv–2308.\n[36] Ruba Mutasim, Gabriel Synnaeve, David Pichardie, and Baptiste Rozière. 2023.\nLeveraging Static Analysis for Bug Repair. arXiv:2304.10379 [cs.SE]\n[37] Pengyu Nie, Rahul Banerjee, Junyi Jessy Li, Raymond J. Mooney, and Milos\nGligoric. 2023. Learning Deep Semantics for Test Completion. arXiv:2302.10166.\n[38] David Noever and Kevin Williams. 2023. Chatbots As Fluent Polyglots: Revisiting\nBreakthrough Code Snippets. arXiv:2301.03373.\n[39] Ethan Otto, Eva Culakova, Sixu Meng, Zhihong Zhang, Huiwen Xu, Supriya\nMohile, and Marie A Flannery. 2022. Overview of Sankey flow diagrams: focusing\non symptom trajectories in older adults with advanced cancer. Journal of geriatric\noncology 13, 5 (2022), 742–746.\n[40] Justyna Petke, Saemundur O. Haraldsson, Mark Harman, William B. Langdon,\nDavid R. White, and John R. Woodward. 2018. Genetic Improvement of Software:\na Comprehensive Survey. IEEE Transactions on Evolutionary Computation 22, 3\n(June 2018), 415–432. https://doi.org/doi:10.1109/TEVC.2017.2693219\n[41] Baptiste Rozière, Jonas Gehring, Fabian Gloeckle, Sten Sootla, Itai Gat, Xiaoqing Ellen Tan, Yossi Adi, Jingyu Liu, Tal Remez,"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c10",
+   "page": 11,
+   "text": "(June 2018), 415–432. https://doi.org/doi:10.1109/TEVC.2017.2693219\n[41] Baptiste Rozière, Jonas Gehring, Fabian Gloeckle, Sten Sootla, Itai Gat, Xiaoqing Ellen Tan, Yossi Adi, Jingyu Liu, Tal Remez, Jérémy Rapin, Artyom\nKozhevnikov, Ivan Evtimov, Joanna Bitton, Manish Bhatt, Cristian Canton Ferrer,\nAaron Grattafiori, Wenhan Xiong, Alexandre Défossez, Jade Copet, Faisal Azhar,\nHugo Touvron, Louis Martin, Nicolas Usunier, Thomas Scialom, and Gabriel Synnaeve. 2023. Code Llama: Open Foundation Models for Code. arXiv:2308.12950.\n[42] Sami Sarsa, Paul Denny, Arto Hellas, and Juho Leinonen. 2022. Automatic Generation of Programming Exercises and Code Explanations Using Large Language\nModels. In Proceedings of the 2022 ACM Conference on International Computing\nEducation Research V.1. ACM, Lugano and Virtual Event Switzerland, 27–43.\nhttps://doi.org/10.1145/3501385.3543957\n[43] Max Schäfer, Sarah Nadi, Aryaz Eghbali, and Frank Tip. 2023. Adaptive Test\nGeneration Using a Large Language Model. arXiv:2302.06527.\n[44] Mohammed Latif Siddiq, Joanna C. S. Santos, Ridwanul Hasan Tanvir, Noshin\nUlfat, Fahmid Al Rifat, and Vinicius Carvalho Lopes. 2023. Exploring the Effectiveness of Large"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p11_c11",
+   "page": 11,
+   "text": "Model. arXiv:2302.06527.\n[44] Mohammed Latif Siddiq, Joanna C. S. Santos, Ridwanul Hasan Tanvir, Noshin\nUlfat, Fahmid Al Rifat, and Vinicius Carvalho Lopes. 2023. Exploring the Effectiveness of Large Language Models in Generating Unit Tests. arXiv:2305.00418.\n[45] Jeffrey Svajlenko and Chanchal K Roy. 2020. A Survey on the Evaluation of\nClone Detection Performance and Benchmarking. arXiv preprint arXiv:2006.15682\n(2020).\n[46] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne\nLachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro,"
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p12_c1",
+   "page": 12,
+   "text": "FSE ’24, Mon 15 - Fri 19 July 2024, Porto de Galinhas, Brazil, Brazil\nAlshawan and Harman, et al.\nFaisal Azhar, Aurelien Rodriguez, Armand Joulin, Edouard Grave, and Guillaume Lample. 2023. LLaMA: Open and Efficient Foundation Language Models.\narXiv:2302.13971.\n[47] Simon Urli, Zhongxing Yu, Lionel Seinturier, and Martin Monperrus. 2018. How\nto Design a Program Repair Bot? Insights from the Repairnator Project. In 40th\nInternational Conference on Software Engineering, Software Engineering in Practice\ntrack (ICSE 2018 SEIP track). 1–10.\n[48] Junjie Wang, Yuchao Huang, Chunyang Chen, Zhe Liu, Song Wang, and Qing\nWang. 2023. Software Testing with Large Language Model: Survey, Landscape,\nand Vision. arXiv:2307.07221.\n[49] Chunqiu Steven Xia, Matteo Paltenghi, Jia Le Tian, Michael Pradel, and Lingming\nZhang. 2023. Universal Fuzzing via Large Language Models. arXiv preprint\narXiv:2308.04748 (2023).\n[50] Shin Yoo and Mark Harman. 2012. Regression Testing Minimisation, Selection and\nPrioritisation: A Survey. Journal of Software Testing, Verification and Reliability\n22, 2 (2012), 67–120.\n[51] Zhiqiang Yuan, Yiling Lou, Mingwei Liu, Shiji Ding, Kaixin Wang, Yixuan Chen,\nand Xin Peng. 2023."
+  },
+  {
+   "paper_id": "W4400484796",
+   "chunk_id": "W4400484796_p12_c2",
+   "page": 12,
+   "text": "A Survey. Journal of Software Testing, Verification and Reliability\n22, 2 (2012), 67–120.\n[51] Zhiqiang Yuan, Yiling Lou, Mingwei Liu, Shiji Ding, Kaixin Wang, Yixuan Chen,\nand Xin Peng. 2023. No More Manual Tests? Evaluating and Improving ChatGPT\nfor Unit Test Generation. arXiv:2305.04207."
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+  "limits": {
+    "chunk_size": 1200,
+    "chunk_overlap": 200,
+    "max_pages": null,
+    "min_chars_per_page": 50.0,
+    "cleaning": "1",
+    "max_papers": null
+  },
+  "papers": [
+    {
+      "paper_id": "doi-10-65470-james-v1i03-34",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/doi-10-65470-james-v1i03-34.json",
+      "source_sha256": "220d0a0f2a9a123fca620901dc348bb67247ec1a3e71f99d3b7587daa0f0f8c8",
+      "total_pages": 14,
+      "pages_read": 14,
+      "chars": 59115,
+      "chunks": 64,
+      "empty_pages": 0,
+      "repeated_lines": 2,
+      "truncated": false
+    },
+    {
+      "paper_id": "doi-10-1109-spw67851-2025-00040",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/doi-10-1109-spw67851-2025-00040.json",
+      "source_sha256": "31d0b6b238d156f678100def2c7f2f3582cbabb613ae0671b5e376dd830efa5a",
+      "total_pages": 5,
+      "pages_read": 5,
+      "chars": 26608,
+      "chunks": 29,
+      "empty_pages": 0,
+      "repeated_lines": 0,
+      "truncated": false
+    },
+    {
+      "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/doi-10-21203-rs-3-rs-7529613-v1.json",
+      "source_sha256": "dbd6d7089315f920eaad3d3357ce51058af5927af397526608302735564acf70",
+      "total_pages": 10,
+      "pages_read": 10,
+      "chars": 32107,
+      "chunks": 33,
+      "empty_pages": 0,
+      "repeated_lines": 0,
+      "truncated": false
+    },
+    {
+      "paper_id": "doi-10-1109-access-2025-3560911",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/doi-10-1109-access-2025-3560911.json",
+      "source_sha256": "54d02493d84f693795c9f40a446f9795a2d0d127463b8eef63c5573488533425",
+      "total_pages": 7,
+      "pages_read": 7,
+      "chars": 35167,
+      "chunks": 37,
+      "empty_pages": 0,
+      "repeated_lines": 3,
+      "truncated": false
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "extracted": 4,
+    "failed": 0,
+    "chunks": 163,
+    "skipped_unavailable": 10
+  }
+}

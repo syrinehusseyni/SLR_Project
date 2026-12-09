@@ -1,0 +1,204 @@
+{
+ "paper_id": "doi-10-48175-ijarsct-38713",
+ "source_sha256": "feb091562e6fb7b2e4b7480b11c6d5a720c7f9d51a98d1faddd9e23b596125e9",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 8,
+ "pages_read": 8,
+ "page_chars": [
+  3553,
+  2803,
+  2819,
+  3720,
+  3686,
+  3785,
+  3938,
+  1264
+ ],
+ "repeated_lines": [
+  "IJARSCT",
+  "Copyright to IJARSCT",
+  "International Journal of Advanced Research in Science, Communication and Technology",
+  "Volume #, Issue #, October #",
+  "Impact Factor: #.#",
+  "ISSN: #-#",
+  "International Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal",
+  "DOI: #.#/IJARSCT-#",
+  "www.ijarsct.co.in"
+ ],
+ "chunks": [
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p1_c1",
+   "page": 1,
+   "text": "IJARSCT\n\nInternational Journal of Advanced Research in Science, Communication and Technology\nInternational Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal\nVolume 6, Issue 1, October 2026\nCopyright to IJARSCT\nDOI: 10.48175/IJARSCT-38713\n\n88\nwww.ijarsct.co.in\n\nISSN: 2581-9429\nImpact Factor: 8.2\nAI-Driven Software Testing: An Adaptive Agentic\nFramework for Context-Aware Test Generation,\nValidation, Prioritization, and Refinement\nSanika Jaysing Dorge1, Prof. Pratiksha Vinayak Gaikwad2, Dr. H. B. Jadhav3\nStudent, Department of Computer Engineering1\nGuide, Department of Computer Engineering\nCo-Guide, Department of Computer Engineering3\nAdsul’s Technical Campus, Chas Ahilyanagar, India\n\nAbstract: Software testing is a critical activity in the software development life cycle, but conventional\ntest automation still requires substantial human effort for test design, maintenance, execution, and\nanalysis. Recent advances in artificial intelligence (AI), machine learning (ML), natural language\nprocessing (NLP), and large language models (LLMs) have created new opportunities to automate and\nimprove several testing activities. This paper presents a structured"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p1_c2",
+   "page": 1,
+   "text": "learning (ML), natural language\nprocessing (NLP), and large language models (LLMs) have created new opportunities to automate and\nimprove several testing activities. This paper presents a structured review of AI-driven software test\nautomation, emphasizing test-case generation, test prioritization, defect prediction, test execution,\nfailure analysis, and automated test repair. The study also examines the emerging role of LLMs in\nunderstanding requirements and source code and in producing developer-readable tests. AI-assisted\napproaches can improve coverage, fault detection, and testing productivity, but generated tests may\ncontain hallucinations, weak assertions, flaky behavior, or inadequate contextual understanding.\nTherefore, human supervision, execution-based validation, coverage measurement, mutation testing,\nand secure integration with CI/CD pipelines remain important. The paper proposes a practical AIdriven testing workflow that combines requirement analysis, intelligent test generation, automated\nexecution, feedback, and continuous refinement.\n\nKeywords: Artificial Intelligence, Software Testing, Test Automation, Machine Learning, Large\nLanguage Models, Test Case"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p1_c3",
+   "page": 1,
+   "text": "test generation, automated\nexecution, feedback, and continuous refinement.\n\nKeywords: Artificial Intelligence, Software Testing, Test Automation, Machine Learning, Large\nLanguage Models, Test Case Generation, AI4SE, Defect Prediction\n\nI. INTRODUCTION\nSoftware testing identifies defects and provides evidence that a software system satisfies its functional and nonfunctional requirements. As modern applications become distributed, cloud-based, mobile, data-driven, and\ncontinuously deployed, the number of possible execution paths and system states increases rapidly. Manual testing\nalone therefore does not scale. Conventional automation reduces repetitive work, but test scripts still have to be\ndesigned, updated, executed, and investigated when failures occur. Artificial intelligence provides a broader approach\nto automation by allowing testing systems to learn from code, requirements, execution traces, historical defects, and\nprevious test results. Machine learning c an be used for defect prediction and test prioritization, NLP can transform\nnatural-language requirements into test scenarios, and LLMs can generate unit, API, integration, and acceptance tests\nfrom source code and"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p1_c4",
+   "page": 1,
+   "text": "defect prediction and test prioritization, NLP can transform\nnatural-language requirements into test scenarios, and LLMs can generate unit, API, integration, and acceptance tests\nfrom source code and documentation. The objective of this paper is to explain the major techniques used in AI-driven\nsoftware test automation, present a practical workflow, compare important approaches, discuss current tools and\nlimitations, and identify future research directions. The paper is a literature-based technical review and does not claim\nan independent benchmark experiment."
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p2_c1",
+   "page": 2,
+   "text": "IJARSCT\n\nInternational Journal of Advanced Research in Science, Communication and Technology\nInternational Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal\nVolume 6, Issue 1, October 2026\nCopyright to IJARSCT\nDOI: 10.48175/IJARSCT-38713\n\n89\nwww.ijarsct.co.in\n\nISSN: 2581-9429\nImpact Factor: 8.2\nRequirements/User Stories\nManual Test Case Design\nTester/\nDeveloper\nTest Script Development\nAutomated Test Execution\nResults & Failure Analysis\nII. BACKGROUND AND AI TECHNIQUES\nA. Machine Learning for Software Testing. Machine learning models can learn relationships between software\ncharacteristics and testing outcomes. Historical bug reports, code metrics, commit information, execution logs, and\nprevious test results can be used as input features. Classification models can estimate whether a component is likely to\ncontain defects, while ranking models can help prioritize tests under limited execution time.\nB.Natural Language Processing NLP techniques can process requirements, user stories, issue descriptions, and\nacceptance criteria. The system can identify actors, actions, inputs, expected outcomes, constraints, and boundary\nconditions. These elements"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p2_c2",
+   "page": 2,
+   "text": "requirements, user stories, issue descriptions, and\nacceptance criteria. The system can identify actors, actions, inputs, expected outcomes, constraints, and boundary\nconditions. These elements can then be transformed into test scenarios.\nC.Large Language Models LLMs extend NLP by generating structured outputs from natural-language prompts and\nsoftware context. An LLM can receive a Java method and generate JUnit tests, or receive an API specification and\nproduce test cases for valid, invalid, and boundary inputs.\n\nIII. EXISTING SYSTEM\nThe conventional system uses manually designed requirements-to-test workflows and script-based automation. Testers\ninterpret requirements, create test cases, develop scripts, execute them through testing tools, and manually investigate\nfailures. The approach reduces repetitive execution but continues to require significant human effort for test design,\nmaintenance, prioritization, and failure analysis.\n\nFig.1 Existing System Architecture\nThe existing architecture is mainly script-centered. When the application changes, test scripts and expected results may\nrequire manual updates. Historical failures and execution information are not necessarily used"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p2_c3",
+   "page": 2,
+   "text": "is mainly script-centered. When the application changes, test scripts and expected results may\nrequire manual updates. Historical failures and execution information are not necessarily used systematically to\ngenerate or prioritize future tests.\n\nIV. PROPOSED SYSTEM\nThe proposed system introduces an AI-assisted, feedback-driven workflow. Requirements, source code, API\nspecifications, configuration, existing tests, historical defects, and execution logs are analyzed. NLP and static analysis\nidentify functions, interfaces, dependencies, constraints, and business rules. The AI engine generates candidate tests\ncovering normal, boundary, invalid, exception, and negative scenarios. Tests are validated before controlled execution,\nand execution feedback is used for repair or regeneration."
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p3_c1",
+   "page": 3,
+   "text": "IJARSCT\n\nInternational Journal of Advanced Research in Science, Communication and Technology\nInternational Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal\nVolume 6, Issue 1, October 2026\nCopyright to IJARSCT\nDOI: 10.48175/IJARSCT-38713\n\n90\nwww.ijarsct.co.in\n\nISSN: 2581-9429\nImpact Factor: 8.2\n\nFig2. Proposed AI-Driven Software Test Automation Architecture.\nA. Requirement and Code Analysis: The first stage collects requirements, user stories, API specifications, source code,\nconfiguration, and existing tests. NLP and static-analysis methods identify functions, interfaces, dependencies,\nconstraints, and important business rules. Retrieval-augmented generation can supply relevant project documentation as\ncontext.\nB. Test Case Generation: The AI engine generates candidate test cases covering normal, boundary, invalid, exception,\nand negative scenarios. A structured format may contain test ID, input, precondition, action, expected result, and\npriority. For API testing, cases can include endpoint, method, parameters, headers, response assertions, and negative\ncases.\nC. Automated Execution and Measurement: Generated tests are executed in an isolated"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p3_c2",
+   "page": 3,
+   "text": "For API testing, cases can include endpoint, method, parameters, headers, response assertions, and negative\ncases.\nC. Automated Execution and Measurement: Generated tests are executed in an isolated environment. Execution results\nare collected together with statement, branch, path, and mutation coverage where appropriate. Failed tests are classified\nas genuine defects, invalid generated tests, environment failures, or flaky tests. This step is essential because\nsyntactically correct AI-generated code is not necessarily a valid or useful test.\nD. Feedback, Repair, and Maintenance: The system feeds execution information back to the AI component. Tests that\nfail because of incorrect imports, weak assertions, unavailable fixtures, or changed interfaces can be repaired or\nregenerated. When the application changes, impacted tests can be identified and prioritized.\n\nV. PROPOSED FRAMEWORK\nThe framework contains ten logical stages: planning, retrieval, codebase analysis, generation, validation, prioritization,\nexecution, analysis, refinement, and reporting.\nStage\nComponent\nResponsibility\n1\nPlanning Agent\nDefine testing goals, risks, and required scenarios.\n2\nRAG Retriever\nRetrieve relevant"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p3_c3",
+   "page": 3,
+   "text": "prioritization,\nexecution, analysis, refinement, and reporting.\nStage\nComponent\nResponsibility\n1\nPlanning Agent\nDefine testing goals, risks, and required scenarios.\n2\nRAG Retriever\nRetrieve relevant requirements, code, documentation, and\ntests.\n3\nCodebase Analyzer\nExtract syntax, methods, classes, and dependencies.\n4\nGeneration Agent\nGenerate executable unit or integration tests.\n5\nValidation Agent\nCompile tests and check execution/assertion failures.\n6\nPrioritization\nRank tests by quality and cost.\n7\nExecution Agent\nRun tests and collect objective evidence.\nAI Test Generation & Prioritization |ML+ LLM+ Search\nCoverage + Mutation Analysis\nFailure Classification\nSandboxed Test Execution\nValidation Gate| Compile + Static + Security Checks\n\nRequirement & Code Analysis |NLP + Static Analysis\nAPI/Docs\nSource Code"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p4_c1",
+   "page": 4,
+   "text": "IJARSCT\n\nInternational Journal of Advanced Research in Science, Communication and Technology\nInternational Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal\nVolume 6, Issue 1, October 2026\nCopyright to IJARSCT\nDOI: 10.48175/IJARSCT-38713\n\n91\nwww.ijarsct.co.in\n\nISSN: 2581-9429\nImpact Factor: 8.2\n8\nAnalysis Agent\nFind gaps, surviving mutants, failures, and redundancy.\n9\nRefinement Agent\nGenerate targeted improvements.\n10\nReporting Agent\nProduce reproducible results and metrics.\nTable I. Components of the proposed adaptive testing framework.\nI. Retrieval-Augmented Context: The system collects source code, requirements, documentation, existing tests,\ndependency information, and relevant execution history. A retrieval layer selects context related to the target\ncomponent before an LLM is invoked.\nII. Planning: The planning agent converts the target component and requirements into a testing plan containing normal\ncases, boundary conditions, invalid inputs, exception paths, state-dependent cases, and high-risk dependencies.\nIII. Generation: The generation agent creates candidate tests from the plan and retrieved context. The generated tests\nare expected"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p4_c2",
+   "page": 4,
+   "text": "exception paths, state-dependent cases, and high-risk dependencies.\nIII. Generation: The generation agent creates candidate tests from the plan and retrieved context. The generated tests\nare expected to contain executable code and explicit assertions.\nIV. Validation and Execution: Candidate tests are compiled and executed in an isolated environment…\nV. Analysis and Refinement: The analysis agent identifies uncovered behavior, surviving mutants, failed tests,\nredundant scenarios, and weak assertions. The refinement agent uses this structured feedback to generate targeted\nadditions or repairs.\n\nVI. COMPARATIVE ANALYSIS OF AI TECHNIQUES\nA. Machine Learning: defect prediction and test prioritization; benefit—learns from historical project data;\nlimitation— depends on representative training data.\nB. NLP: requirement-to-test transformation; benefit—connects natural language with testing; limitation—ambiguous\nrequirements can cause errors.\nC. LLMs: unit/API/acceptance test generation; benefit—strong code and language understanding; limitation—\nhallucinations, weak assertions, and context limits.\nD. Search-Based Testing: input generation and coverage optimization; benefit—optimizes"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p4_c3",
+   "page": 4,
+   "text": "benefit—strong code and language understanding; limitation—\nhallucinations, weak assertions, and context limits.\nD. Search-Based Testing: input generation and coverage optimization; benefit—optimizes measurable testing\nobjectives; limitation—search cost can increase for complex systems.\nE. Reinforcement Learning: adaptive test selection and exploration; benefit—learns from execution feedback;\nlimitation—training and reward design can be difficult.\n\nVII. ADAPTIVE TEST PRIORITIZATION\nThe framework assigns each test a priority score using measurable properties:\nPriority(Ti) = wc × CoverageGain + wm × MutationGain + wu × Uniqueness × ExecutionCost. CoverageGain\nmeasures additional source coverage contributed by a test. MutationGain measures its contribution to killing previously\nsurviving mutants. Uniqueness represents the degree to which the test adds behavior not already represented in the\nsuite. ExecutionCost represents time or computational expense. The weights are configurable and should be tuned\nexperimentally rather than treated as universal constants. The score is recalculated after refinement. A test that kills a\npreviously surviving mutant can therefore increase in priority,"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p4_c4",
+   "page": 4,
+   "text": "be tuned\nexperimentally rather than treated as universal constants. The score is recalculated after refinement. A test that kills a\npreviously surviving mutant can therefore increase in priority, while a redundant test can decrease in priority.\nA. Hallucination and Incorrect Tests\nB. Test Oracle Problem\nC. Flaky and Non-Maintainable Tests\nD. Security, Privacy, and Intellectual Property\n\nVIII. ALGORITHM\nInput: repository R, requirements Q, existing tests T, and a selected LLM or LLM ensemble. Output: validated and\nprioritized test suite T*.\n1. Parse the repository and construct code and dependency representations.\n2. Retrieve relevant requirements, source code, documentation, existing tests, and execution history."
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p5_c1",
+   "page": 5,
+   "text": "IJARSCT\n\nInternational Journal of Advanced Research in Science, Communication and Technology\nInternational Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal\nVolume 6, Issue 1, October 2026\nCopyright to IJARSCT\nDOI: 10.48175/IJARSCT-38713\n\n92\nwww.ijarsct.co.in\n\nISSN: 2581-9429\nImpact Factor: 8.2\n3. Generate a testing plan.\n4. Generate candidate tests using the plan and retrieved context.\n5. Compile and execute the candidates.\n6. Measure coverage, mutation results, failures, redundancy, and execution cost.\n7. Rank tests using the adaptive priority function.\n8. Identify uncovered behavior and surviving mutants.\n9. Generate targeted improvements from the structured feedback.\n10. Repeat validation and refinement until the stopping condition or improvement plateau is reached.\n11. Return the validated and\n\nIX. TOOLS AND INTEGRATION WITH CI/CD\nAI-driven testing can be integrated with existing software engineering tools rather than replacing them. Unit-testing\nframeworks such as JUnit or pytest can execute generated tests, while browser and API automation frameworks can\nexecute end-to-end scenarios. Static analysis and coverage tools can provide feedback"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p5_c2",
+   "page": 5,
+   "text": "frameworks such as JUnit or pytest can execute generated tests, while browser and API automation frameworks can\nexecute end-to-end scenarios. Static analysis and coverage tools can provide feedback to the AI component. CI/CD\nplatforms can trigger the pipeline after each commit or pull request. An effective pipeline can be organized as: code\ncommit → impact analysis → AI-assisted test generation or selection → static validation → test execution → coverage\nand mutation analysis → defect/failure classification → developer review → merge or remediation. Access controls,\nsecret filtering, sandboxing, and logging should be implemented because source code and test data may contain\nsensitive information.\n\nX. CHALLENGES\n1. An AI model may invent APIs, classes, variables, expected outputs, or configuration details. Compilation,\nexecution, coverage, and mutation testing should be used to detect such cases.\n2. Generating an input is often easier than determining the correct expected output. AI systems need reliable\noracles derived from specifications, invariants, reference implementations, metamorphic relations, or domain\nrules.\n3. Generated tests may depend on timing, external services,"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p5_c3",
+   "page": 5,
+   "text": "AI systems need reliable\noracles derived from specifications, invariants, reference implementations, metamorphic relations, or domain\nrules.\n3. Generated tests may depend on timing, external services, unstable selectors, random data, or implementation\ndetails. Test generation should therefore include maintainability constraints and prefer stable interfaces and\nmeaningful assertions.\n4. Sending proprietary source code, logs, credentials, or user data to an external AI service can create privacy\nand security risks. Enterprise deployments should apply data minimization, access controls, secret redaction,\nsecure model hosting where required, and audit logging.\n5. Evaluation and Reproducibility: AI outputs can vary across prompts, model versions, temperature settings, and\ncontext. Research evaluations should report datasets, prompts, models, tool versions, execution environments,\ncoverage measures, mutation scores, and failure categories.\n\nXI. FUTURE DIRECTIONS\nFuture AI-driven testing systems are likely to become more context-aware and agentic. Instead of generating a test\nonce, an AI agent may inspect the repository, identify risky components, generate tests, execute them, analyze"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p5_c4",
+   "page": 5,
+   "text": "systems are likely to become more context-aware and agentic. Instead of generating a test\nonce, an AI agent may inspect the repository, identify risky components, generate tests, execute them, analyze failures,\nrepair tests, and open a development ticket. Retrieval-augmented generation can improve project-specific knowledge,\nwhile static analysis can constrain the model to valid program structures. Hybrid approaches can combine LLM\nsemantic understanding with symbolic execution, fuzzing, static analysis, search-based optimization, and conventional\ntest frameworks.\n\nXII. EXPERIMENTAL METHODOLOGY\nThe evaluation compares four configurations to isolate the effect of the proposed components."
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p6_c1",
+   "page": 6,
+   "text": "IJARSCT\n\nInternational Journal of Advanced Research in Science, Communication and Technology\nInternational Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal\nVolume 6, Issue 1, October 2026\nCopyright to IJARSCT\nDOI: 10.48175/IJARSCT-38713\n\n93\nwww.ijarsct.co.in\n\nISSN: 2581-9429\nImpact Factor: 8.2\nConfiguration\nDescription\nA — Conventional\nExisting automated test - generation tool or conventional test suite.\nB— Single LLM\nOne LLM generates tests from source code and context.\nC— Multi-LLM\nMultiple LLMs cooperate through generation and refinement.\nD—Adaptive Agentic\nRAG, codebase context, specialized agents, validation, prioritization, and feedback.\nDataset: A reproducible evaluation can use HumanEval-Java or another public Java benchmark for controlled methodlevel experiments and a separate set of open-source repositories for repository-level testing. Multiple projects should be\nused to reduce the risk of conclusions being specific to one codebase.\nImplementation: JUnit can execute generated tests, JaCoCo can measure line and branch coverage, and PIT can provide\nmutation-testing evidence. Static analysis can extract syntax and dependencies, while a"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p6_c2",
+   "page": 6,
+   "text": "JUnit can execute generated tests, JaCoCo can measure line and branch coverage, and PIT can provide\nmutation-testing evidence. Static analysis can extract syntax and dependencies, while a vector store can support RAG.\nModel names, versions, prompts, temperature, retrieval settings, and hardware should be reported.\nMetric\nPurpose\nCompilation rate\nMeasures syntactic and API compatibility of generated tests.\nExecution success\nMeasures successful execution without infrastructure or runtime errors.\nLine coverage\nMeasures executed source statements.\nBranch coverage\nMeasures exercised decision branches.\nMutation score\nMeasures fault - detection capability against injected faults.\nFault detection\nMeasures real or seeded defects detected.\nRedundancy\nMeasures duplicate or behaviorally overlapping tests.\nExecution time\nMeasures testing efficiency.\nToken/API cost\nMeasures AI resource cost.\nReadability\nOptional developer evaluation of maintainability.\nTable.III. Evolution Matrices\n\nXII. RESEARCH\nH1: Feedback-based refinement increases mutation score compared with single-pass LLM generation.\nH2: Codebase-aware retrieval improves branch coverage for dependency-rich subjects.\nH3: Adaptive"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p6_c3",
+   "page": 6,
+   "text": "H1: Feedback-based refinement increases mutation score compared with single-pass LLM generation.\nH2: Codebase-aware retrieval improves branch coverage for dependency-rich subjects.\nH3: Adaptive prioritization reaches a selected coverage or mutation threshold with fewer executed tests.\nH4: Validation and refinement reduce compilation failures and redundant tests.\n.\nXIII. DISCUSSION\nThe framework changes the role of an LLM from a one-time test author to a component of an evidence-driven testing\nprocess. A generated test can appear plausible while containing an incorrect expected value, missing an important path,\nor duplicating an existing scenario. Objective execution evidence provides a stronger basis for deciding whether a\ngenerated test should be retained. RAG provides project-specific information, static analysis provides structural\ninformation, and specialized agents divide testing into manageable responsibilities. The execution environment then\nacts as a source of objective evidence. Compilation failures, coverage changes, mutation outcomes, and execution cost\ncan be transformed into structured feedback for the next generation cycle. The architecture is also model-independent"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p6_c4",
+   "page": 6,
+   "text": "Compilation failures, coverage changes, mutation outcomes, and execution cost\ncan be transformed into structured feedback for the next generation cycle. The architecture is also model-independent at\nthe workflow level. Different foundation models can be connected to the same generation or refinement interfaces,\nallowing future studies to compare models without redesigning the entire testing process.\n\nXIV. THREATS TO VALIDITY\nInternal validity may be affected by prompt design, model randomness, retrieval quality, and model-version\ndifferences. These factors should be controlled and reported. Construct validity is affected by the selected coverage and\nmutation metrics; neither metric alone proves functional correctness. External validity may be limited if only small"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p7_c1",
+   "page": 7,
+   "text": "IJARSCT\n\nInternational Journal of Advanced Research in Science, Communication and Technology\nInternational Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal\nVolume 6, Issue 1, October 2026\nCopyright to IJARSCT\nDOI: 10.48175/IJARSCT-38713\n\n94\nwww.ijarsct.co.in\n\nISSN: 2581-9429\nImpact Factor: 8.2\nbenchmarks are used, so controlled benchmarks should be complemented by larger open-source repositories. Cost and\nlatency should also be reported because an accuracy improvement may not justify excessive AI usage.\n\nXV. SECURITY AND RESPONSIBLE USE\nAI-driven testing can expose source code, configuration details, API schemas, or defect information when cloud-hosted\nmodels are used. Sensitive projects should use approved deployment arrangements, access controls, redaction, or\nlocally hosted models where required. AI-generated commands and tests should be reviewed before they are allowed to\naffect the system.\nXVI. FUTURE WORK\nFuture work can extend the framework to API testing, integration testing, regression-test selection, GUI testing,\nsecurity testing, and autonomous CI/CD execution. Multimodal models can add screenshots and visual state to the\nretrieval"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p7_c2",
+   "page": 7,
+   "text": "to API testing, integration testing, regression-test selection, GUI testing,\nsecurity testing, and autonomous CI/CD execution. Multimodal models can add screenshots and visual state to the\nretrieval and analysis process. A cost-aware stopping policy could also learn when another LLM call is unlikely to\nprovide sufficient additional testing value. Another direction is repository-level defect localization, where failed tests\nand code dependencies are jointly analyzed to identify likely fault locations.\n\nXVII. CONCLUSION\nThis paper presents an adaptive agentic framework for AI-driven software testing that integrates retrieval-augmented\ncontext, codebase awareness, specialized AI agents, automated execution, test prioritization, and feedback-driven\nrefinement. The framework addresses a practical weakness of direct LLM test generation: a generated test is not\nnecessarily useful merely because it is syntactically valid or linguistically plausible. The proposed workflow forms a\nclosed loop in which software context is retrieved, tests are generated, executed, measured, prioritized, analyzed, and\nrefined. This creates a measurable research direction for evaluating whether context-aware"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p7_c3",
+   "page": 7,
+   "text": "in which software context is retrieved, tests are generated, executed, measured, prioritized, analyzed, and\nrefined. This creates a measurable research direction for evaluating whether context-aware and agentic AI can improve\nthe effectiveness and efficiency of automated software testing. The research contribution is an integrated,\nexperimentally testable architecture. Its effectiveness should be established through reproducible experiments against\nappropriate baselines, rather than through assumed performance values.\n\nXVIII. ACKNOWLEDGMENT\nThe authors would like to thank the Department of Computer Engineering, [College Name], for academic guidance and\nsupport in preparing this review study.\n\nREFERENCES\n[1] V. Garousi, N. Joy, and D. Taibi, “AI-Powered Software Testing Tools: Full Autonomy Remains a Distant Goal,”\nIEEE Software, vol. 42, no. 4, pp. 98 – 111, 2025, doi: 10.1109/MS.2025.3557895.\n[2] A. Faraji and N. Pombo, “AI-Driven Software Test Automation: An AI4SE-Oriented Survey of Techniques, Tools,\nand Challenges,” IEEE Access, vol. 13, pp. 183296 – 183313, 2025, doi: 10.1109/ACCESS.2025.3623944.\n[3] “Acceptance Test Generation with Large Language Models: An Industrial Case"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p7_c4",
+   "page": 7,
+   "text": "of Techniques, Tools,\nand Challenges,” IEEE Access, vol. 13, pp. 183296 – 183313, 2025, doi: 10.1109/ACCESS.2025.3623944.\n[3] “Acceptance Test Generation with Large Language Models: An Industrial Case Study,” 2025 IEEE/ACM\nInternational Conference on Automation of Software Test (AST), 2025, doi: 10.1109/AST66626.2025.00007.\n[4] “Comparative Study on Test Case Generation Using Generative AI,” 2025 Intelligent Methods, Systems, and\nApplications (IMSA), 2025, doi: 10.1109/IMSA65733.2025.11166964.\n[5] “Framework and Performance Evaluation of Test Case Generation for Large Language Models in Software\nTesting,” 2025 4th International Conference on Electronic Information Technology (EIT), 2025, doi:\n10.1109/EIT67313.2025.11232178.\n[6] “Intent-Based E2E Automated Test Case Generation for Web Applications Using LLM,” 2025 IEEE 49th Annual\nComputers, Software, and Applications Conference (COMPSAC), 2025, doi: 10.1109/COMPSAC65507.2025.00161."
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p8_c1",
+   "page": 8,
+   "text": "IJARSCT\n\nInternational Journal of Advanced Research in Science, Communication and Technology\nInternational Open-Access, Double-Blind, Peer-Reviewed, Refereed, Multidisciplinary Online Journal\nVolume 6, Issue 1, October 2026\nCopyright to IJARSCT\nDOI: 10.48175/IJARSCT-38713\n\n95\nwww.ijarsct.co.in\n\nISSN: 2581-9429\nImpact Factor: 8.2\n[7] “Program Interoperable Large Language Model Software Testing Scheme: A Case Study on JavaScript Engine\nFuzzing,” IEEE Transactions on Dependable and Secure Computing, vol. 22, no. 6, pp. 6179 – 6195, 2025, doi:\n10.1109/TDSC.2025.3581213.\n[8] A. M. Abdullin, P. Derakhshanfar, and A. Panichella, “Test Wars: A Comparative Study of SBST, Symbolic\nExecution, and LLM-Based Approaches to Unit Test Generation,” in 2025 IEEE Conference on Software Testing,\nVerification and Validation (ICST), 2025, pp. 221–232, doi: 10.1109/ICST62969.2025.10989033.\n[9] S. Kumar et al., “Artificial Intelligence in Software Testing: A Systematic Review,” 2023 IEEE Region 10\nConference (TENCON), 2023, doi: 10.1109/TENCON58879.2023.10322349.\n[10]Y. Tang et al., “Software Testing With Large Language Models: Survey, Landscape, and Vision,” IEEE\nTransactions on Software Engineering,"
+  },
+  {
+   "paper_id": "doi-10-48175-ijarsct-38713",
+   "chunk_id": "doi-10-48175-ijarsct-38713_p8_c2",
+   "page": 8,
+   "text": "(TENCON), 2023, doi: 10.1109/TENCON58879.2023.10322349.\n[10]Y. Tang et al., “Software Testing With Large Language Models: Survey, Landscape, and Vision,” IEEE\nTransactions on Software Engineering, vol. 50, no. 4, pp. 911 – 936, 2024, doi: 10.1109/TSE.2024.3368208."
+  }
+ ]
+}

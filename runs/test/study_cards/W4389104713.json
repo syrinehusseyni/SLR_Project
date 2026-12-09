@@ -1,0 +1,57 @@
+{
+ "paper_id": "W4389104713",
+ "fingerprint": "0cfa7878fd479c17",
+ "model": "llama3.1:8b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "L’étude compare la couverture des tests générés par TESTPILOT en fonction de différents LLM.",
+   "chunk_id": "W4389104713_p8_c3",
+   "page": 8,
+   "quote": "RQ7 How much does the coverage of TESTPILOT’s generated tests rely on the underlying LLM?",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "verified",
+   "value": "5 packages",
+   "chunk_id": "W4389104713_p8_c4",
+   "page": 8,
+   "quote": "We also include an additional 5 packages whose source code is hosted on GitLab.",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "verified",
+   "value": "Les auteurs ont examiné l'effet de l'information incluse dans les prompts.",
+   "chunk_id": "W4389104713_p9_c5",
+   "page": 9,
+   "quote": "We examine the effect of the information included in prompts in detail in RQ5 (Section 4.5).",
+   "note": ""
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "verified",
+   "value": "Limites : les techniques partagées ont la limitation qu'elles nécessitent l'application entière sous test pour être exécutable, limitant leur applicabilité.",
+   "chunk_id": "W4389104713_p18_c3",
+   "page": 18,
+   "quote": "These techniques share the limitation that they require the entire application under the test to be executable, limiting their applicability.",
+   "note": ""
+  }
+ ]
+}

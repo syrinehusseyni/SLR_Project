@@ -1,0 +1,177 @@
+{
+ "paper_id": "W7163322336",
+ "source_sha256": "b6a573dfd6823189b64edb18e1139c28d479e246b9925c5795daab9989acd8fc",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 7,
+ "pages_read": 7,
+ "page_chars": [
+  3554,
+  4546,
+  2911,
+  2553,
+  2430,
+  2958,
+  3633
+ ],
+ "repeated_lines": [
+  "Volume: # | Issue: # | (Apr-Jun) # | www.eduresearchjournal.com/index.php/ijitrs |"
+ ],
+ "chunks": [
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p1_c1",
+   "page": 1,
+   "text": "Volume: 2 | Issue: 2 | (Apr-Jun) 2026 | www.eduresearchjournal.com/index.php/ijitrs |\n52\n\nLarge Language Models for Automated Software Test Generation\nJuby George\nAssistant Professor, Department of Computer Applications, Marian College Kuttikkanam Autonomous, India\n\nArticle information\nReceived: 9th January 2026 Volume: 2\nReceived in revised form: 10th February 2026 Issue: 2\nAccepted: 12th March 2026 DOI: https://doi.org/10.63090/IJITRS/3139.3209.0022\nAvailable online: 30th April 2026\n\nAbstract\nAutomated test generation is critical for ensuring software quality, yet existing tools such as EvoSuite and\nRandoop often produce tests with limited readability, low semantic coverage, and weak fault-detection capability.\nLarge Language Models (LLMs) offer a transformative approach by leveraging natural language understanding\nand code generation capabilities to produce human-like test cases. This paper proposes LLM-Test, a framework\nthat integrates LLMs with coverage-guided feedback loops and prompt engineering strategies for automated unit\ntest generation. The framework incorporates a context-aware prompt construction module that extracts method\nsignatures, docstrings, and dependent class"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p1_c2",
+   "page": 1,
+   "text": "prompt engineering strategies for automated unit\ntest generation. The framework incorporates a context-aware prompt construction module that extracts method\nsignatures, docstrings, and dependent class hierarchies to formulate targeted prompts. A mutation-guided\nfeedback loop iteratively refines generated tests by feeding coverage gaps and surviving mutants back to the LLM\nfor targeted test augmentation. Evaluation on four open-source Java projects demonstrates that LLM-Test achieves\n81.5% average branch coverage, surpassing EvoSuite (66.9%) and Randoop (53.7%), while detecting 65 unique\nbugs compared to 25 for zero-shot prompting. The generated tests exhibit significantly higher readability and\nmaintainability scores, addressing a longstanding limitation of automated test generation tools.\n\nKeywords:- Large Language Models, Automated Testing, Software Testing, Test Generation, Code Coverage,\nMutation Testing, Prompt Engineering.\n\nI. INTRODUCTION\nSoftware testing consumes an estimated 30–50% of total software development effort and cost, yet remains\nindispensable for ensuring reliability, correctness, and security [1]. The manual creation of comprehensive test\nsuites is"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p1_c3",
+   "page": 1,
+   "text": "estimated 30–50% of total software development effort and cost, yet remains\nindispensable for ensuring reliability, correctness, and security [1]. The manual creation of comprehensive test\nsuites is labor-intensive, error-prone, and often incomplete, motivating decades of research into automated test\ngeneration techniques. Search-based software testing (SBST) tools such as EvoSuite [2] and random testing tools\nsuch as Randoop [3] have achieved notable success in generating tests that maximize structural coverage metrics.\nHowever, these tools exhibit well-documented limitations: the generated tests are often unreadable, lack\nmeaningful assertions, and may fail to capture the semantic intent of the code under test [4].\nThe emergence of Large Language Models (LLMs) trained on massive corpora of code and natural\nlanguage has opened new possibilities for software engineering automation [5]. Models such as OpenAI's GPT-4\n[6], Meta's CodeLlama [7], and BigCode's StarCoder [8] have demonstrated remarkable code generation\ncapabilities, achieving competitive performance on benchmarks such as HumanEval and MBPP. Their ability to\nunderstand code semantics, follow natural language"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p1_c4",
+   "page": 1,
+   "text": "demonstrated remarkable code generation\ncapabilities, achieving competitive performance on benchmarks such as HumanEval and MBPP. Their ability to\nunderstand code semantics, follow natural language instructions, and generate syntactically and semantically valid\ncode makes them promising candidates for automated test generation [9]. As noted by Mini T V [10], machine\nlearning techniques are increasingly being applied to real-world software engineering problems, and the\nintegration of ML-driven approaches into testing workflows represents a natural evolution of this trend."
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p2_c1",
+   "page": 2,
+   "text": "Volume: 2 | Issue: 2 | (Apr-Jun) 2026 | www.eduresearchjournal.com/index.php/ijitrs |\n53\nHowever, naive application of LLMs to test generation through simple prompting yields inconsistent\nresults. Zero-shot prompts often produce tests with compilation errors, redundant assertions, or insufficient\ncoverage of edge cases [11]. Few-shot prompting improves quality but remains bounded by the diversity of\nprovided examples. More fundamentally, LLMs lack awareness of runtime coverage metrics, meaning they cannot\nself-assess whether their generated tests adequately exercise the code under test [12].\nThis paper addresses these limitations through LLM-Test, a framework that closes the loop between LLMbased generation and coverage-guided feedback, enabling iterative refinement of test suites toward comprehensive\ncoverage and strong fault detection. The contributions of this work are:\n A context-aware prompt engineering module that extracts rich structural and semantic information from\nsource code to construct targeted LLM prompts;\n A mutation-guided feedback loop that identifies coverage gaps and surviving mutants to guide iterative\ntest augmentation;\n Comprehensive evaluation on four"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p2_c2",
+   "page": 2,
+   "text": "code to construct targeted LLM prompts;\n A mutation-guided feedback loop that identifies coverage gaps and surviving mutants to guide iterative\ntest augmentation;\n Comprehensive evaluation on four open-source Java projects demonstrating significant improvements over\nboth traditional tools and naive LLM prompting; and\n A human evaluation study confirming the superior readability and maintainability of LLM-generated tests.\nII. BACKGROUND AND RELATED WORK\nA. Traditional Automated Test Generation\nAutomated test generation has been an active research area for over three decades. EvoSuite [2] employs\nevolutionary algorithms to generate JUnit test suites that maximize branch coverage, using a genetic algorithm to\nevolve populations of test cases. Randoop [3] uses feedback-directed random testing, constructing sequences of\nmethod calls guided by runtime feedback to avoid generating redundant or invalid tests. While both tools achieve\nreasonable structural coverage on many programs, empirical studies by Fraser and Arcuri [4] and Shamshiri et al.\n[13] have shown that the generated tests suffer from poor readability, weak oracle quality (assertions that check\nimplementation details rather"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p2_c3",
+   "page": 2,
+   "text": "studies by Fraser and Arcuri [4] and Shamshiri et al.\n[13] have shown that the generated tests suffer from poor readability, weak oracle quality (assertions that check\nimplementation details rather than intended behavior), and limited ability to detect real bugs.\nSymbolic execution-based tools such as KLEE [14] and concolic testing frameworks offer an alternative\napproach by systematically exploring program paths using constraint solving. While theoretically capable of\nachieving complete path coverage, these tools face scalability challenges due to the path explosion problem and\nthe limitations of constraint solvers in handling complex data structures and external dependencies [1]. Hybrid\napproaches that combine symbolic execution with search-based techniques have shown promise but remain\ncomputationally expensive for large-scale industrial software.\nB. LLMs for Code Generation and Testing\nThe application of LLMs to software testing has gained significant research attention since 2022. Chen et\nal. [5] introduced Codex, a GPT-based model fine-tuned on code, demonstrating that LLMs can generate\nfunctionally correct programs from docstrings. Subsequent work by Schafer et al. [11]"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p2_c4",
+   "page": 2,
+   "text": "2022. Chen et\nal. [5] introduced Codex, a GPT-based model fine-tuned on code, demonstrating that LLMs can generate\nfunctionally correct programs from docstrings. Subsequent work by Schafer et al. [11] evaluated GPT-3.5 and\nGPT-4 for unit test generation in JavaScript, finding that while LLMs produce more readable tests than EvoSuite,\ntheir coverage is inconsistent without explicit guidance. Lemieux et al. [12] proposed CodaMosa, which combines\nLLM-generated seed tests with search-based testing to overcome coverage plateaus, achieving 2–18% higher\ncoverage than EvoSuite alone on challenging classes.\nDeng et al. [15] introduced TitanFuzz, which leverages LLMs for fuzzing deep learning libraries,\ndemonstrating the potential of LLMs for testing complex systems. Yuan et al. [16] proposed ChatUniTest, which\nuses ChatGPT with an adaptive focal context mechanism for generating unit tests. Tufano et al. [17] explored\ntransformer-based models with focal context for unit test case generation, while Alagarsamy et al. [18] proposed\nA3Test, an assertion-augmented approach to improving generated test quality. These studies collectively suggest\nthat LLMs are most effective when guided by"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p2_c5",
+   "page": 2,
+   "text": "while Alagarsamy et al. [18] proposed\nA3Test, an assertion-augmented approach to improving generated test quality. These studies collectively suggest\nthat LLMs are most effective when guided by structured prompts and iterative feedback mechanisms, a principle\nthat forms the foundation of the LLM-Test framework proposed in this paper.\nIII. PROPOSED FRAMEWORK: LLM-TEST\nA. System Overview\nLLM-Test operates in three stages:\n Context extraction and prompt construction,\n Llm-based test generation, and\n Coverage-guided feedback and iterative refinement."
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p3_c1",
+   "page": 3,
+   "text": "Volume: 2 | Issue: 2 | (Apr-Jun) 2026 | www.eduresearchjournal.com/index.php/ijitrs |\n54\nFig. 1 illustrates the overall pipeline. The framework accepts a source code repository as input and produces\na comprehensive test suite targeting specified classes or methods. The design philosophy centers on treating the\nLLM as a knowledgeable but imperfect test writer that requires structured guidance (through prompts) and\nexternal validation (through coverage and mutation analysis) to produce high-quality tests [9].\n\nFig. 1: LLM-Test pipeline: source code analysis, prompt engineering, LLM-based generation, and\ncoverage-guided feedback loop.\nB. Context-Aware Prompt Construction\nThe prompt construction module performs static analysis of the target code to extract contextual\ninformation that guides the LLM toward generating relevant and compilable tests. For each target method, the\nmodule extracts:\n The method signature, including parameter types, return type, and access modifiers;\n The containing class declaration and its inheritance hierarchy;\n Javadoc comments and inline documentation;\n Dependent types referenced in the method body; and\n Existing test examples from the project's test"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p3_c2",
+   "page": 3,
+   "text": "class declaration and its inheritance hierarchy;\n Javadoc comments and inline documentation;\n Dependent types referenced in the method body; and\n Existing test examples from the project's test directory, if available.\nThis contextual information is assembled into a structured prompt template that includes a system\ninstruction defining the testing objective, the extracted context, and specific generation instructions such as edge\ncase coverage requirements and assertion style guidelines [6], [16].\nC. LLM-Based Test Generation\nThe framework supports multiple LLM backends, including GPT-4 [6], CodeLlama-34B [7], and\nStarCoder [8]. Test generation uses a temperature setting of 0.4 to balance diversity with correctness. Each\ngeneration call produces a candidate test method, which undergoes automated validation:\n Syntax checking through compilation;\n Execution to verify that the test runs without runtime errors; and\n Assertion verification to ensure tests contain meaningful assertions beyond trivial null checks.\nTests that fail validation are discarded or sent back to the LLM with error messages for repair, following\na generate-validate-repair cycle [11], [12].\nD. Mutation-Guided"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p3_c3",
+   "page": 3,
+   "text": "beyond trivial null checks.\nTests that fail validation are discarded or sent back to the LLM with error messages for repair, following\na generate-validate-repair cycle [11], [12].\nD. Mutation-Guided Feedback Loop\nThe key innovation of LLM-Test is its mutation-guided feedback loop that enables iterative test suite\nrefinement. After each generation round, the test suite is evaluated using both coverage analysis (JaCoCo) and\nmutation testing (PIT). Uncovered branches and surviving mutants are identified and translated into targeted\nprompts for the next generation round. For example, if a mutant that replaces a boundary condition operator (< to\n<=) survives, the feedback prompt instructs the LLM to generate a test specifically targeting the boundary value.\nThis closed-loop approach progressively eliminates coverage gaps and strengthens fault detection capability over\nsuccessive iterations [2], [13]."
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p4_c1",
+   "page": 4,
+   "text": "Volume: 2 | Issue: 2 | (Apr-Jun) 2026 | www.eduresearchjournal.com/index.php/ijitrs |\n55\nIV. EXPERIMENTAL EVALUATION\nA. Experimental Setup\nThe framework was evaluated on four widely-used open-source Java projects: Apache Commons CLI\n(7.2K LOC), Google Gson (15.8K LOC), JFreeChart (96K LOC), and Alibaba FastJSON (52K LOC). These\nprojects were selected for their diversity in size, complexity, and application domain, and are commonly used in\nsoftware testing research alongside established fault benchmarks such as Defects4J [19]. The evaluation metrics\ninclude branch coverage (measured by JaCoCo), mutation score (measured by PIT with default mutators), bug\ndetection (number of unique bugs detected, validated through project issue trackers and code understanding\nbenchmarks [20]), and test quality metrics including readability and maintainability scored by three human\nevaluators on a 1–100 scale. All experiments used GPT-4 as the primary LLM backend, with a budget of 10\niterative refinement rounds per target class [4].\nTable 1. Benchmark Projects for Experimental Evaluation\nProject\nLOC\nClasses\nMethods\nDomain\nCommons\nCLI\n7,200\n45\n312\nCommand-line\nparsing\nGson\n15,800\n98\n687\nJSON"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p4_c2",
+   "page": 4,
+   "text": "refinement rounds per target class [4].\nTable 1. Benchmark Projects for Experimental Evaluation\nProject\nLOC\nClasses\nMethods\nDomain\nCommons\nCLI\n7,200\n45\n312\nCommand-line\nparsing\nGson\n15,800\n98\n687\nJSON\nserialization\nJFreeChart\n96,000\n524\n3,841\nCharting library\nFastJSON\n52,000\n287\n2,156\nJSON\nprocessing\nB. Baseline Methods\nLLM-Test was compared against four baselines:\n Randoop with a 120-second time budget per class [3];\n Evosuite with a 120-second search budget and default configuration [2];\n Zero-shot GPT-4 prompting with a basic instruction template; and\n Few-shot GPT-4 prompting with three example tests per target class.\nFor the LLM baselines, the same compilation and validation pipeline was applied to ensure fair\ncomparison. All experiments were repeated five times, and average values are reported to account for the\nstochastic nature of both search-based and LLM-based generation.\nV. RESULTS AND DISCUSSION\nA. Code Coverage Analysis\nFig. 2 presents the branch coverage achieved by each method across the four projects. LLM-Test\nconsistently achieves the highest coverage, with an average of 81.5% branch coverage across all projects,\ncompared to 66.9% for EvoSuite, 53.7% for"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p4_c3",
+   "page": 4,
+   "text": "by each method across the four projects. LLM-Test\nconsistently achieves the highest coverage, with an average of 81.5% branch coverage across all projects,\ncompared to 66.9% for EvoSuite, 53.7% for Randoop, and 74.4% for zero-shot Codex prompting.\nThe coverage advantage is most pronounced on JFreeChart (77.8% vs. 61.5% for EvoSuite), which\ncontains numerous complex methods with intricate control flow structures that benefit from the LLM's semantic\nunderstanding of charting logic [2], [3].\n\nFig. 2: Branch coverage comparison across four open-source Java projects."
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p5_c1",
+   "page": 5,
+   "text": "Volume: 2 | Issue: 2 | (Apr-Jun) 2026 | www.eduresearchjournal.com/index.php/ijitrs |\n56\nTable 2. Overall Performance Comparison Across All Projects\nMethod\nAvg. Branch\nCoverage (%)\nAvg. Mutation\nScore (%)\nUnique\nBugs\nCompilation\nRate (%)\nRandoop\n53.7\n38.4\n8\n100.0\nEvoSuite\n66.9\n58.2\n15\n100.0\nZero-shot GPT-4\n74.4\n61.5\n25\n82.3\nFew-shot GPT-4\n77.2\n65.8\n43\n87.6\nLLM-Test (Ours)\n81.5\n72.8\n65\n94.1\nThe mutation score results further validate the effectiveness of the feedback loop. LLM-Test achieves an\naverage mutation score of 72.8%, compared to 58.2% for EvoSuite and 61.5% for zero-shot GPT-4. This 14.6\npercentage point improvement over EvoSuite indicates that LLM-Test generates tests with significantly stronger\nfault-detection capability. The iterative feedback mechanism is primarily responsible for this improvement, as it\nspecifically targets surviving mutants with focused test generation [13], [15].\nB. Bug Detection Analysis\nFig. 3 shows the cumulative bug detection across iterative refinement rounds. LLM-Test with the feedback\nloop detects 65 unique bugs over 10 iterations, compared to 43 for few-shot prompting and 25 for zero-shot\nprompting.\nThe feedback loop contributes an"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p5_c2",
+   "page": 5,
+   "text": "refinement rounds. LLM-Test with the feedback\nloop detects 65 unique bugs over 10 iterations, compared to 43 for few-shot prompting and 25 for zero-shot\nprompting.\nThe feedback loop contributes an additional 22 bugs beyond few-shot prompting, with most of these (17\nout of 22) detected in rounds 4–10, demonstrating that later iterations target increasingly subtle edge cases that\ninitial prompting misses. Bug types include null pointer exceptions (28%), boundary condition errors (22%),\nincorrect exception handling (18%), and logic errors (32%) [4], [10].\n\nFig. 3: Cumulative unique bugs detected across iterative test generation rounds.\nC. Test Quality Assessment\nFig. 4 presents the radar chart comparing test quality metrics between EvoSuite and LLM-Test. The most\ndramatic differences appear in readability (78.0 vs. 35.0) and maintainability (75.0 vs. 30.0), where LLM-Test's\nability to generate descriptive test names, meaningful variable names, and structured arrange-act-assert patterns\nresults in tests that are significantly easier for developers to understand and maintain. Assertion quality (80.5 vs.\n52.0) is also substantially higher, as LLM-generated assertions tend to check"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p5_c3",
+   "page": 5,
+   "text": "results in tests that are significantly easier for developers to understand and maintain. Assertion quality (80.5 vs.\n52.0) is also substantially higher, as LLM-generated assertions tend to check behavioral properties rather than\nimplementation-specific values. These findings address a longstanding criticism of automated testing tools and\nsuggest that LLM-based approaches could improve developer adoption of automated testing [9], [16]."
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p6_c1",
+   "page": 6,
+   "text": "Volume: 2 | Issue: 2 | (Apr-Jun) 2026 | www.eduresearchjournal.com/index.php/ijitrs |\n57\n\nFig. 4. Multi-dimensional test quality comparison between EvoSuite and LLM-Test.\nD. Threats to Validity\nSeveral threats to validity should be acknowledged. The evaluation was limited to four Java projects, and\ngeneralization to other languages and domains requires further investigation. The use of GPT-4 introduces cost\nconsiderations that may limit practical adoption; experiments with CodeLlama-34B showed approximately 7%\nlower coverage but at negligible inference cost. The human readability evaluation, while conducted by three\nexperienced developers, remains inherently subjective. Finally, data contamination the possibility that the LLM\nwas trained on the test projects' existing tests cannot be fully ruled out, although the use of the feedback loop and\nthe generation of novel test scenarios mitigate this concern [6], [7]. As Liu et al. [21] have shown, rigorous\nevaluation of LLM-generated code requires careful benchmark design to account for such contamination risks.\nVI. CONCLUSION\nThis paper presented LLM-Test, a framework that integrates Large Language Models with coverageguided feedback"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p6_c2",
+   "page": 6,
+   "text": "requires careful benchmark design to account for such contamination risks.\nVI. CONCLUSION\nThis paper presented LLM-Test, a framework that integrates Large Language Models with coverageguided feedback loops for automated software test generation. The framework's context-aware prompt\nconstruction and mutation-guided iterative refinement enable it to achieve 81.5% average branch coverage,\nsurpassing EvoSuite by 14.6 percentage points and detecting 2.6× more unique bugs. Equally importantly, the\ngenerated tests exhibit substantially higher readability and maintainability, addressing a critical barrier to the\npractical adoption of automated testing tools. These results demonstrate that LLMs, when properly guided by\nstructured prompts and external validation, can produce test suites that approach the quality expected of humanwritten tests [2], [9].\nFuture work will extend LLM-Test to support integration and system-level testing, explore the use of\nretrieval-augmented generation (RAG) to incorporate project-specific testing patterns, and investigate fine-tuning\nopen-source LLMs on curated test generation datasets to reduce dependence on proprietary APIs. The integration\nof LLM-based"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p6_c3",
+   "page": 6,
+   "text": "incorporate project-specific testing patterns, and investigate fine-tuning\nopen-source LLMs on curated test generation datasets to reduce dependence on proprietary APIs. The integration\nof LLM-based testing with continuous integration pipelines represents a promising direction for enabling fully\nautomated quality assurance in modern software development workflows [5], [10].\nREFERENCES\n[1]\nAmmann and J. Offutt, Introduction to Software Testing, 2nd ed. Cambridge, U.K.: Cambridge University Press, 2016.\n[2]\nG. Fraser and A. Arcuri, “EvoSuite: Automatic test suite generation for object-oriented software,” in Proc. 19th ACM\nSIGSOFT Symp. Foundations of Software Engineering (FSE), Szeged, Hungary, 2011, pp. 416–419.\n[3]\nC. Pacheco and M. D. Ernst, “Randoop: Feedback-directed random testing for Java,” in Proc. Companion 22nd ACM\nSIGPLAN Conf. Object-Oriented Programming Systems, Languages, and Applications (OOPSLA), Montreal, QC,\nCanada, 2007, pp. 815–816."
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p7_c1",
+   "page": 7,
+   "text": "Volume: 2 | Issue: 2 | (Apr-Jun) 2026 | www.eduresearchjournal.com/index.php/ijitrs |\n58\n[4]\nG. Fraser and A. Arcuri, “Achieving scalable mutation-based generation of whole test suites,” Empirical Software\nEngineering, vol. 20, no. 3, pp. 783–812, Jun. 2015.\n[5]\nM. Chen et al., “Evaluating large language models trained on code,” arXiv preprint arXiv:2107.03374, Jul. 2021.\n[6]\nOpenAI, “GPT-4 technical report,” arXiv preprint arXiv:2303.08774, Mar. 2023.\n[7]\nB. Rozière et al., “Code Llama: Open foundation models for code,” arXiv preprint arXiv:2308.12950, Aug. 2023.\n[8]\nR. Li et al., “StarCoder: May the source be with you!” arXiv preprint arXiv:2305.06161, May 2023.\n[9]\nC. Lemieux, J. P. Inala, S. K. Lahiri, and S. Sen, “CodaMosa: Escaping coverage plateaus in test generation with pretrained large language models,” in Proc. 45th IEEE/ACM Int. Conf. Software Engineering (ICSE), Melbourne, Australia,\n2023, pp. 919–931.\n[10] M. T. V, “Understanding machine learning: Real-world examples that make sense,” International Journal of Information\nTechnology Research Studies (IJITRS), vol. 2, no. 1, pp. 1–12, Jan. 2026, doi: 10.5281/zenodo.18479380.\n[11] M. Schäfer, S. Nadi, A. Eghbali, and F."
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p7_c2",
+   "page": 7,
+   "text": "make sense,” International Journal of Information\nTechnology Research Studies (IJITRS), vol. 2, no. 1, pp. 1–12, Jan. 2026, doi: 10.5281/zenodo.18479380.\n[11] M. Schäfer, S. Nadi, A. Eghbali, and F. Tip, “An empirical evaluation of using large language models for automated\nunit test generation,” IEEE Transactions on Software Engineering, vol. 50, no. 1, pp. 85–105, Jan. 2024.\n[12] S. Kang, J. Yoon, and S. Yoo, “Large language models are few-shot testers: Exploring LLM-based general bug\nreproduction,” in Proc. 45th IEEE/ACM Int. Conf. Software Engineering (ICSE), Melbourne, Australia, 2023, pp. 2312–\n2323.\n[13] S. Shamshiri, R. Just, J. M. Rojas, G. Fraser, P. McMinn, and A. Arcuri, “Do automatically generated unit tests find real\nfaults? An empirical study of effectiveness and challenges,” in Proc. 30th IEEE/ACM Int. Conf. Automated Software\nEngineering (ASE), Lincoln, NE, USA, 2015, pp. 201–211.\n[14] C. Cadar, D. Dunbar, and D. Engler, “KLEE: Unassisted and automatic generation of high-coverage tests for complex\nsystems programs,” in Proc. 8th USENIX Symp. Operating Systems Design and Implementation (OSDI), San Diego, CA,\nUSA, 2008, pp. 209–224.\n[15] Y. Deng, C. S. Xia, H. Peng,"
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p7_c3",
+   "page": 7,
+   "text": "tests for complex\nsystems programs,” in Proc. 8th USENIX Symp. Operating Systems Design and Implementation (OSDI), San Diego, CA,\nUSA, 2008, pp. 209–224.\n[15] Y. Deng, C. S. Xia, H. Peng, C. Yang, and L. Zhang, “Large language models are zero-shot fuzzers: Fuzzing deeplearning libraries via large language models,” in Proc. 32nd ACM SIGSOFT Int. Symp. Software Testing and Analysis\n(ISSTA), Seattle, WA, USA, 2023, pp. 423–435.\n[16] Z. Yuan et al., “No more manual tests? Evaluating and improving ChatGPT for unit test generation,” arXiv preprint\narXiv:2305.04207, May 2023.\n[17] M. Tufano, D. Drain, A. Svyatkovskiy, S. K. Deng, and S. Sundaresan, “Unit test case generation with transformers and\nfocal context,” arXiv preprint arXiv:2009.05617, Sep. 2020.\n[18] A. Alagarsamy, C. Tantithamthavorn, and A. Treude, “A3Test: Assertion-augmented automated test case generation,”\nin Proc. 46th IEEE/ACM Int. Conf. Software Engineering (ICSE), Lisbon, Portugal, 2024.\n[19] R. Just, D. Jalali, and M. D. Ernst, “Defects4J: A database of existing faults to enable controlled testing studies for Java\nprograms,” in Proc. Int. Symp. Software Testing and Analysis (ISSTA), San Jose, CA, USA, 2014, pp."
+  },
+  {
+   "paper_id": "W7163322336",
+   "chunk_id": "W7163322336_p7_c4",
+   "page": 7,
+   "text": "M. D. Ernst, “Defects4J: A database of existing faults to enable controlled testing studies for Java\nprograms,” in Proc. Int. Symp. Software Testing and Analysis (ISSTA), San Jose, CA, USA, 2014, pp. 437–440.\n[20] S. Lu, D. Guo, S. Ren, J. Huang, A. Svyatkovskiy, and A. Blanco, “CodeXGLUE: A machine learning benchmark dataset\nfor code understanding and generation,” arXiv preprint arXiv:2102.04664, Feb. 2021.\n[21] Y. Liu et al., “Is your code generated by ChatGPT really correct? Rigorous evaluation of large language models for code\ngeneration,” in Advances in Neural Information Processing Systems (NeurIPS), vol. 36, 2023."
+  }
+ ]
+}

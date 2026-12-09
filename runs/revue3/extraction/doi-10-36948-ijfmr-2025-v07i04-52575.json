@@ -1,0 +1,156 @@
+{
+ "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+ "source_sha256": "69ac15a67a6b0e45dc28b4943255640888984565445eacc72505cf8e51d2d8e9",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 7,
+ "pages_read": 7,
+ "page_chars": [
+  3131,
+  3305,
+  2784,
+  3103,
+  3463,
+  3068,
+  724
+ ],
+ "repeated_lines": [
+  "E-ISSN: #-# ● Website: www.ijfmr.com ● Email: editor@ijfmr.com",
+  "International Journal for Multidisciplinary Research (IJFMR)",
+  "Volume #, Issue #, July-August #",
+  "IJFMR#"
+ ],
+ "chunks": [
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p1_c1",
+   "page": 1,
+   "text": "International Journal for Multidisciplinary Research (IJFMR)\n\nE-ISSN: 2582-2160 ● Website: www.ijfmr.com ● Email: editor@ijfmr.com\n\nIJFMR250452575\nVolume 7, Issue 4, July-August 2025\n1\n\nAutomated Software Testing Using Generative\nAI and Large Language Models\n\nDr. P. Arul Prabu1, B. Gomathi Nayagam2, Dr. K.A. Balasubramaniam3,\nL. Anitha4\n\n1,2,3Assistant Professor of Computer Science, Ayya Nadar Janaki Ammal College (Autonomous),\n4Assistant Professor of Computer Science, Arumugham Palaniguru Arts & Science College for Women,\n\nABSTRACT:\nAutomated software testing is a cornerstone of modern software engineering, yet traditional approaches\nstruggle to keep pace with the complexity and rapid evolution of contemporary applications. This paper\ninvestigates the integration of generative artificial intelligence (AI) and large language models (LLMs)\ninto automated software testing workflows. We review the state of the art in AI-driven test case\ngeneration, test script maintenance, and defect prediction, highlighting how generative models can\nanalyze source code, requirements, and user behavior to produce comprehensive and adaptive test suites.\nOur study synthesizes recent research and"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p1_c2",
+   "page": 1,
+   "text": "prediction, highlighting how generative models can\nanalyze source code, requirements, and user behavior to produce comprehensive and adaptive test suites.\nOur study synthesizes recent research and industry case studies, demonstrating that generative AI and\nLLMs significantly enhance test coverage, reduce manual effort, and accelerate release cycles. However,\nchallenges remain in model interpretability, data quality, and resource requirements. We discuss these\nlimitations and propose future research directions, including explainable AI for testing and domainspecific model adaptation. The findings indicate that the synergy between human expertise and\nintelligent automation is essential for ensuring software reliability in increasingly complex\nenvironments. This work provides a comprehensive overview for researchers and practitioners seeking\nto leverage generative AI and LLMs in software testing[1][3][5][6].\n\nKeywords: Automated software testing, generative AI, large language models, test case generation,\nsoftware quality assurance, AI-driven testing, defect prediction, continuous integration.\n\nINTRODUCTION:\nThe rapid evolution of software systems has led to increasing complexity,"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p1_c3",
+   "page": 1,
+   "text": "test case generation,\nsoftware quality assurance, AI-driven testing, defect prediction, continuous integration.\n\nINTRODUCTION:\nThe rapid evolution of software systems has led to increasing complexity, scale, and demand for highquality, reliable applications. As organizations strive to deliver new features faster and maintain robust\nquality, software testing has become a critical bottleneck in the software development lifecycle.\nTraditional testing methods, while effective, often struggle to keep pace with the velocity of modern\ndevelopment practices such as Agile and DevOps.\nRecent advances in artificial intelligence (AI), particularly in generative AI and large language models\n(LLMs), are transforming the landscape of automated software testing. These technologies offer new\npossibilities for automating test case generation, defect prediction, regression testing, and more.\nGenerative AI can analyze codebases, user behavior, and historical data to create comprehensive and\nadaptive test suites, while LLMs can understand and generate natural language, enabling more intuitive\nand intelligent interactions with testing systems."
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p2_c1",
+   "page": 2,
+   "text": "International Journal for Multidisciplinary Research (IJFMR)\n\nE-ISSN: 2582-2160 ● Website: www.ijfmr.com ● Email: editor@ijfmr.com\n\nIJFMR250452575\nVolume 7, Issue 4, July-August 2025\n2\n\nThis paper explores the integration of generative AI and LLMs in automated software testing, examining\ntheir applications, benefits, challenges, and future directions. By synthesizing recent research and realworld case studies, we aim to provide a comprehensive overview of how these technologies are\nreshaping quality assurance in software engineering.\n\nBACKGROUND: SOFTWARE TESTING AND AUTOMATION:\nSoftware testing is the process of evaluating and verifying that a software application meets specified\nrequirements and is free of defects. It encompasses various techniques, including unit testing, integration\ntesting, system testing, and acceptance testing. The primary goals are to ensure software reliability,\nfunctionality, security, and performance.\n\nTRADITIONAL AUTOMATED TESTING:\nAutomated testing involves using software tools to execute pre-scripted tests on an application, compare\nactual outcomes with expected results, and report discrepancies. Automation has been a significant leap\nforward,"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p2_c2",
+   "page": 2,
+   "text": "involves using software tools to execute pre-scripted tests on an application, compare\nactual outcomes with expected results, and report discrepancies. Automation has been a significant leap\nforward, reducing manual effort, increasing test coverage, and enabling continuous testing in CI/CD\npipelines. Common tools include Selenium, JUnit, TestNG, and others.\nHowever, traditional automation is not without limitations:\nScript Maintenance: Automated test scripts require frequent updates to keep pace with evolving\ncodebases.\nLimited Adaptability: Scripts are often brittle, breaking with UI or logic changes.\nManual Test Case Design: Most test cases are still designed and written by humans, limiting scalability\nand coverage.\nEdge Case Detection: Predefined scripts may miss rare or unexpected scenarios.\n\nTHE NEED FOR INTELLIGENT AUTOMATION:\nAs software systems become more dynamic and user expectations rise, there is a growing need for\nsmarter, adaptive, and scalable testing solutions. This is where AI, and specifically generative AI and\nLLMs, enter the picture, offering the potential to revolutionize the way software testing is approached.\n\nGENERATIVE AI AND LARGE LANGUAGE MODELS"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p2_c3",
+   "page": 2,
+   "text": "This is where AI, and specifically generative AI and\nLLMs, enter the picture, offering the potential to revolutionize the way software testing is approached.\n\nGENERATIVE AI AND LARGE LANGUAGE MODELS OVERVIEW:\nWHAT IS GENERATIVE AI?\nGenerative AI refers to artificial intelligence systems capable of creating new content, such as text,\nimages, code, or data, based on learned patterns from existing datasets. Unlike traditional AI, which\noften focuses on classification or prediction, generative AI can synthesize novel outputs, making it\nparticularly valuable for tasks like test case creation, data generation, and code synthesis.\nLarge Language Models (LLMs): LLMs, such as OpenAI's GPT series, Google's BERT, and Meta's\nLLaMA, are deep learning models trained on vast corpora of text. They excel at understanding and\ngenerating human-like language, making them powerful tools for tasks involving natural language\nprocessing (NLP), code generation, and even reasoning.\nKey characteristics of LLMs include: Contextual Understanding: Ability to comprehend context,\nintent, and semantics in both code and natural language.\nFew-shot and Zero-shot Learning: Can perform tasks with minimal or no"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p2_c4",
+   "page": 2,
+   "text": "of LLMs include: Contextual Understanding: Ability to comprehend context,\nintent, and semantics in both code and natural language.\nFew-shot and Zero-shot Learning: Can perform tasks with minimal or no task-specific training data.\nMulti-modality: Some models can process and generate not just text but also code, images, and more."
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p3_c1",
+   "page": 3,
+   "text": "International Journal for Multidisciplinary Research (IJFMR)\n\nE-ISSN: 2582-2160 ● Website: www.ijfmr.com ● Email: editor@ijfmr.com\n\nIJFMR250452575\nVolume 7, Issue 4, July-August 2025\n3\n\nSYNERGY WITH SOFTWARE TESTING\nThe intersection of generative AI and LLMs with software testing lies in their ability to:\n• Generate test cases and scripts automatically.\n• Analyze code and user behavior for comprehensive test coverage.\n• Adapt to changing application logic and UI.\n• Understand requirements and translate them into executable tests.\n• Predict defects and prioritize testing efforts.\n\nAPPLICATIONS OF GENERATIVE AI IN AUTOMATED SOFTWARE TESTING:\nGenerative AI and LLMs have introduced a range of applications that are reshaping automated software\ntesting:\n\nAUTOMATED TEST CASE GENERATION:\nTraditionally, test case creation is a manual, time-consuming process. Generative AI can analyze\ncodebases, requirements, and user stories to automatically generate test cases that cover a wide range of\nscenarios, including edge cases and negative paths. These AI-generated tests can adapt to code changes,\nreducing maintenance overhead and ensuring up-to-date coverage.\nCode Analysis: AI models examine"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p3_c2",
+   "page": 3,
+   "text": "scenarios, including edge cases and negative paths. These AI-generated tests can adapt to code changes,\nreducing maintenance overhead and ensuring up-to-date coverage.\nCode Analysis: AI models examine source code to identify logic branches, conditions, and potential\nfailure points.\nRequirement Parsing: LLMs understand natural language requirements and convert them into\nexecutable test cases.\nUser Behavior Simulation: Generative models create test scenarios based on real-world user\ninteractions, improving relevance.\n\nTEST SCRIPT GENERATION AND MAINTENANCE:\nAI-powered tools can not only generate but also maintain test scripts. When the application under test\nchanges, such as UI updates or new features, generative AI can update existing scripts or create new\nones automatically, minimizing manual intervention.\nSelf-healing Scripts: AI detects changes in the application and autonomously updates test scripts.\nScript Optimization: Redundant or obsolete tests are identified and removed, streamlining the test\nsuite.\n\nTEST DATA GENERATION:\nComprehensive testing requires diverse and realistic test data. Generative AI can synthesize test data that\nmimics real-world scenarios, including edge"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p3_c3",
+   "page": 3,
+   "text": "the test\nsuite.\n\nTEST DATA GENERATION:\nComprehensive testing requires diverse and realistic test data. Generative AI can synthesize test data that\nmimics real-world scenarios, including edge cases and rare events. This is particularly valuable for\ntesting applications with complex input requirements or privacy constraints.\nSynthetic Data Creation: AI models generate data that covers a wide range of input combinations.\nData Masking and Compliance: Sensitive information is masked or replaced, ensuring regulatory\ncompliance.\n\nDEFECT PREDICTION AND ROOT CAUSE ANALYSIS:\nMachine learning models can analyze historical test results, bug reports, and code changes to predict\nareas of the application that are most likely to contain defects. This enables targeted testing and early de-"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p4_c1",
+   "page": 4,
+   "text": "International Journal for Multidisciplinary Research (IJFMR)\n\nE-ISSN: 2582-2160 ● Website: www.ijfmr.com ● Email: editor@ijfmr.com\n\nIJFMR250452575\nVolume 7, Issue 4, July-August 2025\n4\n\ntection of issues.\nPredictive Analytics: AI identifies patterns associated with past failures and prioritizes testing efforts\naccordingly.\nRoot Cause Analysis: Models assist in diagnosing the underlying causes of detected defects.\n\nREGRESSION TESTING AUTOMATION:\nRegression testing ensures that new code changes do not introduce unintended bugs. Generative AI\nautomates the selection and execution of relevant regression tests, optimizing resource allocation and\nreducing testing cycle times.\nTest Selection: AI determines the most critical tests to run after code changes.\nContinuous Testing: Integration with CI/CD pipelines enables real-time testing and feedback.\n\nTESTING AI AND LLM-BASED SYSTEMS:\nAs AI systems themselves become more prevalent, generative AI is also used to test other AI models,\nincluding LLMs. This involves generating test cases that evaluate model behavior, robustness, and\nfairness.\nSentiment and Intent Testing: AI analyzes user interactions with chatbots or virtual assistants to"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p4_c2",
+   "page": 4,
+   "text": "LLMs. This involves generating test cases that evaluate model behavior, robustness, and\nfairness.\nSentiment and Intent Testing: AI analyzes user interactions with chatbots or virtual assistants to\nensure correct responses.\nBias and Robustness Evaluation: Test cases are generated to probe for unintended biases or\nvulnerabilities.\n\nBENEFITS OF USING GENERATIVE AI AND LLMS IN SOFTWARE TESTING:\nThe integration of generative AI and LLMs into software testing brings significant advantages:\nEnhanced Test Coverage: Generative AI can analyze vast amounts of code and user data to generate\ntest cases that cover more scenarios than manual methods. This includes rare edge cases and complex\ninteractions that are often overlooked.\nIncreased Efficiency and Speed: Automating test case and data generation accelerates the testing\nprocess, enabling faster release cycles and reducing time-to-market. AI-driven tools can execute tests\ncontinuously, providing immediate feedback to developers.\nReduced Manual Effort and Costs: By minimizing manual test design, script maintenance, and data\npreparation, organizations can allocate resources more effectively and lower overall testing costs.\nAdaptive and"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p4_c3",
+   "page": 4,
+   "text": "Manual Effort and Costs: By minimizing manual test design, script maintenance, and data\npreparation, organizations can allocate resources more effectively and lower overall testing costs.\nAdaptive and Self-Learning Systems: Generative AI models can learn from past test outcomes and\nadapt to changes in the application, ensuring that tests remain relevant and effective over time. This selfhealing capability reduces the burden of script maintenance.\nImproved Defect Detection: AI-powered predictive analytics can identify high-risk areas and prioritize\ntesting efforts, leading to earlier detection of defects and higher software quality.\nBetter Integration with Modern Development Practices: Generative AI tools integrate seamlessly\nwith Agile and DevOps workflows, supporting continuous integration and delivery. This enables realtime validation of code changes and rapid feedback loops.\nTesting AI Systems: Generative AI is uniquely positioned to test other AI models, ensuring their\nreliability, fairness, and robustness. This is increasingly important as AI systems become integral to\ncritical applications."
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p5_c1",
+   "page": 5,
+   "text": "International Journal for Multidisciplinary Research (IJFMR)\n\nE-ISSN: 2582-2160 ● Website: www.ijfmr.com ● Email: editor@ijfmr.com\n\nIJFMR250452575\nVolume 7, Issue 4, July-August 2025\n5\n\nCHALLENGES AND LIMITATIONS:\nDespite their promise, generative AI and LLMs in automated software testing face several challenges:\nModel Interpretability and Trust: AI-generated test cases and predictions can be difficult to interpret,\nmaking it challenging for testers to understand the rationale behind certain actions or results. This \"black\nbox\" nature can hinder trust and adoption.\nData Quality and Bias: Generative models are only as good as the data they are trained on. Poorquality or biased training data can lead to incomplete or skewed test coverage, potentially missing\ncritical defects or introducing fairness issues.\nAdaptation to Diverse Contexts: Software systems vary widely in architecture, technology stack, and\ndomain. Ensuring that generative AI models can adapt to diverse applications and environments remains\na significant challenge.\nScalability and Resource Requirements: Training and deploying large language models require\nsubstantial computational resources, which may not be feasible"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p5_c2",
+   "page": 5,
+   "text": "environments remains\na significant challenge.\nScalability and Resource Requirements: Training and deploying large language models require\nsubstantial computational resources, which may not be feasible for all organizations. Efficient scaling\nand cost management are ongoing concerns.\nSecurity and Privacy: AI-driven test data generation must ensure compliance with privacy regulations\nand protect sensitive information. Additionally, AI systems themselves can introduce new security\nvulnerabilities if not properly tested.\nMaintenance and Continuous Learning: While generative AI can reduce manual maintenance, models\nmust be continuously updated with new data and feedback to remain effective. This requires ongoing\ninvestment and expertise.\n\n-WORLD IMPLEMENTATIONS:\nAI-Powered Test Generation in Enterprise Applications: A large financial services company\nimplemented generative AI tools to automate test case creation for its web and mobile applications. By\nanalyzing user session data and application logic, the AI generated comprehensive test suites that\ncovered both common and edge-case scenarios. The result was a 40% reduction in manual testing effort\nand a significant decrease in"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p5_c3",
+   "page": 5,
+   "text": "application logic, the AI generated comprehensive test suites that\ncovered both common and edge-case scenarios. The result was a 40% reduction in manual testing effort\nand a significant decrease in post-release defects.\nSelf-Healing Test Scripts in E-commerce: An e-commerce platform integrated AI-driven test\nautomation that could detect UI changes and automatically update test scripts. This self-healing\ncapability minimized script maintenance and ensured that the test suite remained effective as the\napplication evolved, reducing downtime and accelerating release cycles.\nTesting AI Chatbots with Generative AI: A customer support organization used generative AI to test\nits AI-powered chatbots. The system generated diverse user queries, including negative and ambiguous\nstatements, to evaluate the chatbot's robustness and ability to handle real-world interactions. This\napproach identified several edge cases and improved the chatbot's overall performance and user\nsatisfaction.\nPredictive Defect Analysis in Healthcare Software: A healthcare software provider leveraged\nmachine learning models to analyze historical bug reports and code changes. The AI predicted high-risk\nareas and"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p5_c4",
+   "page": 5,
+   "text": "Defect Analysis in Healthcare Software: A healthcare software provider leveraged\nmachine learning models to analyze historical bug reports and code changes. The AI predicted high-risk\nareas and prioritized testing efforts, leading to earlier defect detection and improved software reliability\nin critical healthcare systems.\n\nFUTURE DIRECTIONS AND RESEARCH OPPORTUNITIES:\nThe integration of generative AI and LLMs in software testing is still evolving, with several promising"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p6_c1",
+   "page": 6,
+   "text": "International Journal for Multidisciplinary Research (IJFMR)\n\nE-ISSN: 2582-2160 ● Website: www.ijfmr.com ● Email: editor@ijfmr.com\n\nIJFMR250452575\nVolume 7, Issue 4, July-August 2025\n6\n\navenues for future research:\nExplainable AI for Testing: Developing interpretable models that provide clear explanations for test\ncase generation and defect predictions.\nDomain-Specific Adaptation: Creating models tailored to specific industries or application domains for\nmore effective testing.\nCollaborative Human-AI Testing: Combining human expertise with AI-driven automation for optimal\ntest coverage and quality.\nTesting AI Systems: Advancing methods for evaluating the reliability, fairness, and robustness of AIpowered applications.\nResource-Efficient Models: Researching lightweight models and optimization techniques to reduce\ncomputational requirements.\n\nCONCLUSION:\nGenerative AI and large language models are transforming automated software testing, offering\nunprecedented capabilities in test case generation, defect prediction, and adaptive automation. While\nchallenges remain in areas such as interpretability, data quality, and scalability, the benefits of enhanced\ncoverage, efficiency, and"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p6_c2",
+   "page": 6,
+   "text": "generation, defect prediction, and adaptive automation. While\nchallenges remain in areas such as interpretability, data quality, and scalability, the benefits of enhanced\ncoverage, efficiency, and integration with modern development practices are driving widespread\nadoption.\nAs AI continues to advance, the synergy between human testers and intelligent automation will be\ncrucial in ensuring the quality and reliability of increasingly complex software systems. Ongoing\nresearch and innovation will further unlock the potential of generative AI and LLMs, paving the way for\nthe next generation of software testing methodologies.\n\nREFERENCES:\n1. G. J. Myers, The art of software testing (2. ed.). Wiley, 2004. [Online]. Available:\nhttp://eu.wiley.com/WileyCDA/ WileyTitle/productCd-0471469122.html\n2. M. Pezze and M. Young, Software testing and analysis - process, principles and techniques. Wiley,\n2007.\n3. M. Harman and P. McMinn, “A theoretical and empirical study of search-based testing: Local,\nglobal, and hybrid search,” vol. 36, no. 2, 2010, pp. 226–247.\n4. P. Delgado-Perez, A. Ram ´ ´ırez, K. J. Valle-Gomez, I. Medina- ´ Bulo, and J. R. Romero,\n“Interevo-tr: Interactive evolutionary test"
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p6_c3",
+   "page": 6,
+   "text": "global, and hybrid search,” vol. 36, no. 2, 2010, pp. 226–247.\n4. P. Delgado-Perez, A. Ram ´ ´ırez, K. J. Valle-Gomez, I. Medina- ´ Bulo, and J. R. Romero,\n“Interevo-tr: Interactive evolutionary test generation with readability assessment,” IEEE Trans.\nSoftware Eng., vol. 49, no. 4, pp. 2580–2596, 2023.\n5. Y. Tang, Z. Liu, Z. Zhou, and X. Luo, “Chatgpt vs SBST: A comparative assessment of unit test\nsuite\ngeneration,”\nCoRR,\nvol.\nabs/2307.00588,\n2023.\n[Online].\nAvailable:\nhttps:\n//doi.org/10.48550/arXiv.2307.00588\n6. A. Developers, “Ui/application exerciser monkey,” 2012.\n7. T. Su, G. Meng, Y. Chen, K. Wu, W. Yang, Y. Yao, G. Pu, Y. Liu, and Z. Su, “Guided, stochastic\nmodel-based gui testing of android apps,” in Proceedings of the 2017 11th Joint Meeting on\nFoundations of Software Engineering, 2017, pp. 245–256.\n8. M. Pan, A. Huang, G. Wang, T. Zhang, and X. Li, “Reinforcement learning based curiosity-driven\ntesting of android applications,” in Proceedings of the 29th ACM SIGSOFT International\nSymposium on Software Testing and Analysis, 2020, pp. 153–164."
+  },
+  {
+   "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p7_c1",
+   "page": 7,
+   "text": "International Journal for Multidisciplinary Research (IJFMR)\n\nE-ISSN: 2582-2160 ● Website: www.ijfmr.com ● Email: editor@ijfmr.com\n\nIJFMR250452575\nVolume 7, Issue 4, July-August 2025\n7\n\n9. Z. Liu, C. Chen, J. Wang, M. Chen, B. Wu, X. Che, D. Wang, and Q. Wang, “Make LLM a testing\nexpert: Bringing humanlike interaction to mobile GUI testing via functionality-aware decisions,”\nCoRR, vol. abs/2310.15780, 2023. [Online]. Available: https://doi.org/10.48550/arXiv.2310.15780\n10. G. J. Myers, T. Badgett, T. M. Thomas, and C. Sandler, The Art of Software Testing, 2nd ed.\nHoboken, NJ, USA: Wiley, 2004.\n11. M. Pezze and M. Young, Software Testing and Analysis—Process, Principles and Techniques.\nHoboken, NJ, USA: Wiley, 2007."
+  }
+ ]
+}

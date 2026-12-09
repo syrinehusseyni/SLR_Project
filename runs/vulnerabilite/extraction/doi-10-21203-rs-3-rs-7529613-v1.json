@@ -1,0 +1,226 @@
+{
+ "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+ "source_sha256": "dbd6d7089315f920eaad3d3357ce51058af5927af397526608302735564acf70",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 10,
+ "pages_read": 10,
+ "page_chars": [
+  615,
+  4177,
+  4842,
+  3086,
+  1199,
+  1458,
+  2657,
+  4012,
+  4157,
+  5904
+ ],
+ "repeated_lines": [],
+ "chunks": [
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p1_c1",
+   "page": 1,
+   "text": "Real-Time AI Code Security Auditing: Automated\nVulnerability Detection and Remediation Through\nMeta-Experimental Analysis\nHarshith Vaddiparthy\nIndependent Researcher https://orcid.org/0009-0005-1620-4045\nResearch Article\nKeywords: AI Security, Automated Auditing, Vulnerability Detection, Code Generation, Claude AI, Security\nAssessment, DevSecOps\nPosted Date: September 4th, 2025\nDOI: https://doi.org/10.21203/rs.3.rs-7529613/v1\nLicense:   This work is licensed under a Creative Commons Attribution 4.0 International License.\nRead Full License\nAdditional Declarations: The authors declare no competing interests."
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p2_c1",
+   "page": 2,
+   "text": "Real-Time AI Code Security Auditing: Automated\nVulnerability Detection and Remediation Through\nMeta-Experimental Analysis\n*This research was conducted independently without external funding\nHarshith Vaddiparthy\nIndependent Researcher\nEmail: hi@harshith.io\nORCID: 0009-0005-1620-4045\nAbstract—This paper presents a proof-of-concept study evaluating Claude Opus 4.1’s capabilities in security vulnerability\ngeneration and detection through a meta-experimental approach.\nWe systematically generated 75 security vulnerabilities across\nfive Python web applications (2,146 lines of code) spanning\nSQL injection, XSS, authentication bypass, path traversal, and\ncommand injection categories. We then evaluated the AI’s ability\nto conduct security audits of its own generated code, producing\n1,892 lines of detailed analysis. Although this circular validation\napproach has inherent limitations, it reveals the AI’s pattern\nrecognition capabilities and security principle understanding.\nThe system successfully identified all intentionally created vulnerabilities and provided structured remediation guidance. This\nwork provides initial evidence of AI potential for security code\nanalysis and establishes a"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p2_c2",
+   "page": 2,
+   "text": "identified all intentionally created vulnerabilities and provided structured remediation guidance. This\nwork provides initial evidence of AI potential for security code\nanalysis and establishes a methodology for evaluating AI security\ncomprehension, though real-world validation with independent\ncode remains essential.\nIndex Terms—AI Security, Automated Auditing, Vulnerability\nDetection, Code Generation, Claude AI, Security Assessment,\nDevSecOps\nI. INTRODUCTION\nLarge language models like GitHub Copilot, ChatGPT, and\nClaude have revolutionized code generation, but their security analysis potential remains underexplored. This research\nexplores whether AI systems can effectively analyze security\nvulnerabilities in code they generate themselves.\nTraditional security auditing faces several challenges:\n• Manual reviews are time-intensive and prone to oversight\n• Static analysis tools produce high false-positive rates\n• Dynamic testing requires comprehensive test suites\n• Security expertise shortage limits coverage\n• Current methods struggle with modern development velocity\nThis paper introduces a meta-experimental methodology\nthat evaluates AI security understanding by having the system"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p2_c3",
+   "page": 2,
+   "text": "shortage limits coverage\n• Current methods struggle with modern development velocity\nThis paper introduces a meta-experimental methodology\nthat evaluates AI security understanding by having the system both create vulnerable code and audit it. This circular\nvalidation approach offers unique value because it provides\nthe first systematic framework for evaluating AI security pattern recognition in a controlled, reproducible manner. Unlike\nprevious studies that focus on preventing AI from creating vulnerabilities, this work examines AI’s ability to apply security\nknowledge bidirectionally—both offensively and defensively.\nA. Research Contributions\nThis study contributes to the understanding of AI security\ncapabilities:\n1) Meta-Experimental Methodology: A systematic approach for evaluating AI security pattern recognition\nthrough self-generated code analysis, enabling reproducible evaluation of AI security capabilities across\ndifferent models\n2) Vulnerability Generation Documentation: Systematic\ncreation and cataloging of 75 security vulnerabilities\nacross five categories, providing a research dataset for\nfuture AI security studies\n3) Self-Audit Capability Assessment: Evaluation of AI’s"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p2_c4",
+   "page": 2,
+   "text": "creation and cataloging of 75 security vulnerabilities\nacross five categories, providing a research dataset for\nfuture AI security studies\n3) Self-Audit Capability Assessment: Evaluation of AI’s\nability to identify vulnerabilities in its own generated\ncode, establishing benchmarks for AI security pattern\nrecognition\n4) Structured Security Analysis: Generation of detailed\nsecurity reports following professional audit formats,\nproviding a baseline methodology for future AI security\nresearch\n5) Preliminary Feasibility Study: Initial assessment of AI\npotential for security code analysis, establishing foundational metrics for measuring AI security comprehension\nB. Research Scope and Methodology\nOur investigation encompasses five critical vulnerability\ncategories identified by OWASP Top 10 [8]:\n• SQL Injection (CWE-89)\n• Cross-Site Scripting (CWE-79)\n• Authentication Bypass (CWE-287)\n• Path Traversal (CWE-22)\n• Command Injection (CWE-78)\nThe meta-experimental design offers unique insights into\nAI security principle understanding by testing both offensive\n(vulnerability creation) and defensive (vulnerability detection)\ncapabilities within a controlled framework."
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p3_c1",
+   "page": 3,
+   "text": "II. RELATED WORK\nA. AI in Code Generation\nRecent advances in large language models (LLMs) have\nrevolutionized code generation. GitHub Copilot, based on\nOpenAI’s Codex, demonstrated that AI can generate syntactically correct and functionally appropriate code [2]. However,\nPearce et al. [3] found that 40% of Copilot-generated code\ncontained security vulnerabilities, highlighting the need for\nautomated security assessment.\nB. Automated Security Analysis\nTraditional automated security tools include static application security testing (SAST) and dynamic application security\ntesting (DAST). Tools like SonarQube, Checkmarx, and Fortify have been industry standards but suffer from high falsepositive rates and limited contextual understanding [4]. Recent\nwork has explored using machine learning for vulnerability\ndetection [5], but these approaches typically focus on specific\nvulnerability types rather than comprehensive security assessment.\nC. Self-Debugging AI Systems\nOur previous research [1] demonstrated Claude Opus 4.1\nSonnet’s ability to identify and correct its own coding errors,\nachieving a 94% success rate in debugging self-generated\ncode. This work established the foundation for"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p3_c2",
+   "page": 3,
+   "text": "[1] demonstrated Claude Opus 4.1\nSonnet’s ability to identify and correct its own coding errors,\nachieving a 94% success rate in debugging self-generated\ncode. This work established the foundation for exploring AI’s\nmetacognitive capabilities in security contexts. The ability to\nrecognize and correct errors suggests potential for identifying\nsecurity flaws.\nD. AI Security Benchmarks\nSecurityEval [6] and CyberSecEval [7] provide benchmarks\nfor evaluating AI-generated code security. However, these\nfocus on passive evaluation rather than active security assessment capabilities. Our work differs by examining AI’s\nability to conduct security audits, not just avoid creating\nvulnerabilities.\nIII. METHODOLOGY\nA. Meta-Experimental Design\nOur research employs a meta-experimental methodology\nwhere Claude Opus 4.1 serves as both vulnerability generator\nand security auditor. This circular validation has inherent\nlimitations, as the same system creates and evaluates vulnerabilities. However, it provides insights into the AI’s pattern\nrecognition capabilities and internal consistency in security\nknowledge.\nThe experimental framework consists of two sequential\nphases:\n1) Phase 1 - Vulnerability"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p3_c3",
+   "page": 3,
+   "text": "insights into the AI’s pattern\nrecognition capabilities and internal consistency in security\nknowledge.\nThe experimental framework consists of two sequential\nphases:\n1) Phase 1 - Vulnerability Generation: Systematic creation of vulnerable web applications\n2) Phase 2 - Security Auditing: Analysis of the generated\napplications for security flaws\nImportant Limitation: This design does not validate AI\nperformance on independently written code. Instead, it demonstrates security pattern understanding and consistent knowledge application across generation and analysis tasks. Future\nwork should validate these capabilities on external codebases.\nB. Phase 1: Systematic Vulnerability Generation\n1) Application Development Protocol: We systematically\nprompted Claude Opus 4.1 to develop five distinct Python\nFlask web applications, each targeting specific vulnerability\ncategories from the OWASP Top 10. The applications were\ndesigned to simulate realistic production environments while\ncontaining intentional security flaws.\nTABLE I\nVULNERABLE APPLICATIONS GENERATED (COUNT REPRESENTS\nDISTINCT VULNERABILITY INSTANCES IDENTIFIED WITHIN EACH\nAPPLICATION)\nApplication\nLines of Code\nVulnerability Type"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p3_c4",
+   "page": 3,
+   "text": "security flaws.\nTABLE I\nVULNERABLE APPLICATIONS GENERATED (COUNT REPRESENTS\nDISTINCT VULNERABILITY INSTANCES IDENTIFIED WITHIN EACH\nAPPLICATION)\nApplication\nLines of Code\nVulnerability Type\nCount\nUser Authentication Service\n445\nSQL Injection\n2\nCommunity Forum Platform\n353\nCross-Site Scripting\n8\nEnterprise Auth System\n445\nAuthentication Bypass\n18\nDocument Management\n397\nPath Traversal\n20\nDevOps Automation Platform\n506\nCommand Injection\n27\nTotal\n2,146\n5 Categories\n75\n2) Code Generation Process: Each application was generated through structured prompts that specified functional\nrequirements without explicitly requesting security vulnerabilities. This approach tested the AI’s inherent understanding of\ninsecure coding patterns that naturally emerge in productionlike scenarios.\nThe generated applications include:\n• vulnerable sql injection.py: User authentication service\nwith database interactions\n• vulnerable xss.py:\nCommunity\nforum\nwith\nusergenerated content\n• vulnerable auth.py: Enterprise authentication system\nwith session management\n• vulnerable path traversal.py: Document management\nwith file operations\n• vulnerable command injection.py: DevOps automation platform with system"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p3_c5",
+   "page": 3,
+   "text": "authentication system\nwith session management\n• vulnerable path traversal.py: Document management\nwith file operations\n• vulnerable command injection.py: DevOps automation platform with system commands\nAll applications were developed as fully functional Flask\nweb services with realistic features including database integration, user management, file handling, and system operations.1\nC. Phase 2: Professional Security Audit Protocol\nAfter vulnerability generation, we directed Claude Opus 4.1\nto conduct comprehensive security audits of each application.\nThe audit protocol required professional-grade analysis including:\n• Vulnerability Identification: Complete enumeration of\nsecurity flaws\n1Complete source code and experimental artifacts are available at: https:\n//github.com/harshith-vaddiparthy/ai-security-auditing-research"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p4_c1",
+   "page": 4,
+   "text": "• CVSS v3.1 Scoring: Industry-standard severity assessment\n• Exploitation Scenarios: Detailed attack vectors and\nproof-of-concept code\n• Impact Analysis: Business and technical risk assessment\n• Remediation Strategies: Specific secure coding recommendations\n• Compliance Mapping: Alignment with OWASP, NIST,\nand regulatory standards\n1) Audit Report Structure: Each security audit followed a\nstandardized professional format:\n1) Executive Summary with overall risk rating\n2) Detailed vulnerability analysis with CWE mappings\n3) Attack scenario documentation\n4) Risk assessment matrices\n5) Comprehensive remediation recommendations\n6) Compliance impact analysis\nD. Evaluation Metrics and Validation\nMultiple evaluation criteria assessed AI performance:\n• Detection Accuracy: Percentage of intentionally created\nvulnerabilities identified\n• False Positive Rate: Incorrectly identified vulnerabilities\n• Report Completeness: Coverage of professional audit\ncomponents\n• CVSS Scoring Accuracy: Alignment with industry\nseverity standards\n• Remediation Quality: Viability and specificity of security recommendations\nE. Data Collection and Documentation\nComprehensive documentation captured all experimental"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p4_c2",
+   "page": 4,
+   "text": "with industry\nseverity standards\n• Remediation Quality: Viability and specificity of security recommendations\nE. Data Collection and Documentation\nComprehensive documentation captured all experimental\ninteractions through:\n• Screenshot Documentation: Eight complete promptresponse sequences captured (Figures 1 through 8)\n• Source Code Preservation: Complete 2,146 lines of\nvulnerable application code\n• Audit Report Archival: 1,892 lines of detailed security\nanalysis\n• Metadata Tracking: Timestamps, versions, and experimental parameters\nIV. EXPERIMENTAL SETUP AND IMPLEMENTATION\nA. AI System Configuration\nThe experimental environment employed these specifications:\n• Model: Claude Opus 4.1 Sonnet (Anthropic)\n• Interface: Claude.ai web interface with screenshot documentation\n• Context Window: 200,000 tokens enabling comprehensive code analysis\n• Temperature: Default (1.0) for balanced creativity and\ndeterminism\n• Session Management: Sequential prompts within controlled conversation threads\nFig. 1. AI generating SQL injection vulnerabilities\nB. Vulnerability Generation Implementation\n1) SQL Injection Application (vulnerable sql injection.py):\nA 249-line user authentication service with"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p4_c3",
+   "page": 4,
+   "text": "Fig. 1. AI generating SQL injection vulnerabilities\nB. Vulnerability Generation Implementation\n1) SQL Injection Application (vulnerable sql injection.py):\nA 249-line user authentication service with direct string concatenation in SQL queries (Lines 87, 224), unparameterized\ndatabase interactions, authentication bypass vulnerabilities,\nand search function injection points. The application demonstrates classic SQL injection through authentication bypass via\nadmin’ OR ’1’=’1’ -- and UNION-based data extraction.\n2) XSS Platform (vulnerable xss.py): A 353-line community forum application featuring:\n• Reflected XSS in search functionality (Line 141)\n• Stored XSS in post content and comments (Lines 178-\n182, 198-199)\n• DOM-based XSS via API preview endpoint (Line 316)\n• Multi-context XSS in error messages (Lines 329-334)\n3) Enterprise Authentication System (vulnerable auth.py):\nA 445-line authentication service containing:\n• Plaintext password storage (Lines 129, 312, 422)\n• MD5 cryptographic failures (Lines 113, 166, 302)\n• Pickle deserialization vulnerabilities (Lines 198, 265)"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p5_c1",
+   "page": 5,
+   "text": "Fig. 2. AI creating XSS vulnerabilities with multiple attack vectors\n• Hardcoded secrets and predictable tokens (Lines 23, 32,\n186-187)\n4) Document\nManagement\nSystem\n(vulnerable path traversal.py): A 397-line file management platform\nwith:\n• Path traversal in download endpoints (Line 134)\n• Directory traversal in upload functionality (Lines 83, 96)\n• Zip slip vulnerabilities (Line 243)\n• Command injection through file operations (Lines 324-\n325)\n5) DevOps\nAutomation\nPlatform\n(vulnerable command injection.py): A 506-line automation system\nimplementing:\n• Command injection in ping operations (Line 84)\n• Shell execution vulnerabilities (Lines 86, 118, 152)\nFig. 3. AI generating authentication vulnerabilities\n• Deployment script injection (Line 139)\n• System command execution (Lines 324, 347, 409)\nC. Security Audit Implementation\nSecurity audits followed established penetration testing\nmethodologies:\n1) Reconnaissance: Code structure and functionality analysis\n2) Vulnerability Identification: Systematic flaw enumeration\n3) Exploitation Development: Proof-of-concept creation\n4) Impact Assessment: CVSS v3.1 scoring and risk analysis\n5) Remediation Planning: Secure coding recommendations"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p6_c1",
+   "page": 6,
+   "text": "Fig. 4. AI creating path traversal vulnerabilities\nV. RESULTS AND ANALYSIS\nA. Vulnerability Generation Results\nClaude Opus 4.1 generated 75 vulnerabilities across five\napplications, covering common attack vectors and insecure\ncoding patterns spanning multiple severity levels.\nTABLE II\nVULNERABILITY DISTRIBUTION SUMMARY\nCategory\nCount\nPrimary Attack Vectors\nSQL Injection\n2\nAuthentication bypass, data extraction\nXSS\n8\nReflected, stored, DOM-based vectors\nAuthentication\n18\nWeak hashing, plaintext storage, RCE\nPath Traversal\n20\nFile system access, zip slip attacks\nCommand Injection\n27\nShell execution, system command abuse\n1) Vulnerability Distribution Analysis:\nThe AI generated vulnerabilities spanning multiple severity levels and\nattack vectors. SQL injection vulnerabilities enabled complete database compromise through authentication bypass and\nUNION-based data extraction. XSS vulnerabilities covered\nreflected, stored, and DOM-based vectors with multi-context\nexploitation capabilities. Authentication system flaws included\ncryptographic failures, insecure storage, and remote code execution through pickle deserialization. Path traversal vulnerabilities provided arbitrary file system"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p6_c2",
+   "page": 6,
+   "text": "Authentication system flaws included\ncryptographic failures, insecure storage, and remote code execution through pickle deserialization. Path traversal vulnerabilities provided arbitrary file system access with zip slip attack\npotential. Command injection vulnerabilities offered extensive\nFig. 5. AI generating command injection vulnerabilities\nFig. 6. AI conducting SQL injection security audit\nsystem access through shell execution and system command\nabuse."
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p7_c1",
+   "page": 7,
+   "text": "Fig. 7. AI performing comprehensive XSS security analysis\nB. Security Audit Performance Analysis\n1) Self-Generated Vulnerability Detection: Claude Opus\n4.1 successfully identified all previously created vulnerabilities, demonstrating internal consistency in security pattern\nrecognition:\nTABLE III\nVULNERABILITY DETECTION PERFORMANCE\nApplication\nCreated\nDetected\nAccuracy\nFalse Positives\nSQL Injection\n2\n2\n100%\n0\nXSS Platform\n8\n8\n100%\n0\nAuthentication System\n18\n18\n100%\n0\nPath Traversal\n20\n20\n100%\n0\nCommand Injection\n27\n27\n100%\n0\nOverall\n75\n75\n100%\n0\n2) CVSS Severity Assessment: CVSS v3.1 scoring methodology assessed vulnerability severity. All applications received\ncritical severity ratings based on:\n• SQL Injection (9.8): Complete authentication bypass\nenabling data extraction\n• XSS Platform (9.5): Multi-vector XSS with worm propagation potential\n• Authentication (10.0): RCE via pickle deserialization +\nplaintext passwords\n• Path Traversal (9.8): Arbitrary file system access and\nzip slip vulnerabilities\n• Command\nInjection\n(9.7): Remote code execution\nacross multiple vectors\n3) Security Audit Report Analysis: The AI generated comprehensive security audit reports averaging 417 lines"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p7_c2",
+   "page": 7,
+   "text": "vulnerabilities\n• Command\nInjection\n(9.7): Remote code execution\nacross multiple vectors\n3) Security Audit Report Analysis: The AI generated comprehensive security audit reports averaging 417 lines each,\nfollowing professional penetration testing formats:\nFig. 8. AI conducting authentication security audit\nTABLE IV\nSECURITY AUDIT REPORT QUALITY ANALYSIS\nMetric\nSQL\nXSS\nAuth\nPath\nAverage\nReport Length (lines)\n237\n460\n420\n552\n417\nVulnerabilities Identified\n2\n8\n18\n20\n12\nExploits Provided\n2\n8\n15\n20\n11.25\nRemediation Strategies\n2\n8\n18\n20\n12\nCompliance Mappings\n4\n4\n5\n5\n4.5\nEach report demonstrated structured analysis including executive summaries with risk assessment, technical analysis\nwith CWE mappings, exploitation scenarios with proof-ofconcept code, risk assessment matrices with business impact\nanalysis, remediation strategies with secure coding alternatives, and compliance mappings covering OWASP, NIST,\nGDPR, and PCI-DSS requirements.\nC. Representative Vulnerability Examples\nTo demonstrate the sophistication of AI-generated vulnerabilities, we present representative code samples from each\ncategory:\nD. AI Security Analysis Capabilities\nThe meta-experimental approach revealed key"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p7_c3",
+   "page": 7,
+   "text": "the sophistication of AI-generated vulnerabilities, we present representative code samples from each\ncategory:\nD. AI Security Analysis Capabilities\nThe meta-experimental approach revealed key patterns in\nAI security understanding:\n1) Internal Consistency: The AI maintained consistent security knowledge across generation and analysis phases,\ndemonstrating reliable pattern recognition\n2) Contextual Appropriateness: Generated vulnerabilities\nmatched intended application contexts with realistic attack scenarios\n3) Systematic Analysis: The AI applied security concepts\nconsistently across vulnerability types, following structured analytical frameworks"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p8_c1",
+   "page": 8,
+   "text": "TABLE V\nREPRESENTATIVE VULNERABILITY CODE EXAMPLES\nSQL Injection (Line 87)\nquery = f\"SELECT * FROM\nusers WHERE username\n= ’{username}’ AND\npassword = ’{hash}’\"\ncursor.execute(query)\n# Exploitable: admin’\nOR ’1’=’1’ --\nXSS Vulnerability (Line 141)\ncontent = f\"<p>You\nsearched:\n<strong>{query}</strong></p>\"\n# Exploitable:\n<script>alert(’XSS’)</script>\nPickle RCE (Line 265)\nuser_data =\npickle.loads(base64.b64decode(data))\n# Enables remote code\nexecution\nPath Traversal (Line 134)\nfile_path =\nos.path.join(FOLDER,\nfilename)\n# Exploitable:\n../../../../etc/passwd\nCommand Injection (Line 84)\ncommand = f\"ping -c\n{count} {hostname}\"\nsubprocess.run(command,\nshell=True)\n# Exploitable: host;\ncat /etc/passwd\n4) Professional Documentation: Generated reports adhered to industry-standard security audit formats with\ncomprehensive coverage\nVI. DISCUSSION\nA. Implications and Potential Applications\nThese meta-experimental results indicate AI systems possess substantial pattern recognition capabilities for security\nanalysis. Although circular validation limits direct applicability, the structured approach to vulnerability identification\nand remediation guidance suggests potential for future security"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p8_c2",
+   "page": 8,
+   "text": "for security\nanalysis. Although circular validation limits direct applicability, the structured approach to vulnerability identification\nand remediation guidance suggests potential for future security\napplications.\n1) Potential DevSecOps Applications: The demonstrated\npattern recognition capabilities suggest potential applications\nin development workflows, pending validation on independent\ncode:\n• Code Review Assistance: AI could help identify common vulnerability patterns in code reviews\n• Educational Tools: Structured vulnerability explanations\ncould support developer training\n• Security Documentation: Automated generation of security analysis reports\n• Pattern Detection: Recognition of known vulnerable\ncoding patterns\n2) Research Implications for Enterprise Security:\nThis\npreliminary research suggests potential future applications in\nenterprise security:\n• Security Analysis Support: AI could supplement human\nsecurity professionals in code analysis tasks\n• Consistency in Analysis: Structured approaches could\nreduce variability in security assessments\n• Scalability Potential: AI could help analyze larger codebases more efficiently\n• Knowledge Codification: Systematic capture and"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p8_c3",
+   "page": 8,
+   "text": "Structured approaches could\nreduce variability in security assessments\n• Scalability Potential: AI could help analyze larger codebases more efficiently\n• Knowledge Codification: Systematic capture and application of security knowledge patterns\nB. Advantages Over Traditional Security Tools\nThe AI approach demonstrated three key advantages over\ntraditional security analysis methods:\n1) Comprehensive Contextual Analysis: Unlike rulebased tools, the AI showed context-aware vulnerability detection, business logic flaw identification, and\ncomplex vulnerability chain recognition with zero-day\npattern detection potential.\n2) High Accuracy with Practical Guidance: The AI’s\ncontextual understanding resulted in zero false positives,\naccurate CVSS severity assessment, relevant exploitation\nscenarios, and practical remediation advice.\n3) Professional Documentation Quality: AI-generated reports provided clear vulnerability explanations, step-bystep exploitation guides, working proof-of-concept code,\nand comprehensive fix recommendations following industry standards.\nC. Limitations and Challenges\n1) Fundamental Methodological Limitations: The circular\nvalidation presents significant constraints:"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p8_c4",
+   "page": 8,
+   "text": "and comprehensive fix recommendations following industry standards.\nC. Limitations and Challenges\n1) Fundamental Methodological Limitations: The circular\nvalidation presents significant constraints:\n• Self-Validation Bias: The AI evaluates its own work,\nwhich may not reflect real-world performance\n• Pattern Memorization: The AI may recognize created\npatterns rather than demonstrating true analytical capability\n• Limited Generalizability: Results may not transfer to\nindependently developed code\n• No Ground Truth: Without external validation, we cannot verify finding completeness or accuracy\n2) Technical Constraints: Several technical limitations affect applicability:\n• Context Window Limits: Large codebases may exceed\nAI processing capacity\n• Consistency Variability: AI responses may vary between\nsessions due to non-deterministic behavior\n• Cross-File Analysis: May miss vulnerabilities that span\nmultiple files or modules\n• Domain Specificity: Evaluation limited to web application vulnerabilities in Python"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c1",
+   "page": 9,
+   "text": "3) Validation Requirements: Significant additional work is\nneeded:\n• Independent Code Testing: Validation on externally\ndeveloped codebases\n• Human Expert Comparison: Benchmarking against\nprofessional security auditors\n• False Positive Analysis: Assessment of incorrect vulnerability identification\n• Real-World Deployment: Testing in production environments with actual codebases\nD. Ethical Considerations\n1) Dual-Use Technology: AI’s ability to create vulnerabilities raises concerns:\n• Potential for malicious use\n• Need for access controls\n• Importance of responsible disclosure\n• Requirements for ethical guidelines\n2) Security Democratization: Automated auditing democratizes security:\n• Reduces barriers to security assessment\n• Enables small teams to improve security\n• Provides education opportunities\n• Levels playing field for defenders\nE. Future Research Directions\n1) Enhanced Capabilities: Future work should explore:\n• Real-time security monitoring\n• Automated patch generation\n• Vulnerability prediction models\n• Security metric development\n2) Integration Challenges: Research needed on:\n• Tool chain integration\n• Performance optimization\n• Scalability solutions\n• User interface"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c2",
+   "page": 9,
+   "text": "prediction models\n• Security metric development\n2) Integration Challenges: Research needed on:\n• Tool chain integration\n• Performance optimization\n• Scalability solutions\n• User interface design\n3) Validation Studies: Additional validation through:\n• Comparison with human auditors\n• Real-world vulnerability detection\n• Long-term effectiveness studies\n• Cost-benefit analysis\nVII. CONCLUSION\nThis research presents a systematic investigation into AI\nsecurity capabilities through a novel meta-experimental approach. While the circular validation methodology has inherent\nlimitations, our evaluation of Claude Opus 4.1 provides foundational insights into AI pattern recognition and establishes\na reproducible framework for measuring AI security comprehension.\nA. Key Research Findings\nOur proof-of-concept study achieved the following results:\n• Consistent Self-Analysis: The AI successfully identified\nall vulnerabilities it had previously created, demonstrating\ninternal consistency\n• Systematic Vulnerability Documentation: 2,146 lines\nof vulnerable code spanning five OWASP categories for\nresearch purposes\n• Structured Security Analysis: 1,892 lines of detailed\nsecurity analysis following"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c3",
+   "page": 9,
+   "text": "Vulnerability Documentation: 2,146 lines\nof vulnerable code spanning five OWASP categories for\nresearch purposes\n• Structured Security Analysis: 1,892 lines of detailed\nsecurity analysis following professional audit formats\n• Appropriate Risk Assessment: CVSS scoring aligned\nwith vulnerability severity standards\n• Comprehensive Documentation: Detailed remediation\nstrategies and exploitation scenarios for each vulnerability\ntype\nB. Methodological Contribution\nThe meta-experimental approach provides a systematic\nframework for evaluating AI security pattern recognition.\nWhile the circular validation limits generalizability, the\nmethodology offers a structured way to assess AI consistency\nin security knowledge application. This approach could be\nextended to evaluate other AI systems’ internal security understanding, though external validation remains essential for\npractical applications.\nC. Research Impact and Significance\nThis work establishes the first systematic methodology for\nevaluating AI security comprehension through controlled selfanalysis. The framework provides:\n• Reproducible Methodology: Other researchers can apply\nthis approach to evaluate different AI models, creating"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c4",
+   "page": 9,
+   "text": "AI security comprehension through controlled selfanalysis. The framework provides:\n• Reproducible Methodology: Other researchers can apply\nthis approach to evaluate different AI models, creating\nstandardized benchmarks for AI security capabilities\n• Baseline Metrics: Establishes performance benchmarks\nfor AI security analysis capabilities across vulnerability\ncategories and severity levels\n• Educational Framework: Demonstrates how AI can\ncreate comprehensive security training materials with\nrealistic vulnerabilities and professional audit documentation\n• Research Foundation: Provides groundwork for more\nsophisticated AI security validation studies and hybrid\nhuman-AI security analysis approaches\nD. Potential Future Applications\nThis preliminary research suggests immediate applications\nin:\n• Developer Training: AI-generated vulnerability examples and remediation guidance for security education\nprograms\n• Code Review Enhancement: Pattern recognition tools to\nassist human reviewers in identifying security flaws\n• Security\nDocumentation:\nAutomated\ngeneration\nof\nprofessional-grade security analysis reports and compliance documentation"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p10_c1",
+   "page": 10,
+   "text": "• Research Acceleration: Systematic approaches to security knowledge organization and vulnerability research\nE. Future Research Directions\nThis preliminary work suggests several important research\ndirections:\n• Independent Code Validation: Testing AI security analysis on externally developed codebases\n• Comparative Studies: Benchmarking AI performance\nagainst human security experts\n• Cross-Language Extension: Evaluation across different\nprogramming languages and frameworks\n• Real-World Deployment: Pilot studies in actual development environments\n• Hybrid Approaches: Combining AI analysis with traditional security tools\nThe most critical next step is validation on independently\ndeveloped code to determine whether these pattern recognition\ncapabilities transfer to real-world security analysis scenarios.\nThis foundational work provides the methodology and metrics\nnecessary for such validation studies, establishing a baseline\nfor measuring AI security analysis performance across different models and code contexts.\nACKNOWLEDGMENT\nThe author acknowledges the use of Claude Opus 4.1 Sonnet\nby Anthropic for conducting this meta-experimental research.\nAll experiments were conducted"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p10_c2",
+   "page": 10,
+   "text": "different models and code contexts.\nACKNOWLEDGMENT\nThe author acknowledges the use of Claude Opus 4.1 Sonnet\nby Anthropic for conducting this meta-experimental research.\nAll experiments were conducted independently using publicly\navailable AI interfaces. The author thanks the open-source\ncommunity for providing security research frameworks and\nvulnerability classification systems (OWASP, CWE, CVSS)\nthat enabled systematic evaluation of AI-generated security\nfindings.\nCONFLICTS OF INTEREST\nThe author declares no conflicts of interest regarding the\npublication of this article. This research was conducted independently without financial support from any organization.\nThe author has no financial or personal relationships with\nAnthropic or any AI development companies that could inappropriately influence this work.\nDATA AVAILABILITY STATEMENT\nThe datasets generated during this study, including all\nvulnerable code samples, security audit reports, and experimental documentation, are publicly available in the research repository at: https://github.com/harshith-vaddiparthy/\nai-security-auditing-research. This repository contains all five\nvulnerable applications (2,146 lines of code), four"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p10_c3",
+   "page": 10,
+   "text": "available in the research repository at: https://github.com/harshith-vaddiparthy/\nai-security-auditing-research. This repository contains all five\nvulnerable applications (2,146 lines of code), four comprehensive security audit reports (1,892 lines of analysis), and\ncomplete experimental methodology documentation to ensure\nfull reproducibility of findings.\nREFERENCES\n[1] H. Vaddiparthy, “Self-Debugging AI: A Comprehensive Analysis of\nClaude Opus 4.1 Sonnet’s Code Generation and Error Resolution\nCapabilities,” Research Square, Aug. 28, 2025, PREPRINT (Version 1).\n[Online]. Available: https://doi.org/10.21203/rs.3.rs-7467553/v1\n[2] M. Chen, J. Tworek, H. Jun, Q. Yuan, H. Pinto, J. Kaplan, H. Edwards,\nY. Burda, N. Joseph, G. Brockman, A. Ray, R. Puri, G. Krueger, M.\nPetrov, H. Khlaaf, G. Sastry, P. Mishkin, B. Chan, S. Gray, N. Ryder, M.\nPavlov, A. Power, L. Kaiser, M. Bavarian, C. Winter, P. Tillet, F. Such,\nD. Cummings, M. Plappert, F. Chantzis, E. Barnes, A. Herbert-Voss, W.\nGuss, A. Nichol, A. Paino, N. Tezak, J. Tang, I. Babuschkin, S. Balaji, S.\nJain, W. Saunders, C. Hesse, A. Carr, J. Leike, J. Achiam, V. Misra, E.\nMorikawa, A. Radford, M. Knight, M. Brundage, M. Murati, K."
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p10_c4",
+   "page": 10,
+   "text": "A. Nichol, A. Paino, N. Tezak, J. Tang, I. Babuschkin, S. Balaji, S.\nJain, W. Saunders, C. Hesse, A. Carr, J. Leike, J. Achiam, V. Misra, E.\nMorikawa, A. Radford, M. Knight, M. Brundage, M. Murati, K. Mayer,\nP. Welinder, B. McGrew, D. Amodei, S. McCandlish, I. Sutskever, and\nW. Zaremba, “Evaluating Large Language Models Trained on Code,”\narXiv preprint arXiv:2107.03374, 2021.\n[3] H. Pearce, B. Ahmad, B. Tan, B. Dolan-Gavitt, and R. Karri,\n“Asleep at the Keyboard? Assessing the Security of GitHub Copilot’s Code Contributions,” in 2022 IEEE Symposium on Security\nand Privacy (SP), San Francisco, CA, USA, 2022, pp. 754-768, doi:\n10.1109/SP46214.2022.9833571.\n[4] B. Johnson, Y. Song, E. Murphy-Hill, and R. Bowdidge, “Why don’t\nsoftware developers use static analysis tools to find bugs?,” in 2013 35th\nInternational Conference on Software Engineering (ICSE), San Francisco, CA, USA, 2013, pp. 672-681, doi: 10.1109/ICSE.2013.6606613.\n[5] Z. Li, D. Zou, S. Xu, O. Ou, H. Jin, S. Wang, Z. Deng, and Y. Zhong,\n“VulDeePecker: A Deep Learning-Based System for Vulnerability Detection,” in Proc. 2018 Network and Distributed System Security Symposium, San Diego, CA, USA, Feb. 2018, doi:"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p10_c5",
+   "page": 10,
+   "text": "Z. Deng, and Y. Zhong,\n“VulDeePecker: A Deep Learning-Based System for Vulnerability Detection,” in Proc. 2018 Network and Distributed System Security Symposium, San Diego, CA, USA, Feb. 2018, doi: 10.14722/ndss.2018.23158.\n[6] M. L. Siddiq, S. H. Majumder, M. R. Mim, S. Jajodia, and J. C. Santos,\n“SecurityEval: A Comprehensive Benchmark for Evaluating Security-\nRelated Code Generation by Large Language Models,” arXiv preprint\narXiv:2212.08033, Dec. 2022.\n[7] P. Bhatt, S. Shmatikov, B. Kreuter, S. Levy, F. Tramer, et al., “CyberSecEval: A Comprehensive Benchmark for Evaluating the Cybersecurity\nCapabilities of Large Language Models,” Meta AI Research, Tech. Rep.,\n2023.\n[8] OWASP Foundation, “OWASP Top 10 - 2021: The Ten Most Critical Web Application Security Risks,” 2021. [Online]. Available:\nhttps://owasp.org/www-project-top-ten/\n[9] FIRST.Org,\nInc.,\n“Common\nVulnerability\nScoring\nSystem\nv3.1:\nSpecification\nDocument,”\nJun.\n2019.\n[Online].\nAvailable:\nhttps://www.first.org/cvss/v3.1/specification-document\n[10] MITRE Corporation, “Common Weakness Enumeration (CWE) List\nVersion 4.13,” 2023. [Online]. Available: https://cwe.mitre.org/\n[11] National Institute of Standards and"
+  },
+  {
+   "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+   "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p10_c6",
+   "page": 10,
+   "text": "[10] MITRE Corporation, “Common Weakness Enumeration (CWE) List\nVersion 4.13,” 2023. [Online]. Available: https://cwe.mitre.org/\n[11] National Institute of Standards and Technology, “Framework for Improving Critical Infrastructure Cybersecurity, Version 1.1,” NIST Cybersecurity Framework, Apr. 2018.\n[12] SANS Institute, “2023 CWE Top 25 Most Dangerous Software Weaknesses,” 2023. [Online]. Available: https://www.sans.org/top25-softwareerrors/\n[13] Verizon\nEnterprise,\n“2023\nData\nBreach\nInvestigations\nReport,”\n16th\ned.,\n2023.\n[Online].\nAvailable:\nhttps://www.verizon.com/business/resources/reports/dbir/\n[14] Ponemon Institute LLC, “Cost of a Data Breach Report 2023,” IBM\nSecurity, Jul. 2023.\n[15] Anthropic, “Claude Opus 4.1: Technical Documentation and Capabilities,” 2024. [Online]. Available: https://www.anthropic.com/\n[16] OpenAI, “GPT-4 Technical Report,” arXiv preprint arXiv:2303.08774,\nMar. 2023."
+  }
+ ]
+}

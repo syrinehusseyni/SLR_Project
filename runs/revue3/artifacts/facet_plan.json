@@ -1,0 +1,191 @@
+{
+  "version": "facet-plan-v2",
+  "protocol_sha256": "a9f53d25175abe345c0aca5f2f9f1fc0058240a7a2f13e131ff14acbb2f3ce09",
+  "gate_id": "G1:facet_plan:a9f53d25175a",
+  "source_facets": [
+    {
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "original_label": "Type d'étude",
+      "original_description": "Étude de cas, expérimentation, revue de littérature",
+      "category": "design"
+    },
+    {
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "original_label": "Méthodologie",
+      "original_description": "Description de la manière dont les LLM sont entraînés et utilisés pour générer des tests",
+      "category": "methodology"
+    },
+    {
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "original_label": "Modèle utilisé",
+      "original_description": "Nom et description du modèle de langage utilisé",
+      "category": "models"
+    },
+    {
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "original_label": "Données",
+      "original_description": "Description du jeu de données utilisé pour entraîner et évaluer les LLM",
+      "category": "data"
+    },
+    {
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "original_label": "Métrique",
+      "original_description": "Mesure de performance rapportée (rappel, précision, F1)",
+      "category": "metrics"
+    },
+    {
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "original_label": "Résultats",
+      "original_description": "Description des résultats obtenus en termes de qualité et de quantité de tests générés",
+      "category": "results"
+    },
+    {
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "original_label": "Type d'étude",
+      "original_description": "Étude de cas, expérimentation, revue de littérature",
+      "category": "design"
+    },
+    {
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "original_label": "Défis",
+      "original_description": "Description des défis rencontrés lors de l'utilisation des LLM pour la génération de tests",
+      "category": "risks_limits"
+    },
+    {
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "original_label": "Limites",
+      "original_description": "Description des limites de l'utilisation des LLM pour la génération de tests",
+      "category": "risks_limits"
+    },
+    {
+      "facet_id": "F10",
+      "rq_id": "RQ3",
+      "original_label": "Type d'étude",
+      "original_description": "Étude de cas, expérimentation, revue de littérature",
+      "category": "design"
+    },
+    {
+      "facet_id": "F11",
+      "rq_id": "RQ3",
+      "original_label": "Meilleures pratiques",
+      "original_description": "Description des meilleures pratiques pour intégrer les LLM dans le processus de génération de tests",
+      "category": "methodology"
+    }
+  ],
+  "facets": [
+    {
+      "id": "design",
+      "label": "Type et dessin de l'étude",
+      "description": "Dessin de l'étude des auteurs : expérience, comparaison, benchmark ou autre approche.",
+      "query_en": "study design experimental comparative benchmark methodology evaluation Large Language Models LLM Generative Models Deep Learning Models Test Generation Test Case Generation",
+      "blocking": true,
+      "reuse_field": "design",
+      "source_facet_ids": [
+        "F1",
+        "F7",
+        "F10"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ]
+    },
+    {
+      "id": "metrics",
+      "label": "Métriques",
+      "description": "Mesures utilisées pour évaluer l'approche étudiée (précision, rappel, couverture, coût, fiabilité).",
+      "query_en": "evaluation metrics accuracy precision recall F1 coverage cost reliability Large Language Models LLM Generative Models Deep Learning Models Test Generation Test Case Generation",
+      "blocking": true,
+      "reuse_field": "findings",
+      "source_facet_ids": [
+        "F5"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "models",
+      "label": "Modèles et outils",
+      "description": "Modèles, méthodes et outils évalués ou utilisés, avec leur rôle.",
+      "query_en": "model system tool method approach LLM GPT fine-tuned zero-shot Large Language Models LLM Generative Models Deep Learning Models Test Generation Test Case Generation",
+      "blocking": true,
+      "reuse_field": "models",
+      "source_facet_ids": [
+        "F3"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Données",
+      "description": "Jeux de données, échantillons, tailles et domaines utilisés dans l'étude.",
+      "query_en": "dataset corpus sample size benchmark projects domain Large Language Models LLM Generative Models Deep Learning Models Test Generation Test Case Generation",
+      "blocking": true,
+      "reuse_field": "data",
+      "source_facet_ids": [
+        "F4"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "results",
+      "label": "Résultats",
+      "description": "Résultats rapportés qui répondent à la question de recherche associée.",
+      "query_en": "results findings performance outcomes comparison improvement Large Language Models LLM Generative Models Deep Learning Models Test Generation Test Case Generation",
+      "blocking": false,
+      "reuse_field": "findings",
+      "source_facet_ids": [
+        "F6"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "risks_limits",
+      "label": "Risques et limites",
+      "description": "Risques, biais, erreurs et limites rapportés par les auteurs.",
+      "query_en": "risks limitations bias errors hallucination reliability threats validity Large Language Models LLM Generative Models Deep Learning Models Test Generation Test Case Generation",
+      "blocking": true,
+      "reuse_field": "limitations",
+      "source_facet_ids": [
+        "F8",
+        "F9"
+      ],
+      "rq_ids": [
+        "RQ2"
+      ]
+    },
+    {
+      "id": "methodology",
+      "label": "Méthodologie et pratiques",
+      "description": "Méthodes d'intégration, workflow et recommandations de bonnes pratiques.",
+      "query_en": "methodology workflow integration implementation guidelines best practices Large Language Models LLM Generative Models Deep Learning Models Test Generation Test Case Generation",
+      "blocking": true,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F2",
+        "F11"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+ "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+ "fingerprint": "f99784ed24005ea5",
+ "model": "llama3.1:8b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "étude sur l'intégration de l'IA générative et des LLM dans le testing automatique de logiciels",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p2_c1",
+   "page": 2,
+   "quote": "This paper explores the integration of generative AI and LLMs in automated software testing, examining their applications, benefits, challenges, and future directions.",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "verified",
+   "value": "Cette étude examine les applications, les avantages, les défis et les directions futures de l'intégration de l'IA générative et des LLM dans le testing automatique du logiciel.",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p2_c1",
+   "page": 2,
+   "quote": "This paper explores the integration of generative AI and LLMs in automated software testing, examining their applications, benefits, challenges, and future directions.",
+   "note": ""
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "verified",
+   "value": "Cette étude synthétise des recherches récentes et des études de cas industriels",
+   "chunk_id": "doi-10-36948-ijfmr-2025-v07i04-52575_p1_c2",
+   "page": 1,
+   "quote": "Our study synthesizes recent research and industry case studies",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "paper_id": "W7153155872",
+ "fingerprint": "7b88ca8005821bc0",
+ "model": "llama3.1:8b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "test statistique",
+   "chunk_id": "W7153155872_p8_c3",
+   "page": 8,
+   "quote": "we performed non-parametric hypothesis testing using Vargha and Delaney’s A12 statistic",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "verified",
+   "value": "Les auteurs utilisent un jeu de données largement adopté et créent un autre jeu de données pour une évaluation plus diverse.",
+   "chunk_id": "W7153155872_p7_c4",
+   "page": 7,
+   "quote": "We use a widely adopted benchmark dataset that has been used in prior publications [23], [30], [40], [41], and we also create an additional dataset to enable a more diverse evaluation.",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "verified",
+   "value": "les résultats sont meilleurs",
+   "chunk_id": "W7153155872_p9_c3",
+   "page": 9,
+   "quote": "MUTGEN also significantly improves the mutation score, though to a lesser extent.",
+   "note": ""
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "verified",
+   "value": "haute couverture de code ne signifie pas nécessairement une forte détection de défauts",
+   "chunk_id": "W7153155872_p13_c2",
+   "page": 13,
+   "quote": "high code coverage does not necessarily imply strong fault detection",
+   "note": ""
+  }
+ ]
+}

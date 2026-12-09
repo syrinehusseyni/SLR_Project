@@ -1,0 +1,294 @@
+{
+ "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+ "source_sha256": "c4b8111723a84436a12d7a60d884c3bcf7d6f21718f93ade06b37e82373bb26e",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 9,
+ "pages_read": 9,
+ "page_chars": [
+  5216,
+  4597,
+  3285,
+  4310,
+  4465,
+  6141,
+  5401,
+  4566,
+  1848
+ ],
+ "repeated_lines": [
+  "https://scientiamreearch.org/index.php/ijcsis",
+  "COLOMBO SCIENTIFIC PUBLISHING"
+ ],
+ "chunks": [
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p1_c1",
+   "page": 1,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n11\nINTERNATIONAL JOURNAL OF COMPUTER SCIENCE & INFORMATION SYSTEM\nE-ISSN: 2536-7919\nP-ISSN: 2536-7900 PAGE NO: 11-19\n\nA Review of NLP-Driven Test Case Generation Using Large Language Models for\nSoftware Quality Assurance\n\nDr. Nilesh Jain\nAssociate Professor Department of Computer Sciences and Applications, Mandsaur University, Mandsaur\n\nA R T I C L E I N F O\nABSTRACT\nArticle history:\nThe rapid transformation of software development practices, from Waterfall to Agile\nand DevOps, has augmented the demand for effective, scalable and precise testing\nmethodology. Conventional manual test case generation is lengthy, inaccurate and in\nmost cases unable to meet current continuous delivery cycles. Recently,\nadvancements in Natural Language Processing (NLP) and Large Language Models\n(LLMs) have presented exciting opportunities for generating automated test cases.\nThis survey discusses how NLP-based and LLM-based methods can transform the\nnature of software quality assurance by examining the requirement documents,\ncategorizing intents, creating formalized test cases, and validating the results using\nautomated"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p1_c2",
+   "page": 1,
+   "text": "methods can transform the\nnature of software quality assurance by examining the requirement documents,\ncategorizing intents, creating formalized test cases, and validating the results using\nautomated simulation frameworks. An overview of the architectures of software\nquality assurance its process and its importance in development is also outlined\nextensively. Recent literature has shown great improvements including higher\ncoverage of tests, high defect detection rates, and less manual work. Nevertheless, the\nissues of hallucination, data quality restrictions, computational costs, and the inability\nto test dynamic interfaces remain. The present review summarizes the existing\nknowledge, identifies a gap in literature, and provides knowledge of the future of\nautomated generation of test cases with intelligence, scalability, and reliability.\nSubmission: October 28, 2026\nAccepted: October 07, 2026\nPublished: November 18, 2026\nVOLUME: Vol.11 Issue 11 2026\nDOI: -\n10.55640/ijcsis/Volume11Issue11-02\nKeywords:\nLarge Language Models (LLMs),\nAutomated Test Case Generation, Natural\nLanguage Processing (NLP), Software\nQuality Assurance (SQA), AI-driven\nTesting.\n\nI. INTRODUCTION\nThe software"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p1_c3",
+   "page": 1,
+   "text": "Keywords:\nLarge Language Models (LLMs),\nAutomated Test Case Generation, Natural\nLanguage Processing (NLP), Software\nQuality Assurance (SQA), AI-driven\nTesting.\n\nI. INTRODUCTION\nThe software industry has transitioned from the inflexible Waterfall paradigm to the contemporary Agile and DevOps\nmethodologies over several decades [1]. This has required swift, continuous, and reliable testing methodologies. Software\nQuality Assurance (SQA) encompasses a series of activities that guarantee a software development product aligns with the\nspecified quality standards [2]. It is an important process that determines the reliability, convenience, and productivity of\nthe software once it has been released. Traditional ad hoc testing procedures may be labor-intensive, expensive, and timeconsuming. Automated Testing has emerged to be the new efficient approach of addressing all these requirements. Test\nautomation is the habit of performing tests automatically, test data and using the results in order to enhance software quality\n[3][4]. Efforts are being made by the whole software production team, with a primary focus on quality assurance.\nIncorporating all relevant parties, including business"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p1_c4",
+   "page": 1,
+   "text": "to enhance software quality\n[3][4]. Efforts are being made by the whole software production team, with a primary focus on quality assurance.\nIncorporating all relevant parties, including business analysts, developers, and DevOps engineers, is essential for optimizing\ntest automation [5]. The evolution of software and other forms of information technology has grown ubiquitous. Since IT\nsystems and software could affect millions of people and companies, ensuring their security and dependability is of the\nutmost importance [6] There always be mistakes and flaws in software developed with human participation.\nNatural language processing (NLP) is an area of AI and linguistics concerned with how to train computers to understand\nhuman speech. The need to simplify user tasks and fulfill the need to converse with computers in a natural way gave rise to\nnatural language processing [7]. The advent of LLMs can be attributed to advancements in deep learning methods, the\navailability of massive computing resources, and ample training data. This class of language models takes advantage of selfsupervised learning to train neural networks with billions of parameters on large datasets of unlabeled"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p1_c5",
+   "page": 1,
+   "text": "resources, and ample training data. This class of language models takes advantage of selfsupervised learning to train neural networks with billions of parameters on large datasets of unlabeled text. It is considered\na huge step forward by many in the AI and NLP communities [8]. The practice of software testing is vital, well-liked, and\ncostly since it ensures that a software system is of excellent quality. Despite significant advancements in test automation,\nmanual testing is still heavily used in the software industry. The development team and QA engineers spend more time and\neffort on testing and test case design when manual testing is performed, which raises the cost of testing for the business\n[9][10]. The use of NLP techniques provides optimism for the resolution of these problems. Software developers\nincreasingly turn to NLP approaches to automate the generation of requirements, design artifacts, and test cases from raw\ndata.\nA.\nStructure of the Paper\nThe paper is structured as follows: Section II covers software quality assurance in general, Section III explains natural\nlanguage processing (NLP) based test case generation, Section IV discusses large language model (LLM)"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p1_c6",
+   "page": 1,
+   "text": "as follows: Section II covers software quality assurance in general, Section III explains natural\nlanguage processing (NLP) based test case generation, Section IV discusses large language model (LLM) based test case"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p2_c1",
+   "page": 2,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n12\n\ngeneration, Section V discusses the difficulties of automated test case generation, Section VI gives a detailed review of recent\nresearch on quality assurance protocols in NLP-driven test case generation using large language models, and Section VII\ngives a general conclusion about test case generation.\nII.\nSOFTWARE QUALITY ASSURANCE\nSoftware Quality Assurance (SQA) is a process-based and structured method that assures software quality that matches the\nspecified quality standards during the development lifecycle. SQA minimizes costs, enhances reliability and prevents\nproduction failures by detecting defects at early stages. It increases customer satisfaction, aids in adherence to industry\nrules, and enables continuous improvement. SQA has enabled the realization of a stable environment in the Agile and DevOps\nsetting by providing automation and continuous testing and feedback on quality, resulting in reliable software.\nA.\nImportance of Software Quality Assurance\nSQA is used to produce reliable, bug-free software by eliminating bugs at early stages, minimizing costs, improving\nperformance, adhering to"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p2_c2",
+   "page": 2,
+   "text": "software.\nA.\nImportance of Software Quality Assurance\nSQA is used to produce reliable, bug-free software by eliminating bugs at early stages, minimizing costs, improving\nperformance, adhering to standards, and increasing customer satisfaction during the SDLC.\n1)\nEnsuring Software Quality and Reliability\nThe most significant component of soliciting, assessing, and enforcing the quality of the software is SQA. Systematic testing\nand quality control procedures are utilized by SQA to test the software's behavior under numerous circumstances. This data\nis helpful for finding problems at their earliest stages. When it comes to software, reliability is of the utmost importance\nbecause mistakes can result in harm, lost revenue, and a damaged reputation for the company.\n2)\nReducing Costs and Time\nThe SQA streamlines the process of identifying costly mistakes and issues. The time and money needed to fix a problem\ndecreases when caught early on. Consequently, the S-SDLC's emphasis on quality helps the process run more smoothly and\nsaves money in the end [11][12].\n3)\nEnhancing Customer Satisfaction\nThe main objective of SQA is to ensure that the product is of the highest quality in order to"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p2_c3",
+   "page": 2,
+   "text": "the process run more smoothly and\nsaves money in the end [11][12].\n3)\nEnhancing Customer Satisfaction\nThe main objective of SQA is to ensure that the product is of the highest quality in order to meet the expectations of the\nconsumer. After determining that all of the software's functions are functioning correctly, functionality testing ensures that\nthe program can run at its best without any security flaws, and finally, it finds and fixes all of the software's problems.\n4)\nMeeting Regulatory and Compliance Standards\nThe software industry also has its own set of regulations and compliance requirements that developers must adhere to. Data\nor information security, privacy, and performance are only a few areas that could be governed by such rules [13]. This is\nbecause software quality assurance continuously checks the program to make sure it follows all the rules.\n5)\nFacilitating Continuous Improvement\nQuality Assurance in software development is an ongoing procedure, not an isolated incident. Testing and analyzing\nperformance data to enhance software is, hence, what software quality assurance is all about. The product should evolve\nwith the user and be able to incorporate new"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p2_c4",
+   "page": 2,
+   "text": "incident. Testing and analyzing\nperformance data to enhance software is, hence, what software quality assurance is all about. The product should evolve\nwith the user and be able to incorporate new technology; QA teams are aware of where to find these opportunities and how\nto assess patterns. Design, coding, and testing are all enhanced over time as a result of quality assurance testing, which also\noffers suggestions that can influence the development plan [14].\n6)\nSupporting Agile and DevOps Methodologies\nMethodologies like Agile and DevOps place a premium on fast iteration, tight cooperation, and frequent status updates in\nsoftware development [15]. And so, these approaches—backed by SQA—strive to maintain software stability and quality\namidst fast development [3][16]. These approaches prioritize early feedback delivery for defects and regressions through\ntesting automation [17], continuous integration, and performance monitoring.\nB.\nProcess of Software Quality Assurance\nSQA method is built on a certain lifecycle that evaluates all the phases of the software development process [18]. It consists\nof appropriate planning and data collection which may be in the form of various"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p2_c5",
+   "page": 2,
+   "text": "is built on a certain lifecycle that evaluates all the phases of the software development process [18]. It consists\nof appropriate planning and data collection which may be in the form of various documents. These documents may include\nSQA strategy, project management plan or pertinent project metrics and these are usually stored in project documentation\nstore. SQA is an approach, not a process, that guarantees dependability and credibility in all project management and SDLC\noperations. Figure 1, shows the relationship between the SQA method and the development and project management stages."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p3_c1",
+   "page": 3,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n13\n\nFig. 1. Process of Software Quality Assurance (SQA)[19]\nFigure 1 shows that Software Quality Assurance (SQA) processes are all-inclusive and lead to the entire Project Management\nLife Cycle (PMLC). Project Management Body of Knowledge (PMBOK) phases include starting a project, making plans,\ncarrying them out, checking in on progress, and finally, wrapping up. The execution phase showcases the SDLC, which\nencompasses analysis, design, development, testing, and implementation. On the whole, the diagram highlights that SQA\nactivities cut across project management as well as software development in order to deliver quality results.\nIII.\nNLP-BASED TEST CASE GENERATION FOR SOFTWARE QUALITY ASSURANCE\nThe framework, with the help of semantic analysis, is able to consider the context of the sentences in the requirement\ndocuments and thus can correctly identify both non-trivial and trivial scenarios [20].\nA.\nContextual Embedding using Transformers:\nThe meaning of the required text can be better represented with contextual embedding, especially when using transformers\nlike BERT or T5. Transformers give"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p3_c2",
+   "page": 3,
+   "text": "A.\nContextual Embedding using Transformers:\nThe meaning of the required text can be better represented with contextual embedding, especially when using transformers\nlike BERT or T5. Transformers give contextual representations that change with surrounding words, in contrast to normal\nembeddings' single representation for each word [21].\n•\nProcess: Transformer models, like BERT, are fine-tuned using domain-specific datasets so that they can identify\nsoftware-specific language and generate concepts that mimic more complicated sentences with structures.\n•\nExample: The requirement would be rendered nonsensical due to the BERT-based embedding's interpretation of\nthe terms \"lock\" and \"failed attempts to log in\" as referring to security and triggering circumstances, respectively.\nSince transformer models have a holistic view of sentences, including all tokens, they are able to learn not only sequential\ndependencies but also dependencies/conditions that a rule-based approach could overlook. This makes them understand\nthe situation in a broader context.\nB.\nClassification-Based Intent Recognition:\nThe purpose categorization helps establish the intended objective or goal for each"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p3_c3",
+   "page": 3,
+   "text": "overlook. This makes them understand\nthe situation in a broader context.\nB.\nClassification-Based Intent Recognition:\nThe purpose categorization helps establish the intended objective or goal for each requirement, which in turn makes test\ncase generation more relevant and accurate [22].\n•\nProcess: A custom-trained model with labeled data is used to construct classification models for requirements. For\nexample, it can sort statements according to their intended use (login, error handling, transaction verification, etc.).\nAs an example, when the statement is \"Generate a confirmation email, if the payment is successful,\" the model understands\nthe intent as \"post-payment confirmation\" and supplies inspired test conditions related to that aim.\nC.\nTemplates Matching with Rule-Based Patterns:\nTemplate matching takes the organized output from NER and Dependency Parsing and maps it to test case templates that\nhave already been set up. For simpler automation and integration into the testing system, this ensures that all test cases\ngenerated from sentences have the same format for instance. The user's login is successfully processed: IF THEN;\ncorresponds to Condition and Action. The testing"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p3_c4",
+   "page": 3,
+   "text": "this ensures that all test cases\ngenerated from sentences have the same format for instance. The user's login is successfully processed: IF THEN;\ncorresponds to Condition and Action. The testing teams have an easier time reading and maintaining the test cases because\nthey all adhere to the same format."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p4_c1",
+   "page": 4,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n14\n\nD.\nRule-Based Post-Processing and Validation\nThis ensures that the test cases not only meet the requirements standards but also project expectations by applying domainspecific rules to the result set in the following stage, rule-based processing [23].\n•\nDomain-Specific Rule Refinement: Regulatory compliance in fields like healthcare and finance necessitates the\ndevelopment of industry-specific norms.\n•\nFor example, there should be suitable access requirements and/or error messages provided following failed\nactivities involving sensitive data in a banking application, for example while checking an account balance [24].\nThe project's unique set of rules is iteratively developed in response to input from the testing teams; these rules are then\nput into place to weed out any irrelevant or superfluous cases.\nE.\nSimulator-Driven Automated Validation\nA number of automated test runs are carried out to guarantee that the created test cases accurately depict the anticipated\nbehavior. For instance, using Selenium or Robot Framework to model test cases in an artificial environment.\n•\nBenefits: Real application"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p4_c2",
+   "page": 4,
+   "text": "that the created test cases accurately depict the anticipated\nbehavior. For instance, using Selenium or Robot Framework to model test cases in an artificial environment.\n•\nBenefits: Real application behavior and test cases that were made are compared, and any changes are pointed out.\nThis gives immediate feedback on how to improve the NLP pipeline's use.\n•\nE.g. requirement: The expected errors should be present, and the tested cases make sure that they do in application\ncontexts by triggering an error message. Additionally, the tested cases check if the documentation of requirements matches\nup with the execution of tests.\nIV.\nROLE OF LLMS IN ENHANCING SOFTWARE QUALITY ASSURANCE\nSQA that makes use of large language models helps to simplify test case preparation by automating requirements\ninterpretation, improving problem identification, and expanding coverage. In reality, this is quite an effective method of\nmeeting the set SQA objectives of reliability, maintainability, and accuracy of validation.\nThe quality of software needs to be maintained by efficient and reliable testing [25]. The common test case generation\ntechniques in the past are generally manual and are labor-intensive"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p4_c3",
+   "page": 4,
+   "text": "validation.\nThe quality of software needs to be maintained by efficient and reliable testing [25]. The common test case generation\ntechniques in the past are generally manual and are labor-intensive and subject to human error. This is all changing thanks\nto LLMs, which automate test cases, boost test accuracy, and shorten the process [26][27].\nThere are several ways in which software testing can be made more efficient and effective by using LLMs to generate test\ncases. LLMs lessen the coverage, lower the frequency of mistakes, and ease the manual strain of testing. When it comes to\nTest Case Generation, the main benefits of using LLMs are:\n•\nAutomation: Create requirement-, user-based and code-generated test cases.\n•\nImproved Coverage: Detect edge cases and complicated situations that are not detected manually.\n•\nFaster Execution: Automate the test creation and execution by AI.\n•\nError Reduction: Reduce human tasks in designing and scripting tests.\n•\nCost Efficiency: Reduce resource-intensive testing phases.\n•\nContinuous Learning: Improve test performance based on past test performance:\nLLMs are capable of generating numerous and different test cases [28] with high efficiency and"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p4_c4",
+   "page": 4,
+   "text": "testing phases.\n•\nContinuous Learning: Improve test performance based on past test performance:\nLLMs are capable of generating numerous and different test cases [28] with high efficiency and coverage of tests.\nConventional testing techniques tend to overlook edge cases, whereas LLMs analyze application data, code and previous test\noutcomes to create overall test scenarios [29]. This not only ensures wider coverage, it also speeds up the testing process\nsaving manual work and minimizing mistakes. The important ways that LLMs help to improve test coverage and efficiency\ninclude:\n•\nComprehensive Test Generation: Functional, edge and boundary test cases are generated automatically.\n•\nScenario Identification: Design test scenarios He/she should design realistic test scenarios with both common and\nrare usage.\n•\nAutomated Code Analysis: Create suitable test cases by analyzing source code for vulnerabilities.\n•\nFaster Test Creation: Reduce the need for human interaction and speed up the test-generating process.\n•\nGap Detection: Identify areas where testing is lacking and provide new scenarios to cover.\n•\nSmart Prioritization: Use application risk and past data to prioritize important test"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p4_c5",
+   "page": 4,
+   "text": "process.\n•\nGap Detection: Identify areas where testing is lacking and provide new scenarios to cover.\n•\nSmart Prioritization: Use application risk and past data to prioritize important test cases.\n•\nContinuous Improvement: Increase precision by refining test cases using historical test data."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p5_c1",
+   "page": 5,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n15\n•\nReduced Redundancy: Reduce the number of unnecessary or duplicate tests.\n•\nEnhanced Test Data Generation: Create realistic test data to enhance the effectiveness of testing.\n•\nSeamless Integration: Create automated testing pipelines that leverage LLM-powered technologies.\nTable I below describes several kinds of test cases that LLMs can produce, as well as their respective uses:\n\nTABLE I.\nTYPES OF TEST CASES LLMS CAN GENERATE\nType of Test Case\nDescription\nPurpose\nFunctional Test Cases\nValidate application functionality against\nrequirements.\nEnsure the software works as intended.\nRegression Test Cases\nRe-test existing functionality after updates.\nDetect unintended changes or bugs.\nEdge Test Cases\nTest boundary values and edge scenarios.\nIdentify issues in extreme conditions.\nNegative Test Cases\nProvide invalid inputs to check system responses.\nEnsure the application handles errors\ngracefully.\nPerformance Test Cases\nEvaluate system speed, stability, and scalability.\nAssess the application under load and stress.\nSecurity Test Cases\nSimulate attacks to identify vulnerabilities.\nSerenity.\nIntegration"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p5_c2",
+   "page": 5,
+   "text": "Test Cases\nEvaluate system speed, stability, and scalability.\nAssess the application under load and stress.\nSecurity Test Cases\nSimulate attacks to identify vulnerabilities.\nSerenity.\nIntegration Test Cases\nTest interactions between modules or external\nsystems.\nEnsure seamless data flow.\nExploratory Test Cases\nUnstructured testing based on intuition and\nexperience.\nDiscover unexpected bugs.\n\nV.\nCHALLENGES IN AUTOMATED TEST CASE GENERATION\nThe implementation of AI-driven automated test case generation, which is very desirable and advantageous, is contingent\nupon overcoming a number of challenges [30]. Several issues necessitate resolution, including data quality, model training,\nresource requirements, and the intricacy of implementing AI-based testing across various software platforms.\nA.\nData Quality and Model Training\nAI models rely on execution logs, reports for defects, historical test cases, and test cases to create meaningful test cases.\nHowever, erroneous test cases generated and the framework's effectiveness diminished due to a lack of accessible or highquality data.\nAdditionally, test generation could be skewed if there are uneven datasets with an abundance of certain"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p5_c3",
+   "page": 5,
+   "text": "and the framework's effectiveness diminished due to a lack of accessible or highquality data.\nAdditionally, test generation could be skewed if there are uneven datasets with an abundance of certain defect kinds.\nAdditionally, in order to enhance their software applications, training AI models requires ongoing upgrades [31]. In the\nabsence of periodic retraining, models would generate useless or out-of-date test cases. The establishment of an automatic\nfeedback loop to refine the models is fundamental to any learnable system; nevertheless, this adds complexity to the\nframework.\nB.\nComputational Resources\nAI-driven test generation, particularly for DL or RL-based models, requires a lot of processing power due to its 'big data'\nrequirements, which makes it difficult to generate test cases efficiently [32][33]. Computationally intensive tasks like\ntraining these models necessitate state-of-the-art hardware like GPUs or cloud-based infrastructure.\nHowever, firms that lack sufficient resources may find it tough to deploy AI-based testing. The goal of automated testing is\nto validate software more quickly, but there is a risk that tests run behind schedule if use complex AI models."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p5_c4",
+   "page": 5,
+   "text": "resources may find it tough to deploy AI-based testing. The goal of automated testing is\nto validate software more quickly, but there is a risk that tests run behind schedule if use complex AI models. However,\nthere is still no permanent solution to the problem of how to balance speed and precision in AI-driven software testing.\nC.\nComplexity of Software Systems\nAutomated test case generation using artificial intelligence is challenging when dealing with complex or even older systems.\nEven while AI-based frameworks are all the rage now, they might not be compatible with older software applications that\nwere developed without enough documentation. And because real-time systems are inherently unpredictable, AI models\nmay struggle to adequately capture their dynamic character. Clarifying AI-generated test scenarios is a challenge. Tests\ncreated by hand may not be interpretable, and developers may have trouble validating their meaning, therefore there's no\nuse in doing so. As a result, AI-driven testing can be more openly implemented.\nVI.\nLITERATURE REVIEW\nThis section contains a full explanation of the study, Role of LLMs in enhancing software quality assurance, as well as a"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p5_c5",
+   "page": 5,
+   "text": "AI-driven testing can be more openly implemented.\nVI.\nLITERATURE REVIEW\nThis section contains a full explanation of the study, Role of LLMs in enhancing software quality assurance, as well as a\ncondensed version of the information in Table II.\nX. Zhao et al. (2026) explore the integration of Artificial Intelligence (AI) and automation within the Behavior-Driven\nDevelopment (BDD) paradigm, using the PyTest-BDD framework, to enhance Software Quality Assurance (SQA) processes."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p6_c1",
+   "page": 6,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n16\n\nThis approach fosters a collaborative environment between human testers and AI agents, leading to more robust testing\nwith reduced human overhead [34].\nLi et al. (2025) suggest a technology that uses artificial intelligence to generate test cases, using the DeepSeek-Chat big model.\nThis technology would improve software testing efficiency and level of automation by streamlining the process from\nrequirements to test case generation. To improve test coverage and defect detection rates, DeepSeek-Chat uses ML and NLP\nto automatically generate high-quality test cases. Research shows that this technology increases the rate of problem\ndetection by 25% and the coverage of tests by 30% when compared to conventional methods [35].\nAbideen and Junxia (2025) propose a novel approach named E2E-TestGen, which based on intent-driven testing, leverages\nLLMs. E2E-TestGen interacts dynamically with the DOM by triggering JavaScript-driven updates and tracking real-time state\ntransitions, ensuring comprehensive validation across all dynamic elements and interactions to improve coverage. For\ncanvas-rendered graphical"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p6_c2",
+   "page": 6,
+   "text": "JavaScript-driven updates and tracking real-time state\ntransitions, ensuring comprehensive validation across all dynamic elements and interactions to improve coverage. For\ncanvas-rendered graphical components, they integrate an image-based object detection and text extraction module to\nextract meaningful data from visual content, enabling the generation of realistic test case scenarios guided by user intent.\nExperiments on multiple open-source web applications are conducted, which show E2E-TestGen achieving 88.5% and\n80.1% code and branch coverage, respectively, along with a 27.91% improvement in fault detection over baseline\napproaches [36].\nNaimi et al. (2024) suggest a new framework that uses generative AI to turn use case diagrams into test cases that can be\nexecuted. By getting information from the XML representation of use case diagrams, they can create detailed instructions\nthat guide a generative AI model to make test cases for each use case scenario. This approach not only simplifies the process\nof creating test cases but also makes them comprehensive and accurate, potentially leading to software products reaching\nthe market more quickly. This approach demonstrates the"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p6_c3",
+   "page": 6,
+   "text": "simplifies the process\nof creating test cases but also makes them comprehensive and accurate, potentially leading to software products reaching\nthe market more quickly. This approach demonstrates the potential of traditional software engineering methods and novel\nAI technology to co-exist, providing us an idea of what automated software testing could look like in the future [37].\nEdirisinghe and Wickramaarachchi (2024) explore QA for LLM-generated test cases in black-box testing through a\nsystematic literature review. Though LLMs are increasingly used for test case generation, challenges in ensuring their quality\nremain. Following PRISMA guidelines, relevant studies were selected from databases focusing on critical quality attributes,\nQA frameworks, metrics, and challenges. LLMs demonstrate high efficiency but face numerous issues. A recommendation\nfor future research is given on addressing standardized metrics and improving human-AI collaboration for enhanced testing\noutcomes [38].\nChen, Zhao and Li (2023) created the program starting with the SysML model as an input, built the software activity digraph\nand then created the operational black box test profile. An optimized test"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p6_c4",
+   "page": 6,
+   "text": "Chen, Zhao and Li (2023) created the program starting with the SysML model as an input, built the software activity digraph\nand then created the operational black box test profile. An optimized test sequence is generated from the profile using the\ntraversal approach, and testing efficiency is further improved. In the end, the elevator control software is selected for\nverification. A SysML model and test profile are established. Then, test sequence reduction is used to produce effective test\ncases [39].\nTABLE II. SUMMARY OF RECENT STUDIES ON NLP-DRIVEN TEST CASE GENERATION USING LARGE LANGUAGE\nMODELS\nSource\nResearch Focus\nKey Insights\nChallenges\nLimitations\nZhao et al. (2026)\nIntegration\nof\nArtificial\nIntelligence and automation\ninto\nBehavior-Driven\nDevelopment (BDD) using\nthe PyTest-BDD framework.\nIntroduces\nhuman–AI\ncollaboration for automated\nsoftware testing, improving\ntest\nrobustness\nwhile\nreducing\nmanual\ntesting\neffort.\nEffective coordination between\nhuman testers and AI agents,\nmaintaining the accuracy of\ngenerated tests, and integrating\nAI\ninto\nexisting\nBDD\nworkflows.\nLimited information on largescale validation, performance\ncomparisons,\nand\nthe\ngeneralizability\nof\nthe"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p6_c5",
+   "page": 6,
+   "text": "maintaining the accuracy of\ngenerated tests, and integrating\nAI\ninto\nexisting\nBDD\nworkflows.\nLimited information on largescale validation, performance\ncomparisons,\nand\nthe\ngeneralizability\nof\nthe\napproach\nacross\ndifferent\ntesting frameworks.\nLi et al. (2025)\nAI-driven test case generation\nusing\nthe\nDeepSeek-Chat\nlarge\nlanguage\nmodel,\ntransforming\nsoftware\nrequirements into test cases.\nReports a 25% improvement\nin problem detection and a\n30% increase in test coverage\ncompared with conventional\napproaches through ML- and\nNLP-based test generation.\nEnsuring the semantic accuracy\nof\ngenerated\ntest\ncases,\ninterpreting\nambiguous\nrequirements, and maintaining\nconsistency\nacross\ncomplex\ntesting scenarios.\nThe reported improvements\nmay depend on the datasets\nand\nexperimental\nsettings.\nFurther\nvalidation\nacross\ndifferent software domains\nand LLM architectures is\nrequired.\nAbideen\nand\nJunxia (2025)\nDevelopment\nof\nE2E-\nTestGen,\nan\nintent-driven\nend-to-end testing approach\nusing LLMs, dynamic DOM\ninteraction, and image-based\nobject detection.\nAchieves\n88.5%\ncode\ncoverage,\n80.1%\nbranch\ncoverage, and a 27.91%\nimprovement\nin\nfault\ndetection\nover\nbaseline\napproaches.\nHandling\ndynamic\nDOM\nupdates,"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p6_c6",
+   "page": 6,
+   "text": "interaction, and image-based\nobject detection.\nAchieves\n88.5%\ncode\ncoverage,\n80.1%\nbranch\ncoverage, and a 27.91%\nimprovement\nin\nfault\ndetection\nover\nbaseline\napproaches.\nHandling\ndynamic\nDOM\nupdates, JavaScript-driven state\ntransitions,\nand\nextracting\nmeaningful information from\ncanvas-rendered\ngraphical\ncomponents.\nPerformance may vary across\ncomplex web applications and\nvisually intensive interfaces.\nAdditional\nevaluation\nis\nneeded for scalability and\ncross-platform applicability.\nNaimi et al. (2024)\nGenerative\nAI-based\ntransformation of use case\ndiagrams\ninto\nexecutable\nsoftware test cases using\nXML representations.\nDemonstrates how structured\nUML use case information\ncan guide generative AI in\nproducing detailed test cases\nfor\ndifferent\nuse\ncase\nscenarios, reducing manual\ntest design effort.\nExtracting accurate information\nfrom XML-based use case\ndiagrams, interpreting complex\nscenarios, and ensuring the\ncompleteness and executability\nof generated test cases.\nThe\napproach\nrelies\non\nstructured use case diagrams\nand may not fully address\nunstructured\nrequirements,\nevolving specifications, or\ncomplex real-world testing\nenvironments."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p7_c1",
+   "page": 7,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n17\nEdirisinghe\nand\nWickramaarachchi\n(2024)\nSystematic literature review\nof quality assurance for LLMgenerated test cases in blackbox software testing.\nIdentifies the efficiency of\nLLM-based test generation\nwhile\nhighlighting\nthe\nimportance of standardized\nquality attributes, evaluation\nmetrics,\nand\nhuman–AI\ncollaboration.\nIt establishes reliable quality\nassessment\nframeworks,\nmeasuring test case correctness,\nand addressing inconsistencies\nin existing evaluation methods.\nAs a systematic literature\nreview, it does not introduce\nor experimentally validate a\nnew\ntest-generation\nframework. Its findings also\ndepend on the availability and\nquality of existing studies.\nChen, Zhao, and\nLi (2023)\nModel-based black-box test\ngeneration\nusing\nSysML\nactivity\nmodels,\nsoftware\nactivity\ndigraphs,\nand\noptimized test sequences.\nDevelops an approach for\ngenerating and reducing test\nsequences,\ndemonstrated\nthrough\nelevator\ncontrol\nsoftware\nverification,\nto\nimprove testing efficiency.\nConstructing accurate activity\ndigraphs,\noptimizing\ntest\nsequence\ntraversal,\nand\nmaintaining\nadequate\ntest\ncoverage\nwhile\nreducing\nredundant"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p7_c2",
+   "page": 7,
+   "text": "software\nverification,\nto\nimprove testing efficiency.\nConstructing accurate activity\ndigraphs,\noptimizing\ntest\nsequence\ntraversal,\nand\nmaintaining\nadequate\ntest\ncoverage\nwhile\nreducing\nredundant test cases.\nThe approach primarily relies\non model-based engineering\nrather than NLP or LLMdriven test generation. Its\napplicability to unstructured\nrequirements\nand\nAIgenerated test cases remains\nunexplored.\n\nVII.\nCONCLUSION AND FUTURE WORK\nSoftware quality assurance has taken a giant leap forward with the use of natural language processing and linear logic for\nthe automated creation of test cases. Through contextual knowledge, intent detection, systemic mapping of templates and\nautomatic validation, it has been demonstrated that LLMs provide the ability to reduce the number of manual entries,\nenhance accuracy and provide a better test coverage. One of the quantifiable improvements that can be proved with\nreferences to the literature review is the increased rate of defect identification and the more efficient testing processes in\ndifferent spheres of software. Despite such developments, the existing systems have not addressed issues such as\nhallucinations, poor domain generalization, high"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p7_c3",
+   "page": 7,
+   "text": "more efficient testing processes in\ndifferent spheres of software. Despite such developments, the existing systems have not addressed issues such as\nhallucinations, poor domain generalization, high computing requirements and complicated or dynamic interfaces. Moreover,\nthe method of evaluation is challenging to do reliably since there are no standardized measures of evaluation to evaluate the\ntest cases generated by LLMs. Further studies are needed to mitigate hallucinations in the test cases generated by LLMs by\nenhancing grounding, domain-specific fine-tuning, and multimodal validation. They need more standardized and universally\nacceptable measures of evaluation in order to measure reliability, consistency and functional correctness. Further AIgenerated test case improvement can be done by having human-in-the-loop supervision and adaptive feedback loops.\nAdditionally, it will render the NLP-based automated testing useful in the industry by increasing the number of approaches\nto support real-time systems, large enterprise applications and dynamic UIs.\nREFERENCES\n1. V. Banka, “Multi-Dimensional Governance in Software Procurement: A Strategic Framework for Integrated Asset"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p7_c4",
+   "page": 7,
+   "text": "to support real-time systems, large enterprise applications and dynamic UIs.\nREFERENCES\n1. V. Banka, “Multi-Dimensional Governance in Software Procurement: A Strategic Framework for Integrated Asset\nManagement, Cybersecurity, and Legal Compliance Within the ServiceNow Ecosystem,” in 2026 7th International\nConference On Computational Vision and Bio Inspired Computing (ICCVBIC), IEEE, Aug. 2026, pp. 1271–1277. doi:\n10.1109/ICCVBIC71195.2026.11689058.\n2. S. Bernardo et al., “Software Quality Assurance as a Service: Encompassing the quality assessment of software and\nservices,” Futur. Gener. Comput. Syst., vol. 156, no. February, pp. 254–268, Jul. 2024, doi: 10.1016/j.future.2024.03.024.\n3. S. Barman, P. Gupta, and S. Kashiramka, “Project Management Survey: A Review of Software Project Management\nMethodologies,” 2024 IEEE 11th Uttar Pradesh Sect. Int. Conf. Electr. Electron. Comput. Eng. UPCON 2024, 2024, doi:\n10.1109/UPCON62832.2024.10983518.\n4. K. Patel and S. Gupta, “Prediction of Software Defects for Quality Assurance and Improvement Based on Machine\nLearning Methods,” in 2024 2nd International Conference on Advances in Computation, Communication and\nInformation Technology"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p7_c5",
+   "page": 7,
+   "text": "of Software Defects for Quality Assurance and Improvement Based on Machine\nLearning Methods,” in 2024 2nd International Conference on Advances in Computation, Communication and\nInformation Technology (ICAICCIT), IEEE, Nov. 2024, pp. 400–406. doi: 10.1109/ICAICCIT64383.2024.10912382.\n5. Y. Macha and S. K. Pulichikkunnu, “A Survey of DevOps Practices for Machine Learning and Artificial Intelligence\nWorkflows in Modern Software Development,” ESP J. Eng. Technol. Adv., vol. 4, no. 3, pp. 200–208, 2024, doi:\n10.56472/25832646/JETA-V4I3P121.\n6. H. Afzal and M. Huzaifa, “Securing AI Systems Against Adversarial Attacks: A Framework for Building Robust and\nTrustworthy\nMachine\nLearning\nModels,”\nComput.\nFraud\nSecur.,\nno.\n5,\npp.\n65–74,\n2024,\ndoi:\nhttps://doi.org/10.52710/cfs.867.\n7. J. Rahul Dattangire, Ruchika Vaidya, Divya Biradar, “Exploring the Tangible Impact of Artificial Intelligence and Machine\nLearning: Bridging the Gap between Hype and Reality,” 2024 1st Int. Conf. Adv. Comput. Emerg. Technol., pp. 1–6, 2024.\n8. D. Patel, “AI-Enhanced Natural Language Processing for Improving Web Page Classification Accuracy,” vol. 4, no. 1, pp.\n133–140, 2024, doi: 10.56472/25832646/JETA-V4I1P119."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p7_c6",
+   "page": 7,
+   "text": "Technol., pp. 1–6, 2024.\n8. D. Patel, “AI-Enhanced Natural Language Processing for Improving Web Page Classification Accuracy,” vol. 4, no. 1, pp.\n133–140, 2024, doi: 10.56472/25832646/JETA-V4I1P119.\n9. S. Garg, “AI-Driven Innovations in Storage Quality Assurance and Manufacturing Optimization,” Int. J. Multidiscip. Res.\nGrowth Eval., vol. 6, no. 2, pp. 1083–1087, 2025, doi: 10.54660/.IJMRGE.2025.6.2.1083-1087."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p8_c1",
+   "page": 8,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n18\n\n10. S. K. Tiwari, “Quality Assurance Strategies in Developing High-Performance Financial Technology Solutions,” Int. J. data\nSci. Mach. Learn., vol. 05, no. 01, pp. 323–335, Jun. 2025, doi: 10.55640/ijdsml-05-01-26.\n11. P. Chandrashekar and M. Kari, “A Study on Artificial Intelligence in Software Engineering with Methodologies ,\nApplications , and Effects on SDLC,” TIJER Int. Res. J., vol. 11, no. 12, pp. 932–937, 2024.\n12. V. Prajapati, “Advances in Software Development Life Cycle Models: Trends and Innovations for Modern Applications,”\nJGREC, vol. 1, no. 4, 2025, doi: 10.5281/zenodo.15222129.\n13. K. Shah, C. R. Katru, and S. Gami, “Redefining Software Quality Assurance: A Deep Dive into Automated Testing\nStrategies,” Rev. Contemp. Sci. Acad. Stud., vol. 5, no. 3, Mar. 2025, doi: 10.55454/rcsas.5.03.2025.002.\n14. S. K. Das, “Modernizing QA Frameworks for Omni-Based Retirement Systems : A Shift from Manual Mainframe Testing\nto Intelligent Automation .,” vol. 06, no. 5, pp. 68–89, 2025.\n15. K. Patel, S. B. Thakare, and N. K. Balaraman, “Resilient Hardware Lifecycle Management Through Agile Engineering"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p8_c2",
+   "page": 8,
+   "text": "Mainframe Testing\nto Intelligent Automation .,” vol. 06, no. 5, pp. 68–89, 2025.\n15. K. Patel, S. B. Thakare, and N. K. Balaraman, “Resilient Hardware Lifecycle Management Through Agile Engineering\nApproaches for Sustainable Prototype-To-Production Transitions,” 2026, pp. 292–307. doi: 10.1007/978-3-032-28616-\n1_23.\n16. N. Medeshetty, A. N. Ghazi, S. Alawadi, and F. Alkhabbas, “From Requirements to Test Cases : An NLP-Based Approach\nfor High-Performance ECU Test Case Automation,” 2025, doi: 10.48550/arXiv.2505.00547.\n17. Jariwala, “Construction Execution Methodologies for Modular Data Center Deployment: A Field-Based Framework for\nMission-Critical Infrastructure Delivery,” J. Inf. Syst. Eng. Manag., vol. 11, no. 3s, pp. 2630–2643, Sep. 2026.\n18. Duggasani, “The Integration of Java-Based Applications in Software Development and AI: A Conceptual Review,” Int. J.\nAdv. Res. Sci. Commun. Technol., vol. 5, no. 1, p. 11, Sep. 2025.\n19. Bhanushali, “Ensuring Software Quality Through Effective Quality Assurance Testing: Best Practices and Case Studies,”\nInt. J. Adv. Eng. Res., vol. 26, no. 4, pp. 1–18, 2023.\n20. H. Sivaraman, “Natural Language Processing For Automated Test Case Generation"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p8_c3",
+   "page": 8,
+   "text": "Quality Assurance Testing: Best Practices and Case Studies,”\nInt. J. Adv. Eng. Res., vol. 26, no. 4, pp. 1–18, 2023.\n20. H. Sivaraman, “Natural Language Processing For Automated Test Case Generation From Software Requirement\nDocuments,” Int. J. Core Eng. Manag., vol. 5, no. 12, March, pp. 99–104, 2019.\n21. S. R. Sagili, “Prompt-Instructed Generative based AI for Enhancing Transformer effectiveness Analysis,” in 2024 Asian\nConference on Intelligent Technologies (ACOIT), 2024, pp. 1–5. doi: 10.1109/ACOIT62457.2024.10939616.\n22. J. W. Lim et al., “Test case information extraction from requirements specifications using NLP-based unified boilerplate\napproach,” J. Syst. Softw., vol. 211, p. 112005, May 2024, doi: 10.1016/j.jss.2024.112005.\n23. S. Kumar, K. Napte, R. Rani, and S. K. Pippal, “A method for IoT devices test case generation using language models,”\nMethodsX, vol. 14, p. 103340, Jun. 2025, doi: 10.1016/j.mex.2025.103340.\n24. H. P. Kapadia, “Voice and Conversational Interfaces in Banking Web Apps,” J. Emerg. Technol. Innov. Res, vol. 8, no. 6, pp.\ng817--g823, 2021.\n25. G. Maddali and S. J. Wawge, Site Reliability Engineering. 2025.\n26. Dudhipala, R. Karne, and P. K. Pativada,"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p8_c4",
+   "page": 8,
+   "text": "Banking Web Apps,” J. Emerg. Technol. Innov. Res, vol. 8, no. 6, pp.\ng817--g823, 2021.\n25. G. Maddali and S. J. Wawge, Site Reliability Engineering. 2025.\n26. Dudhipala, R. Karne, and P. K. Pativada, “Prompt2Graph: Leveraging LLMs to Construct Knowledge Graphs from\nTechnical Manuals,” in 2025 4th International Conference on Innovative Mechanisms for Industry Applications\n(ICIMIA), IEEE, Sep. 2025, pp. 912–919. doi: 10.1109/ICIMIA67127.2025.11200177.\n27. F. D. Ashkezari, “Investigating the usefulness of LLMs in Test Case Generation,” 2024.\n28. S. P. Kalava, “Enhancing Software Development with AI-Driven Code Reviews,” North Am. J. Eng. Res., vol. 5, no. 2, pp. 1–\n7, 2024.\n29. R. Ande, “A Unified Optimization Framework for Large Language Models in Enterprise Applications Using Python,” J.\nComput. Anal. Appl., vol. 33, no. 6, pp. 2111–2122, 2024.\n30. G. Kathiresan, “Automated Test Case Generation with AI: A Novel Framework for Improving Software Quality and\nCoverage,” World J. Adv. Res. Rev., vol. 23, no. 2, pp. 2880–2889, Aug. 2024, doi: 10.30574/wjarr.2024.23.2.2463.\n31. M. A. Sami, Z. Rasheed, M. Waseem, Z. Zhang, T. Herda, and P. Abrahamsson, “A Tool for Test Case Scenarios"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p8_c5",
+   "page": 8,
+   "text": "Res. Rev., vol. 23, no. 2, pp. 2880–2889, Aug. 2024, doi: 10.30574/wjarr.2024.23.2.2463.\n31. M. A. Sami, Z. Rasheed, M. Waseem, Z. Zhang, T. Herda, and P. Abrahamsson, “A Tool for Test Case Scenarios Generation\nUsing Large Language Models,” 2024, doi: 10.48550/arXiv.2406.07021.\n32. S. Thangavel, S. Srinivasan, S. B. V. Naga, and K. Narukulla, “Distributed Machine Learning for Big Data Analytics:\nChallenges, Architectures, and Optimizations,” Int. J. Artif. Intell. Data Sci. Mach. Learn., vol. 4, no. 3, pp. 18–30, Oct. 2023,\ndoi: 10.63282/3050-9262.IJAIDSML-V4I3P103."
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p9_c1",
+   "page": 9,
+   "text": "https://scientiamreearch.org/index.php/ijcsis\n\nCOLOMBO SCIENTIFIC PUBLISHING\n\n19\n33. R. Q. Majumder, “Machine Learning for Predictive Analytics: Trends and Future Directions,” Int. J. Innov. Sci. Res.\nTechnol., vol. 10, no. 4, pp. 3557–3564, 2025.\n34. X. Zhao, H. Wang, J. Ding, Z. Hu, Q. Tian, and Y. Wang, “Augmenting software quality assurance with AI and automation\nusing PyTest-BDD,” Autom. Softw. Eng., vol. 33, no. 1, p. 23, May 2026, doi: 10.1007/s10515-025-00566-w.\n35. N. Li, Y. Xu, J. Luo, and J. Fang, “AI-Driven Test Case Generation Based on DeepSeek-Chat Large-Language Model,” in 2025\n5th International Symposium on Computer Technology and Information Science (ISCTIS), IEEE, May 2025, pp. 1–4. doi:\n10.1109/ISCTIS65944.2025.11065082.\n36. Z. U. Abideen and G. Junxia, “Intent Based E2E Automated Test Case Generation for Web Applications Using LLM,” in\n2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC), IEEE, Jul. 2025, pp. 1281–1290.\ndoi: 10.1109/COMPSAC65507.2025.00161.\n37. L. Naimi, E. M. Bouziane, M. Manaouch, and A. Jakimi, “A new approach for automatic test case generation from use case\ndiagram using LLMs and prompt engineering,” in 2024"
+  },
+  {
+   "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+   "chunk_id": "doi-10-55640-ijcsis-volume11issue11-02_p9_c2",
+   "page": 9,
+   "text": "37. L. Naimi, E. M. Bouziane, M. Manaouch, and A. Jakimi, “A new approach for automatic test case generation from use case\ndiagram using LLMs and prompt engineering,” in 2024 International Conference on Circuit, Systems and\nCommunication (ICCSC), IEEE, Jun. 2024, pp. 1–5. doi: 10.1109/ICCSC62074.2024.10616548.\n38. H. Edirisinghe and D. Wickramaarachchi, “Quality Assurance for LLM-Generated Test Cases: A Systematic Literature\nReview,” in 2024 8th SLAAI International Conference on Artificial Intelligence (SLAAI-ICAI), IEEE, Dec. 2024, pp. 1–6.\ndoi: 10.1109/SLAAI-ICAI63667.2024.10844968.\n39. F. Chen, Y. Zhao, and Z. Li, “Research on Software Test Case Generation based on SysML,” in 2023 International\nSymposium\non\nIntelligent\nRobotics\nand\nSystems\n(ISoIRS),\nIEEE,\nMay\n2023,\npp.\n173–177.\ndoi:\n10.1109/ISoIRS59890.2023.00044."
+  }
+ ]
+}

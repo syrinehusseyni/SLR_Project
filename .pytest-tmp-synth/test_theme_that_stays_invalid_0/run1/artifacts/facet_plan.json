@@ -1,0 +1,177 @@
+{
+  "version": "v",
+  "protocol_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "gate_id": "G1:facet_plan:t",
+  "source_facets": [
+    {
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "original_label": "Facette 1",
+      "original_description": "d",
+      "category": "design"
+    },
+    {
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "original_label": "Facette 2",
+      "original_description": "d",
+      "category": "metrics"
+    },
+    {
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "original_label": "Facette 3",
+      "original_description": "d",
+      "category": "models"
+    },
+    {
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "original_label": "Facette 4",
+      "original_description": "d",
+      "category": "data"
+    },
+    {
+      "facet_id": "F5",
+      "rq_id": "RQ2",
+      "original_label": "Facette 5",
+      "original_description": "d",
+      "category": "parameters"
+    },
+    {
+      "facet_id": "F6",
+      "rq_id": "RQ2",
+      "original_label": "Facette 6",
+      "original_description": "d",
+      "category": "results"
+    },
+    {
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "original_label": "Facette 7",
+      "original_description": "d",
+      "category": "risks_limits"
+    },
+    {
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "original_label": "Facette 8",
+      "original_description": "d",
+      "category": "methodology"
+    }
+  ],
+  "facets": [
+    {
+      "id": "design",
+      "label": "Cat design",
+      "description": "description",
+      "query_en": "query text",
+      "blocking": false,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F1"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "metrics",
+      "label": "Cat metrics",
+      "description": "description",
+      "query_en": "query text",
+      "blocking": false,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F2"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "models",
+      "label": "Cat models",
+      "description": "description",
+      "query_en": "query text",
+      "blocking": false,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F3"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Cat data",
+      "description": "description",
+      "query_en": "query text",
+      "blocking": false,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F4"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "parameters",
+      "label": "Cat parameters",
+      "description": "description",
+      "query_en": "query text",
+      "blocking": false,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F5"
+      ],
+      "rq_ids": [
+        "RQ2"
+      ]
+    },
+    {
+      "id": "results",
+      "label": "Cat results",
+      "description": "description",
+      "query_en": "query text",
+      "blocking": false,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F6"
+      ],
+      "rq_ids": [
+        "RQ2"
+      ]
+    },
+    {
+      "id": "risks_limits",
+      "label": "Cat risks_limits",
+      "description": "description",
+      "query_en": "query text",
+      "blocking": false,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F7"
+      ],
+      "rq_ids": [
+        "RQ2"
+      ]
+    },
+    {
+      "id": "methodology",
+      "label": "Cat methodology",
+      "description": "description",
+      "query_en": "query text",
+      "blocking": false,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F8"
+      ],
+      "rq_ids": [
+        "RQ2"
+      ]
+    }
+  ]
+}

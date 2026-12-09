@@ -1,0 +1,20 @@
+# Options de la commande « python cli.py run », étape par étape.
+# Ce fichier est OPTIONNEL : tout ce qui n'est pas écrit ici garde la valeur par défaut
+# (la même que celle de la commande CLI de l'étape). Ne mettez ici que ce que vous changez.
+# Attention : changer un réglage qui entre dans l'empreinte du cache (modèle, top_k,
+# retrieval_mode, review_confidence...) fait refaire les appels LLM de l'étape.
+#
+# Exemples (décommentez ce dont vous avez besoin) :
+#
+# screening:
+#   pause: 3          # secondes entre deux appels LLM (Groq)
+#   max_calls: 600    # budget d'appels de l'étape
+# quality:
+#   max_calls: 20
+#   pause: 2.1
+#   review_confidence: 0.75
+# synthesis:
+#   pause: 30
+#   max_calls: 40
+# protocol:
+#   year_from: 2018

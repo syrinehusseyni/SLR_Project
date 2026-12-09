@@ -1,0 +1,73 @@
+{
+  "limits": {
+    "model": "openai/gpt-oss-20b",
+    "prompt": "study_card.txt",
+    "top_k": 3,
+    "retrieval_mode": "hybrid",
+    "embedding_model": "nomic-embed-text",
+    "pause": 0.0,
+    "max_papers": null,
+    "fields": [
+      "design",
+      "data",
+      "models",
+      "findings",
+      "limitations"
+    ]
+  },
+  "papers": [
+    {
+      "paper_id": "doi-10-65470-james-v1i03-34",
+      "status": "incomplete",
+      "reason": "",
+      "file": "study_cards/doi-10-65470-james-v1i03-34.json",
+      "counts": {
+        "llm_error": 3,
+        "verified": 1,
+        "not_reported": 1
+      }
+    },
+    {
+      "paper_id": "doi-10-1109-spw67851-2025-00040",
+      "status": "complete",
+      "reason": "",
+      "file": "study_cards/doi-10-1109-spw67851-2025-00040.json",
+      "counts": {
+        "verified": 3,
+        "not_reported": 2
+      }
+    },
+    {
+      "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+      "status": "complete",
+      "reason": "",
+      "file": "study_cards/doi-10-21203-rs-3-rs-7529613-v1.json",
+      "counts": {
+        "verified": 5
+      }
+    },
+    {
+      "paper_id": "doi-10-1109-access-2025-3560911",
+      "status": "complete",
+      "reason": "",
+      "file": "study_cards/doi-10-1109-access-2025-3560911.json",
+      "counts": {
+        "verified": 5
+      }
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "complete": 3,
+    "incomplete": 1,
+    "failed": 0,
+    "skipped_not_extracted": 0,
+    "llm_calls": 24,
+    "tokens": 61258,
+    "fields": {
+      "llm_error": 3,
+      "verified": 14,
+      "not_reported": 3
+    }
+  }
+}

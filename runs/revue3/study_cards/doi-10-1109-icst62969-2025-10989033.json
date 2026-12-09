@@ -1,0 +1,57 @@
+{
+ "paper_id": "doi-10-1109-icst62969-2025-10989033",
+ "fingerprint": "a104fd8ca7ec19ef",
+ "model": "llama3.1:8b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "étude comparative",
+   "chunk_id": "doi-10-1109-icst62969-2025-10989033_p2_c1",
+   "page": 2,
+   "quote": "We conduct an extensive comparative study that addresses the three limitations discussed above.",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "verified",
+   "value": "étude comparative exhaustive",
+   "chunk_id": "doi-10-1109-icst62969-2025-10989033_p2_c1",
+   "page": 2,
+   "quote": "We conduct an extensive comparative study that addresses the three limitations discussed above.",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "verified",
+   "value": "Les auteurs ont sélectionné les modèles les plus populaires aujourd'hui, ainsi qu'un modèle spécifique au code pour comparer ses performances avec celles des modèles généralistes.",
+   "chunk_id": "doi-10-1109-icst62969-2025-10989033_p5_c4",
+   "page": 5,
+   "quote": "This selection includes the most popular LLMs today, and one code-specific model that will allow us to compare its performance to general-purpose ones.",
+   "note": "chunk_id corrigé : le LLM citait 'doi-10-1109-icst62969-2025-10989033_p6_c3', la citation est dans doi-10-1109-icst62969-2025-10989033_p5_c4"
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "verified",
+   "value": "EvoSuite et Kex ont obtenu les meilleurs résultats en termes de couverture de ligne et de branche.",
+   "chunk_id": "doi-10-1109-icst62969-2025-10989033_p7_c3",
+   "page": 7,
+   "quote": "EvoSuite performed best in terms of line and branch coverage, closely followed by Kex.",
+   "note": ""
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "verified",
+   "value": "le jeu de données peut ne pas être représentatif",
+   "chunk_id": "doi-10-1109-icst62969-2025-10989033_p10_c4",
+   "page": 10,
+   "quote": "Another potential threat is the dataset itself. It contains a lot of different projects and bugs; however, it may not be representative enough.",
+   "note": ""
+  }
+ ]
+}

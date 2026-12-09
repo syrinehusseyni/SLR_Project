@@ -1,0 +1,2 @@
+{"id":"G5:evidence:P1:design","gate":"G5","target_type":"evidence","target_id":"P1:design","reason":"partial","status":"open","decision":"","decided_by":"","decided_at":"","justification":""}
+{"id":"G5:evidence:P1:design","gate":"G5","target_type":"evidence","target_id":"P1:design","reason":"partial","status":"closed","decision":"approved","decided_by":"reviewer","decided_at":"2026-11-26T14:55:26+00:00","justification":"citation supports value"}

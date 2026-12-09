@@ -1,0 +1,579 @@
+{"ts": "2026-12-06T16:36:23+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "questions", "reason": "à faire"}}
+{"ts": "2026-12-06T16:36:27+00:00", "agent": "planner", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.018, "tokens": 613, "prompt_chars": 986, "response_chars": 555}}
+{"ts": "2026-12-06T16:36:27+00:00", "agent": "protocol", "event": "questions_accepted", "data": {"n": 3}}
+{"ts": "2026-12-06T16:36:27+00:00", "agent": "questions", "event": "written", "data": {"status": "accepted", "count": 3}}
+{"ts": "2026-12-06T16:36:27+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "questions", "status": "done", "artifact": "questions", "review": [], "message": ""}}
+{"ts": "2026-12-06T16:36:27+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "done"]]}}
+{"ts": "2026-12-06T16:36:27+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "protocol", "reason": "à faire"}}
+{"ts": "2026-12-06T16:36:29+00:00", "agent": "planner", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.742, "tokens": 898, "prompt_chars": 1774, "response_chars": 551}}
+{"ts": "2026-12-06T16:36:29+00:00", "agent": "protocol", "event": "concepts_accepted", "data": {}}
+{"ts": "2026-12-06T16:36:30+00:00", "agent": "planner", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.827, "tokens": 700, "prompt_chars": 1105, "response_chars": 977}}
+{"ts": "2026-12-06T16:36:30+00:00", "agent": "protocol", "event": "criteria_accepted", "data": {}}
+{"ts": "2026-12-06T16:36:32+00:00", "agent": "planner", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 2.229, "tokens": 2002, "prompt_chars": 1302, "response_chars": 1772}}
+{"ts": "2026-12-06T16:36:32+00:00", "agent": "protocol", "event": "facets_accepted", "data": {}}
+{"ts": "2026-12-06T16:36:32+00:00", "agent": "protocol", "event": "written", "data": {"concepts": 4, "facets": 18, "queries": 8}}
+{"ts": "2026-12-06T16:36:32+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "protocol", "status": "waiting_human", "artifact": "protocol", "review": ["G1:protocol:main"], "message": ""}}
+{"ts": "2026-12-06T16:36:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 2, "steps": [["protocol", "waiting_human"]]}}
+{"ts": "2026-12-06T16:36:47+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:36:47+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T16:36:47+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "protocol", "reason": "reprise après décision humaine"}}
+{"ts": "2026-12-06T16:36:47+00:00", "agent": "protocol", "event": "approved", "data": {"by": "rahma", "queries": 8}}
+{"ts": "2026-12-06T16:36:47+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "protocol", "status": "done", "artifact": "protocol", "review": [], "message": ""}}
+{"ts": "2026-12-06T16:36:47+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "done"]]}}
+{"ts": "2026-12-06T16:36:47+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "search", "reason": "à faire"}}
+{"ts": "2026-12-06T16:36:49+00:00", "agent": "search", "event": "http_get", "data": {"source": "openalex", "url": "https://api.openalex.org/works", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:36:49+00:00", "agent": "search", "event": "query_ok", "data": {"source": "openalex", "retrieved": 1, "skipped": 0}}
+{"ts": "2026-12-06T16:36:50+00:00", "agent": "search", "event": "http_get", "data": {"source": "arxiv", "url": "https://export.arxiv.org/api/query", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:36:50+00:00", "agent": "search", "event": "query_ok", "data": {"source": "arxiv", "retrieved": 1, "skipped": 0}}
+{"ts": "2026-12-06T16:36:53+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:36:53+00:00", "agent": "search", "event": "query_ok", "data": {"source": "crossref", "retrieved": 5, "skipped": 0}}
+{"ts": "2026-12-06T16:36:55+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:36:55+00:00", "agent": "search", "event": "query_ok", "data": {"source": "crossref", "retrieved": 3, "skipped": 2}}
+{"ts": "2026-12-06T16:36:57+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:36:57+00:00", "agent": "search", "event": "query_ok", "data": {"source": "crossref", "retrieved": 3, "skipped": 2}}
+{"ts": "2026-12-06T16:36:58+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:37:00+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 2, "reason": ""}}
+{"ts": "2026-12-06T16:37:04+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 3, "reason": ""}}
+{"ts": "2026-12-06T16:37:13+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 4, "reason": ""}}
+{"ts": "2026-12-06T16:37:13+00:00", "agent": "search", "event": "rate_limited", "data": {"source": "semanticscholar", "error": "semanticscholar : échec après 4 tentatives (HTTP 429)"}}
+{"ts": "2026-12-06T16:37:14+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:37:16+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 2, "reason": ""}}
+{"ts": "2026-12-06T16:37:20+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 3, "reason": ""}}
+{"ts": "2026-12-06T16:37:30+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 4, "reason": ""}}
+{"ts": "2026-12-06T16:37:30+00:00", "agent": "search", "event": "rate_limited", "data": {"source": "semanticscholar", "error": "semanticscholar : échec après 4 tentatives (HTTP 429)"}}
+{"ts": "2026-12-06T16:37:30+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 429, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:37:33+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/search", "status": 200, "attempt": 2, "reason": ""}}
+{"ts": "2026-12-06T16:37:33+00:00", "agent": "search", "event": "query_ok", "data": {"source": "semanticscholar", "retrieved": 5, "skipped": 0}}
+{"ts": "2026-12-06T16:37:33+00:00", "agent": "search", "event": "written", "data": {"per_source": {"openalex": 1, "arxiv": 1, "crossref": 11, "semanticscholar": 5}, "retrieved": 18, "duplicates_removed": 3, "unique": 15, "without_abstract": 8}}
+{"ts": "2026-12-06T16:37:33+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "search", "status": "done", "artifact": "search", "review": [], "message": ""}}
+{"ts": "2026-12-06T16:37:33+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "done"]]}}
+{"ts": "2026-12-06T16:37:33+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "screening", "reason": "à faire"}}
+{"ts": "2026-12-06T16:37:33+00:00", "agent": "screening", "event": "started", "data": {"papers": 15, "prompt": "screening.txt", "fingerprint": "05559914ff8287c6", "cached": 0}}
+{"ts": "2026-12-06T16:37:36+00:00", "agent": "screening", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.318, "tokens": 1775, "prompt_chars": 5331, "response_chars": 210}}
+{"ts": "2026-12-06T16:37:36+00:00", "agent": "screening", "event": "llm_verdict", "data": {"paper_id": "W7150931570", "decision": "exclude", "confidence": 0.95}}
+{"ts": "2026-12-06T16:37:37+00:00", "agent": "screening", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.052, "tokens": 1900, "prompt_chars": 5604, "response_chars": 281}}
+{"ts": "2026-12-06T16:37:37+00:00", "agent": "screening", "event": "llm_verdict", "data": {"paper_id": "doi-10-2139-ssrn-5024683", "decision": "exclude", "confidence": 0.9}}
+{"ts": "2026-12-06T16:37:39+00:00", "agent": "screening", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.811, "tokens": 2479, "prompt_chars": 5189, "response_chars": 224}}
+{"ts": "2026-12-06T16:37:39+00:00", "agent": "screening", "event": "llm_verdict", "data": {"paper_id": "doi-10-1109-ubmk67458-2025-11206953", "decision": "include", "confidence": 0.9}}
+{"ts": "2026-12-06T16:37:40+00:00", "agent": "screening", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.883, "tokens": 2352, "prompt_chars": 4318, "response_chars": 338}}
+{"ts": "2026-12-06T16:37:40+00:00", "agent": "screening", "event": "llm_verdict", "data": {"paper_id": "doi-10-2139-ssrn-6143746", "decision": "exclude", "confidence": 0.9}}
+{"ts": "2026-12-06T16:38:03+00:00", "agent": "screening", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 22.742, "tokens": 2052, "prompt_chars": 6559, "response_chars": 298}}
+{"ts": "2026-12-06T16:38:03+00:00", "agent": "screening", "event": "llm_verdict", "data": {"paper_id": "doi-10-1145-3802827", "decision": "exclude", "confidence": 0.9}}
+{"ts": "2026-12-06T16:38:17+00:00", "agent": "screening", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 14.191, "tokens": 1700, "prompt_chars": 5681, "response_chars": 178}}
+{"ts": "2026-12-06T16:38:17+00:00", "agent": "screening", "event": "llm_verdict", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "decision": "exclude", "confidence": 0.95}}
+{"ts": "2026-12-06T16:38:27+00:00", "agent": "screening", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 9.372, "tokens": 1869, "prompt_chars": 5366, "response_chars": 82}}
+{"ts": "2026-12-06T16:38:27+00:00", "agent": "screening", "event": "repair", "data": {"paper_id": "doi-10-3390-fi17100476", "error": "1 validation error for ScreeningVerdict\nreasons\n  List should have at least 1 item after validation, not 0 [type=too_short, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"}}
+{"ts": "2026-12-06T16:38:44+00:00", "agent": "screening", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 17.328, "tokens": 1938, "prompt_chars": 5829, "response_chars": 170}}
+{"ts": "2026-12-06T16:38:44+00:00", "agent": "screening", "event": "grounding_failed", "data": {"paper_id": "doi-10-3390-fi17100476", "error": "Contrôle local : preuve LLM absente du titre et du résumé (décision proposée : include)"}}
+{"ts": "2026-12-06T16:38:44+00:00", "agent": "screening", "event": "written", "data": {"total": 15, "included": 0, "excluded": 1, "pending": 14, "by_origin": {"pending": 14, "agreement": 1}, "without_abstract": 8, "llm_failures": 1, "kappa": -3.33066907387547e-17}}
+{"ts": "2026-12-06T16:38:44+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "screening", "status": "waiting_human", "artifact": "screening", "review": ["G2:paper:W7150931570", "G2:paper:doi-10-1007-978-1-4842-5192-8-9", "G2:paper:doi-10-1109-cbase67452-2025-11335495", "G2:paper:doi-10-1109-icaira72375-2026-11768884", "G2:paper:doi-10-1109-icse55347-2025-00243", "G2:paper:doi-10-1109-test-1991-519498", "G2:paper:doi-10-1109-ubmk67458-2025-11206953", "G2:paper:doi-10-1145-3745765", "G2:paper:doi-10-1145-3802827", "G2:paper:doi-10-1201-b11258-14", "G2:paper:doi-10-2139-ssrn-5024683", "G2:paper:doi-10-3390-fi17100476", "G2:paper:doi-10-62441-actainnovations-v63i-2527", "G2:paper:s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e"], "message": ""}}
+{"ts": "2026-12-06T16:38:44+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 2, "steps": [["screening", "waiting_human"]]}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "screening", "reason": "reprise après décision humaine"}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "screening", "event": "resumed", "data": {}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "screening", "event": "written", "data": {"total": 15, "included": 14, "excluded": 1, "pending": 0, "by_origin": {"human": 14, "agreement": 1}, "without_abstract": 8, "llm_failures": 1, "kappa": -3.33066907387547e-17}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "screening", "status": "done", "artifact": "screening", "review": [], "message": ""}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "done"]]}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "download", "reason": "à faire"}}
+{"ts": "2026-12-06T16:40:40+00:00", "agent": "download", "event": "started", "data": {"included": 14, "kept": 0, "to_download": 14}}
+{"ts": "2026-12-06T16:40:47+00:00", "agent": "search", "event": "http_get", "data": {"source": "arxiv", "url": "https://arxiv.org/pdf/2604.02761", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:40:47+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "W7150931570", "status": "downloaded", "attempts": 1}}
+{"ts": "2026-12-06T16:40:48+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.2139/ssrn.5024683", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:22+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:22+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.2139/ssrn.5024683", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:24+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.2139/ssrn.5024683", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:25+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.2139/ssrn.5024683", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:26+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.2139/ssrn.5024683", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:26+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-2139-ssrn-5024683", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:41:27+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1109/ubmk67458.2025.11206953", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:27+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 503, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:30+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 503, "attempt": 2, "reason": ""}}
+{"ts": "2026-12-06T16:41:35+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 503, "attempt": 3, "reason": ""}}
+{"ts": "2026-12-06T16:41:43+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 503, "attempt": 4, "reason": ""}}
+{"ts": "2026-12-06T16:41:43+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ubmk67458.2025.11206953", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:44+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1109/ubmk67458.2025.11206953", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:47+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://xplorestaging.ieee.org/ielx8/11206581/11206746/11206953.pdf?arnumber=11206953", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:48+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1109/ubmk67458.2025.11206953", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:48+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1109-ubmk67458-2025-11206953", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:41:49+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1109/icse55347.2025.00243", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:49+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 503, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:53+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 2, "reason": ""}}
+{"ts": "2026-12-06T16:41:56+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/icse55347.2025.00243", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:41:56+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1109/icse55347.2025.00243", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:04+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://xplorestaging.ieee.org/ielx8/11029684/11029718/11029762.pdf?arnumber=11029762", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:05+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1109/icse55347.2025.00243", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:05+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1109-icse55347-2025-00243", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:42:05+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1109/icaira72375.2026.11768884", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:13+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:13+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/icaira72375.2026.11768884", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:14+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1109/icaira72375.2026.11768884", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:17+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://xplorestaging.ieee.org/ielx8/11767987/11768215/11768884.pdf?arnumber=11768884", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:19+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1109/icaira72375.2026.11768884", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:19+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1109-icaira72375-2026-11768884", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:42:20+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.62441/actainnovations.v63i.2527", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:22+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://actainnovations.com/index.php/pub/article/download/2527/1333", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:42:22+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "status": "downloaded", "attempts": 1}}
+{"ts": "2026-12-06T16:42:22+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1109/cbase67452.2025.11335495", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:43:23+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": null, "attempt": 1, "reason": "ReadTimeout"}}
+{"ts": "2026-12-06T16:43:58+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 2, "reason": ""}}
+{"ts": "2026-12-06T16:43:59+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/cbase67452.2025.11335495", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:43:59+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1109/cbase67452.2025.11335495", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:04+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://xplorestaging.ieee.org/ielx8/11335402/11335396/11335495.pdf?arnumber=11335495", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:05+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1109/cbase67452.2025.11335495", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:05+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1109-cbase67452-2025-11335495", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:44:06+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1109/test.1991.519498", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:40+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:41+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/test.1991.519498", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:42+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1109/test.1991.519498", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:47+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://xplorestaging.ieee.org/ielx2/3980/11469/00519498.pdf?arnumber=519498", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:48+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1109/test.1991.519498", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:44:48+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1109-test-1991-519498", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:44:49+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1007/978-1-4842-5192-8_9", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:45:49+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": null, "attempt": 1, "reason": "ReadTimeout"}}
+{"ts": "2026-12-06T16:46:21+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 2, "reason": ""}}
+{"ts": "2026-12-06T16:46:22+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-1-4842-5192-8_9", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:46:23+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1007/978-1-4842-5192-8_9", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:46:24+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1007/978-1-4842-5192-8_9", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:46:24+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1007-978-1-4842-5192-8-9", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:46:25+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1201/b11258-14", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:46:40+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:46:41+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1201/b11258-14", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:46:41+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1201/b11258-14", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:46:42+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1201/b11258-14", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:46:42+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1201-b11258-14", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:46:43+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1145/3745765", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:04+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:04+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3745765", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:05+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1145/3745765", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:06+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1145/3745765", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:06+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1145-3745765", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:47:07+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1145/3802827", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:07+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.1145/3802827", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:07+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://dl.acm.org/doi/pdf/10.1145/3802827", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:07+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:08+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3802827", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:08+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.1145/3802827", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:09+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.1145/3802827", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:09+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-1145-3802827", "status": "manual_required", "attempts": 5}}
+{"ts": "2026-12-06T16:47:21+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://ijisae.org/index.php/IJISAE/article/download/7693/6711", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:21+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "status": "downloaded", "attempts": 1}}
+{"ts": "2026-12-06T16:47:23+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://www.mdpi.com/1999-5903/17/10/476/pdf?version=1760776255", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:23+00:00", "agent": "search", "event": "http_get", "data": {"source": "unpaywall", "url": "https://api.unpaywall.org/v2/10.3390/fi17100476", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:24+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://www.preprints.org/frontend/manuscript/6dce9a44c01bba11d8679b804f89ffe3/download_pub", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:47:45+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://dspace.uevora.pt/rdpc/bitstream/10174/39856/1/futureinternet-17-00476-v2.pdf", "status": null, "attempt": 1, "reason": "ConnectTimeout"}}
+{"ts": "2026-12-06T16:48:08+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://dspace.uevora.pt/rdpc/bitstream/10174/39856/1/futureinternet-17-00476-v2.pdf", "status": null, "attempt": 2, "reason": "ConnectTimeout"}}
+{"ts": "2026-12-06T16:49:28+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://dspace.uevora.pt/rdpc/bitstream/10174/39856/1/futureinternet-17-00476-v2.pdf", "status": null, "attempt": 3, "reason": "ReadTimeout"}}
+{"ts": "2026-12-06T16:49:57+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "http://dspace.uevora.pt/rdpc/bitstream/10174/39856/1/futureinternet-17-00476-v2.pdf", "status": null, "attempt": 4, "reason": "ReadError"}}
+{"ts": "2026-12-06T16:50:12+00:00", "agent": "search", "event": "http_get", "data": {"source": "europepmc", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:50:13+00:00", "agent": "search", "event": "http_get", "data": {"source": "semanticscholar", "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.3390/fi17100476", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "search", "event": "http_get", "data": {"source": "crossref", "url": "https://api.crossref.org/works/10.3390/fi17100476", "status": 200, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "search", "event": "http_get", "data": {"source": "pdf", "url": "https://doi.org/10.3390/fi17100476", "status": 403, "attempt": 1, "reason": ""}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "paper_done", "data": {"paper_id": "doi-10-3390-fi17100476", "status": "manual_required", "attempts": 6}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-2139-ssrn-5024683"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1109-ubmk67458-2025-11206953"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1109-icse55347-2025-00243"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1109-icaira72375-2026-11768884"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1109-cbase67452-2025-11335495"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1109-test-1991-519498"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1007-978-1-4842-5192-8-9"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1201-b11258-14"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1145-3745765"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-1145-3802827"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "unavailable_by_policy", "data": {"paper_id": "doi-10-3390-fi17100476"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "download", "event": "written", "data": {"total": 14, "downloaded": 3, "manual_required": 0, "unavailable": 11, "by_resolver": {"openalex_oa": 1, "unpaywall": 1, "s2_open_access": 1}}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "download", "status": "done", "artifact": "documents", "review": [], "message": ""}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "done"]]}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "extraction", "reason": "à faire"}}
+{"ts": "2026-12-06T16:50:14+00:00", "agent": "extraction", "event": "started", "data": {"downloaded": 3, "reused": 0, "to_extract": 3}}
+{"ts": "2026-12-06T16:50:15+00:00", "agent": "extraction", "event": "paper_done", "data": {"paper_id": "W7150931570", "pages": 11, "chunks": 62}}
+{"ts": "2026-12-06T16:50:15+00:00", "agent": "extraction", "event": "paper_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "pages": 7, "chunks": 36}}
+{"ts": "2026-12-06T16:50:15+00:00", "agent": "extraction", "event": "paper_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "pages": 6, "chunks": 32}}
+{"ts": "2026-12-06T16:50:15+00:00", "agent": "extraction", "event": "written", "data": {"total": 3, "extracted": 3, "failed": 0, "chunks": 130, "skipped_unavailable": 11}}
+{"ts": "2026-12-06T16:50:15+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "extraction", "status": "done", "artifact": "extraction", "review": [], "message": ""}}
+{"ts": "2026-12-06T16:50:15+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "done"]]}}
+{"ts": "2026-12-06T16:50:15+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "studycards", "reason": "à faire"}}
+{"ts": "2026-12-06T16:50:15+00:00", "agent": "study_card", "event": "started", "data": {"extracted": 3, "reused": 0, "to_process": 3, "model": "openai/gpt-oss-20b", "retrieval_mode": "hybrid", "embedding_model": "nomic-embed-text"}}
+{"ts": "2026-12-06T16:50:26+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.19, "tokens": 1672, "prompt_chars": 5658, "response_chars": 272}}
+{"ts": "2026-12-06T16:50:26+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "W7150931570", "field": "design", "status": "verified"}}
+{"ts": "2026-12-06T16:50:29+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.683, "tokens": 1700, "prompt_chars": 5650, "response_chars": 339}}
+{"ts": "2026-12-06T16:50:29+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "W7150931570", "field": "data", "status": "verified"}}
+{"ts": "2026-12-06T16:50:33+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.744, "tokens": 2008, "prompt_chars": 5606, "response_chars": 356}}
+{"ts": "2026-12-06T16:50:34+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.041, "tokens": 2094, "prompt_chars": 6445, "response_chars": 356}}
+{"ts": "2026-12-06T16:50:34+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "W7150931570", "field": "models", "status": "rejected"}}
+{"ts": "2026-12-06T16:50:38+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.623, "tokens": 2415, "prompt_chars": 5635, "response_chars": 357}}
+{"ts": "2026-12-06T16:50:56+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 18.294, "tokens": 3114, "prompt_chars": 6475, "response_chars": 381}}
+{"ts": "2026-12-06T16:50:56+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "W7150931570", "field": "findings", "status": "rejected"}}
+{"ts": "2026-12-06T16:51:10+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 11.109, "tokens": 1658, "prompt_chars": 5212, "response_chars": 571}}
+{"ts": "2026-12-06T16:51:10+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "W7150931570", "field": "limitations", "status": "verified"}}
+{"ts": "2026-12-06T16:51:10+00:00", "agent": "study_card", "event": "paper_done", "data": {"paper_id": "W7150931570", "verified": 3, "rejected": 2}}
+{"ts": "2026-12-06T16:51:28+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 13.017, "tokens": 1873, "prompt_chars": 5738, "response_chars": 435}}
+{"ts": "2026-12-06T16:51:28+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "field": "design", "status": "verified"}}
+{"ts": "2026-12-06T16:51:42+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 11.662, "tokens": 2179, "prompt_chars": 5736, "response_chars": 25}}
+{"ts": "2026-12-06T16:51:42+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "field": "data", "status": "not_reported"}}
+{"ts": "2026-12-06T16:52:02+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 17.875, "tokens": 2366, "prompt_chars": 5406, "response_chars": 25}}
+{"ts": "2026-12-06T16:52:02+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "field": "models", "status": "not_reported"}}
+{"ts": "2026-12-06T16:52:55+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 51.514, "tokens": 1339, "prompt_chars": 5442, "response_chars": 25}}
+{"ts": "2026-12-06T16:52:55+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "field": "findings", "status": "not_reported"}}
+{"ts": "2026-12-06T16:52:58+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.869, "tokens": 1701, "prompt_chars": 5691, "response_chars": 469}}
+{"ts": "2026-12-06T16:52:58+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "field": "limitations", "status": "verified"}}
+{"ts": "2026-12-06T16:52:58+00:00", "agent": "study_card", "event": "paper_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "verified": 2, "not_reported": 3}}
+{"ts": "2026-12-06T16:53:05+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.384, "tokens": 1878, "prompt_chars": 5631, "response_chars": 421}}
+{"ts": "2026-12-06T16:53:05+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "design", "status": "verified"}}
+{"ts": "2026-12-06T16:53:08+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.824, "tokens": 2073, "prompt_chars": 5747, "response_chars": 432}}
+{"ts": "2026-12-06T16:53:08+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "data", "status": "verified"}}
+{"ts": "2026-12-06T16:53:11+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.374, "tokens": 2292, "prompt_chars": 5702, "response_chars": 394}}
+{"ts": "2026-12-06T16:53:11+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "models", "status": "verified"}}
+{"ts": "2026-12-06T16:53:30+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 16.169, "tokens": 2256, "prompt_chars": 5734, "response_chars": 435}}
+{"ts": "2026-12-06T16:53:30+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "findings", "status": "verified"}}
+{"ts": "2026-12-06T16:53:45+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 12.629, "tokens": 1688, "prompt_chars": 4520, "response_chars": 289}}
+{"ts": "2026-12-06T16:53:56+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 11.009, "tokens": 1848, "prompt_chars": 5388, "response_chars": 289}}
+{"ts": "2026-12-06T16:53:56+00:00", "agent": "study_card", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "limitations", "status": "rejected"}}
+{"ts": "2026-12-06T16:53:56+00:00", "agent": "study_card", "event": "paper_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "verified": 4, "rejected": 1}}
+{"ts": "2026-12-06T16:53:56+00:00", "agent": "study_card", "event": "written", "data": {"total": 3, "complete": 3, "incomplete": 0, "failed": 0, "skipped_not_extracted": 0, "llm_calls": 18, "tokens": 36154}}
+{"ts": "2026-12-06T16:53:56+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "studycards", "status": "done", "artifact": "study_cards", "review": [], "message": ""}}
+{"ts": "2026-12-06T16:53:56+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "done"]]}}
+{"ts": "2026-12-06T16:53:56+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "fidelity", "reason": "à faire"}}
+{"ts": "2026-12-06T16:53:58+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.596, "tokens": 690, "prompt_chars": 2667, "response_chars": 361}}
+{"ts": "2026-12-06T16:53:58+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "W7150931570", "field": "design", "status": "verified", "entailment": "yes"}}
+{"ts": "2026-12-06T16:53:58+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.767, "tokens": 694, "prompt_chars": 2721, "response_chars": 315}}
+{"ts": "2026-12-06T16:53:58+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "W7150931570", "field": "data", "status": "verified", "entailment": "yes"}}
+{"ts": "2026-12-06T16:53:59+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.363, "tokens": 712, "prompt_chars": 2966, "response_chars": 352}}
+{"ts": "2026-12-06T16:53:59+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "W7150931570", "field": "limitations", "status": "verified", "entailment": "yes"}}
+{"ts": "2026-12-06T16:53:59+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.44, "tokens": 726, "prompt_chars": 2794, "response_chars": 479}}
+{"ts": "2026-12-06T16:53:59+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "field": "design", "status": "human_review", "entailment": "partial"}}
+{"ts": "2026-12-06T16:54:00+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.584, "tokens": 784, "prompt_chars": 2838, "response_chars": 506}}
+{"ts": "2026-12-06T16:54:00+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "field": "limitations", "status": "rejected", "entailment": "yes"}}
+{"ts": "2026-12-06T16:54:00+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.554, "tokens": 751, "prompt_chars": 2676, "response_chars": 441}}
+{"ts": "2026-12-06T16:54:00+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "design", "status": "human_review", "entailment": "partial"}}
+{"ts": "2026-12-06T16:54:01+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.383, "tokens": 778, "prompt_chars": 2796, "response_chars": 349}}
+{"ts": "2026-12-06T16:54:01+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "data", "status": "verified", "entailment": "yes"}}
+{"ts": "2026-12-06T16:54:01+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.456, "tokens": 729, "prompt_chars": 2757, "response_chars": 258}}
+{"ts": "2026-12-06T16:54:01+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "models", "status": "verified", "entailment": "yes"}}
+{"ts": "2026-12-06T16:54:02+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.408, "tokens": 756, "prompt_chars": 2805, "response_chars": 320}}
+{"ts": "2026-12-06T16:54:02+00:00", "agent": "fidelity_judge", "event": "field_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "field": "findings", "status": "verified", "entailment": "yes"}}
+{"ts": "2026-12-06T16:54:02+00:00", "agent": "fidelity_judge", "event": "written", "data": {"papers": 3, "verified": 6, "human_review": 2, "rejected": 1, "llm_error": 0, "skipped": 6, "llm_calls": 9, "tokens": 6620}}
+{"ts": "2026-12-06T16:54:02+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "fidelity", "status": "waiting_human", "artifact": "fidelity", "review": ["G5:evidence:doi-10-62441-actainnovations-v63i-2527:design", "G5:evidence:s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e:design"], "message": "2 champs attendent une revue G5"}}
+{"ts": "2026-12-06T16:54:02+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 2, "steps": [["fidelity", "waiting_human"]]}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T16:55:59+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "fidelity", "reason": "reprise après décision humaine"}}
+{"ts": "2026-12-06T16:56:01+00:00", "agent": "fidelity_judge", "event": "written", "data": {"papers": 3, "verified": 8, "human_review": 0, "rejected": 1, "llm_error": 0, "skipped": 6, "llm_calls": 0, "tokens": 0}}
+{"ts": "2026-12-06T16:56:01+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "fidelity", "status": "done", "artifact": "fidelity", "review": [], "message": ""}}
+{"ts": "2026-12-06T16:56:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "done"]]}}
+{"ts": "2026-12-06T16:56:01+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "facet-plan", "reason": "à faire"}}
+{"ts": "2026-12-06T16:56:03+00:00", "agent": "planner", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.258, "tokens": 1479, "prompt_chars": 3009, "response_chars": 286}}
+{"ts": "2026-12-06T16:56:03+00:00", "agent": "protocol", "event": "facet_plan_accepted", "data": {}}
+{"ts": "2026-12-06T16:56:03+00:00", "agent": "facet_plan", "event": "written", "data": {"source_facets": 18, "canonical_facets": 7, "gate": "G1:facet_plan:3a03c6a5c21a"}}
+{"ts": "2026-12-06T16:56:03+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "facet-plan", "status": "waiting_human", "artifact": "facet_plan", "review": ["G1:facet_plan:3a03c6a5c21a"], "message": "Le plan des facettes attend l'approbation G1."}}
+{"ts": "2026-12-06T16:56:03+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 2, "steps": [["facet-plan", "waiting_human"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "facet-plan", "reason": "reprise après décision humaine"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "facet_plan", "event": "written", "data": {"source_facets": 18, "canonical_facets": 7, "gate": "G1:facet_plan:3a03c6a5c21a"}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "facet-plan", "status": "done", "artifact": "facet_plan", "review": [], "message": "Plan des facettes approuvé; prêt pour l'extraction 6b."}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "done"]]}}
+{"ts": "2026-12-06T16:57:39+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "facet-evidence", "reason": "à faire"}}
+{"ts": "2026-12-06T16:57:50+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.933, "tokens": 2537, "prompt_chars": 5664, "response_chars": 280}}
+{"ts": "2026-12-06T16:57:53+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.78, "tokens": 671, "prompt_chars": 2693, "response_chars": 253}}
+{"ts": "2026-12-06T16:57:53+00:00", "agent": "facet_evidence", "event": "facet_done", "data": {"paper_id": "W7150931570", "facet": "methodology", "status": "found", "reused": false}}
+{"ts": "2026-12-06T16:57:59+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.433, "tokens": 2245, "prompt_chars": 5747, "response_chars": 511}}
+{"ts": "2026-12-06T16:58:02+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.897, "tokens": 777, "prompt_chars": 2897, "response_chars": 484}}
+{"ts": "2026-12-06T16:58:02+00:00", "agent": "facet_evidence", "event": "facet_done", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "facet": "methodology", "status": "human_review", "reused": false}}
+{"ts": "2026-12-06T16:58:08+00:00", "agent": "extraction", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.282, "tokens": 2006, "prompt_chars": 5759, "response_chars": 315}}
+{"ts": "2026-12-06T16:58:11+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 0.569, "tokens": 694, "prompt_chars": 2702, "response_chars": 260}}
+{"ts": "2026-12-06T16:58:11+00:00", "agent": "facet_evidence", "event": "facet_done", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "facet": "methodology", "status": "found", "reused": false}}
+{"ts": "2026-12-06T16:58:11+00:00", "agent": "facet_evidence", "event": "written", "data": {"papers": 3, "found": 11, "not_reported": 4, "missing": 0, "human_review": 1, "rejected": 5, "llm_error": 0, "reused": 18, "llm_calls": 6, "tokens": 8930}}
+{"ts": "2026-12-06T16:58:11+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "facet-evidence", "status": "waiting_human", "artifact": "facet_evidence", "review": ["G5:evidence:doi-10-62441-actainnovations-v63i-2527:methodology"], "message": "1 éléments de preuve attendent une revue G5"}}
+{"ts": "2026-12-06T16:58:11+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 2, "steps": [["facet-evidence", "waiting_human"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-plan", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "skipped"]]}}
+{"ts": "2026-12-06T16:58:53+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "facet-evidence", "reason": "reprise après décision humaine"}}
+{"ts": "2026-12-06T16:58:57+00:00", "agent": "facet_evidence", "event": "written", "data": {"papers": 3, "found": 12, "not_reported": 4, "missing": 0, "human_review": 0, "rejected": 5, "llm_error": 0, "reused": 18, "llm_calls": 0, "tokens": 0}}
+{"ts": "2026-12-06T16:58:57+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "facet-evidence", "status": "done", "artifact": "facet_evidence", "review": [], "message": "Éléments réutilisés depuis 6a : 18; appels déjà en cache : 3."}}
+{"ts": "2026-12-06T16:58:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-evidence", "done"]]}}
+{"ts": "2026-12-06T16:58:57+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "facet-matrix", "reason": "à faire"}}
+{"ts": "2026-12-06T16:58:57+00:00", "agent": "facet_matrix", "event": "written", "data": {"papers": 3, "cells": 54, "found": 28, "not_reported": 12, "missing": 14, "contradictory": 0, "blocking_missing": 14}}
+{"ts": "2026-12-06T16:58:57+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "facet-matrix", "status": "waiting_human", "artifact": "facet_matrix", "review": ["G5:facet_matrix:W7150931570:F10:569d899963d1", "G5:facet_matrix:W7150931570:F13:9fff087e28c2", "G5:facet_matrix:W7150931570:F15:2fff39f6db16", "G5:facet_matrix:W7150931570:F16:95ac9aa0e4d0", "G5:facet_matrix:W7150931570:F17:c240966e224e", "G5:facet_matrix:W7150931570:F3:6d4530d66846", "G5:facet_matrix:W7150931570:F4:3538eb0bd26a", "G5:facet_matrix:W7150931570:F5:826cd68d19f4", "G5:facet_matrix:W7150931570:F6:f815d23dc05c", "G5:facet_matrix:W7150931570:F9:db99075c5101", "G5:facet_matrix:doi-10-62441-actainnovations-v63i-2527:F11:0e74a74ada50", "G5:facet_matrix:doi-10-62441-actainnovations-v63i-2527:F7:f456c7c7721b", "G5:facet_matrix:s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e:F11:3c9d061ab565", "G5:facet_matrix:s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e:F7:2f3e03bc0684"], "message": "14 facettes bloquantes manquantes attendent une revue G5"}}
+{"ts": "2026-12-06T16:58:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 2, "steps": [["facet-matrix", "waiting_human"]]}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:24+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-plan", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "skipped"]]}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-evidence", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-evidence", "skipped"]]}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "facet-matrix", "reason": "reprise après décision humaine"}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "facet_matrix", "event": "written", "data": {"papers": 3, "cells": 54, "found": 28, "not_reported": 12, "missing": 14, "contradictory": 0, "blocking_missing": 14}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "facet-matrix", "status": "done", "artifact": "facet_matrix", "review": [], "message": "Matrice étude × facette construite depuis les preuves vérifiées."}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-matrix", "done"]]}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "quality", "reason": "à faire"}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "quality", "status": "failed", "artifact": "", "review": [], "message": "la matrice comporte encore des facettes manquantes; finir l'étape 7 avant la qualité"}}
+{"ts": "2026-12-06T17:00:25+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 1, "steps": [["quality", "failed"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-plan", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-evidence", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-evidence", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-matrix", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-matrix", "skipped"]]}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "quality", "reason": "nouvel essai après un échec"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "quality", "status": "failed", "artifact": "", "review": [], "message": "la matrice comporte encore des facettes manquantes; finir l'étape 7 avant la qualité"}}
+{"ts": "2026-12-06T17:30:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 1, "steps": [["quality", "failed"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-plan", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-evidence", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-evidence", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-matrix", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-matrix", "skipped"]]}}
+{"ts": "2026-12-06T17:42:01+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "quality", "reason": "nouvel essai après un échec"}}
+{"ts": "2026-12-06T17:42:06+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 2.384, "tokens": 2675, "prompt_chars": 7707, "response_chars": 3007}}
+{"ts": "2026-12-06T17:42:06+00:00", "agent": "quality", "event": "paper_appraised", "data": {"paper_id": "W7150931570", "status": "waiting_human", "ratings": {"Q1": "yes", "Q2": "yes", "Q3": "partial", "Q4": "not_reported", "Q5": "partial", "Q6": "yes"}, "review_item": "G4:quality:W7150931570:f5c8f38b650a"}}
+{"ts": "2026-12-06T17:42:40+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 31.419, "tokens": 2517, "prompt_chars": 7706, "response_chars": 2357}}
+{"ts": "2026-12-06T17:42:40+00:00", "agent": "quality", "event": "paper_appraised", "data": {"paper_id": "doi-10-62441-actainnovations-v63i-2527", "status": "waiting_human", "ratings": {"Q1": "yes", "Q2": "not_reported", "Q3": "partial", "Q4": "not_reported", "Q5": "partial", "Q6": "not_reported"}, "review_item": "G4:quality:doi-10-62441-actainnovations-v63i-2527:50a0916684eb"}}
+{"ts": "2026-12-06T17:43:17+00:00", "agent": "judge", "event": "llm_call", "data": {"model": "qwen/qwen3.8-27b", "attempt": 1, "seconds": 35.591, "tokens": 3743, "prompt_chars": 10031, "response_chars": 3231}}
+{"ts": "2026-12-06T17:43:17+00:00", "agent": "quality", "event": "paper_appraised", "data": {"paper_id": "s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e", "status": "waiting_human", "ratings": {"Q1": "yes", "Q2": "yes", "Q3": "partial", "Q4": "yes", "Q5": "partial", "Q6": "not_reported"}, "review_item": "G4:quality:s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e:a8a1d6f3c8d8"}}
+{"ts": "2026-12-06T17:43:17+00:00", "agent": "quality", "event": "written", "data": {"papers": 3, "complete": 0, "waiting_human": 3, "incomplete": 0, "rejected": 0, "assessments": 18, "accepted": 7, "human_review": 11, "rejected_items": 0, "llm_errors": 0, "ratings": {"yes": 7, "partial": 6, "no": 0, "not_reported": 5}, "llm_calls": 3, "tokens": 8935}}
+{"ts": "2026-12-06T17:43:17+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "quality", "status": "waiting_human", "artifact": "quality", "review": ["G4:quality:W7150931570:f5c8f38b650a", "G4:quality:doi-10-62441-actainnovations-v63i-2527:50a0916684eb", "G4:quality:s2-eb3c862758b11cad8da09cd1e73fc0543297ff4e:a8a1d6f3c8d8"], "message": "3 articles attendent une revue qualité G4"}}
+{"ts": "2026-12-06T17:43:17+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 2, "steps": [["quality", "waiting_human"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-plan", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-evidence", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-evidence", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-matrix", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-matrix", "skipped"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "quality", "reason": "reprise après décision humaine"}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "quality", "event": "written", "data": {"papers": 3, "complete": 3, "waiting_human": 0, "incomplete": 0, "rejected": 0, "assessments": 18, "accepted": 18, "human_review": 0, "rejected_items": 0, "llm_errors": 0, "ratings": {"yes": 7, "partial": 6, "no": 0, "not_reported": 5}, "llm_calls": 0, "tokens": 0}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "quality", "status": "done", "artifact": "quality", "review": [], "message": "Évaluations qualité terminées; aucune revue G4 ne reste ouverte."}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["quality", "done"]]}}
+{"ts": "2026-12-06T17:44:16+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "synthesis", "reason": "à faire"}}
+{"ts": "2026-12-06T17:44:19+00:00", "agent": "planner", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.301, "tokens": 2088, "prompt_chars": 4455, "response_chars": 624}}
+{"ts": "2026-12-06T17:44:19+00:00", "agent": "synthesis", "event": "planned", "data": {"source": "llm", "notes": []}}
+{"ts": "2026-12-06T17:45:14+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "llama3.1:8b", "attempt": 1, "seconds": 51.957, "tokens": 1760, "prompt_chars": 5486, "response_chars": 1299}}
+{"ts": "2026-12-06T17:45:14+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Conception et données", "status": "written"}}
+{"ts": "2026-12-06T17:45:39+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "llama3.1:8b", "attempt": 1, "seconds": 23.135, "tokens": 1305, "prompt_chars": 4338, "response_chars": 707}}
+{"ts": "2026-12-06T17:45:39+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Modèles et génération", "status": "written"}}
+{"ts": "2026-12-06T17:45:50+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "llama3.1:8b", "attempt": 1, "seconds": 8.422, "tokens": 1224, "prompt_chars": 4442, "response_chars": 281}}
+{"ts": "2026-12-06T17:45:50+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Mesure et résultats", "status": "written"}}
+{"ts": "2026-12-06T17:46:00+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "llama3.1:8b", "attempt": 1, "seconds": 8.566, "tokens": 1049, "prompt_chars": 4233, "response_chars": 301}}
+{"ts": "2026-12-06T17:46:00+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ2", "theme": "Risques et causes", "status": "written"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-plan", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-evidence", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-evidence", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-matrix", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-matrix", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "quality", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["quality", "skipped"]]}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "synthesis", "reason": "passage précédent interrompu : reprise"}}
+{"ts": "2026-12-06T20:06:32+00:00", "agent": "synthesis", "event": "planned", "data": {"source": "llm", "notes": []}}
+{"ts": "2026-12-06T20:14:12+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "qwen3:4b", "attempt": 1, "seconds": 454.679, "tokens": 7692, "prompt_chars": 5486, "response_chars": 612}}
+{"ts": "2026-12-06T20:21:24+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "qwen3:4b", "attempt": 1, "seconds": 430.462, "tokens": 7597, "prompt_chars": 5709, "response_chars": 903}}
+{"ts": "2026-12-06T20:21:24+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Conception et données", "status": "llm_error"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-plan", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-evidence", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-evidence", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-matrix", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-matrix", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "quality", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["quality", "skipped"]]}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "synthesis", "reason": "passage précédent interrompu : reprise"}}
+{"ts": "2026-12-06T20:22:43+00:00", "agent": "synthesis", "event": "planned", "data": {"source": "llm", "notes": []}}
+{"ts": "2026-12-06T20:22:48+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 1.27, "tokens": 1903, "prompt_chars": 5486, "response_chars": 1080}}
+{"ts": "2026-12-06T20:22:48+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Conception et données", "status": "written"}}
+{"ts": "2026-12-06T20:22:51+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.424, "tokens": 1207, "prompt_chars": 4338, "response_chars": 197}}
+{"ts": "2026-12-06T20:22:51+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Modèles et génération", "status": "written"}}
+{"ts": "2026-12-06T20:22:54+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.52, "tokens": 1280, "prompt_chars": 4442, "response_chars": 291}}
+{"ts": "2026-12-06T20:22:54+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Mesure et résultats", "status": "written"}}
+{"ts": "2026-12-06T20:22:56+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.383, "tokens": 1135, "prompt_chars": 4233, "response_chars": 238}}
+{"ts": "2026-12-06T20:22:56+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ2", "theme": "Risques et causes", "status": "written"}}
+{"ts": "2026-12-06T20:22:59+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.687, "tokens": 1818, "prompt_chars": 5909, "response_chars": 859}}
+{"ts": "2026-12-06T20:22:59+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ2", "theme": "Évaluation et métriques", "status": "written"}}
+{"ts": "2026-12-06T20:23:01+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.561, "tokens": 1232, "prompt_chars": 4305, "response_chars": 561}}
+{"ts": "2026-12-06T20:23:01+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ2", "theme": "Atténuation", "status": "written"}}
+{"ts": "2026-12-06T20:23:04+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 0.498, "tokens": 1526, "prompt_chars": 4837, "response_chars": 828}}
+{"ts": "2026-12-06T20:23:04+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ3", "theme": "Architecture et données", "status": "written"}}
+{"ts": "2026-12-06T20:23:11+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 4.808, "tokens": 1314, "prompt_chars": 4365, "response_chars": 379}}
+{"ts": "2026-12-06T20:23:11+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ3", "theme": "Fine-tuning et renforcement", "status": "written"}}
+{"ts": "2026-12-06T20:23:22+00:00", "agent": "writer", "event": "llm_call", "data": {"model": "openai/gpt-oss-20b", "attempt": 1, "seconds": 8.977, "tokens": 1678, "prompt_chars": 5105, "response_chars": 776}}
+{"ts": "2026-12-06T20:23:22+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ3", "theme": "Évaluation et déploiement", "status": "written"}}
+{"ts": "2026-12-06T20:23:22+00:00", "agent": "synthesis", "event": "written", "data": {"themes": 9, "written": 9, "partial": 0, "abstained": 0, "llm_error": 0, "sentences_verified": 22, "sentences_rejected": 0, "cited_papers": 3, "llm_calls": 9, "tokens": 13093, "review_item": "G6:synthesis:13caf4966d34"}}
+{"ts": "2026-12-06T20:23:22+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "synthesis", "status": "waiting_human", "artifact": "synthesis", "review": ["G6:synthesis:13caf4966d34"], "message": "synthèse écrite; revue G6 requise avant export"}}
+{"ts": "2026-12-06T20:23:22+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 2, "steps": [["synthesis", "waiting_human"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "questions", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["questions", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "protocol", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["protocol", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "search", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["search", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "screening", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["screening", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "download", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["download", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "extraction", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["extraction", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "studycards", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["studycards", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "fidelity", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["fidelity", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-plan", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-plan", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-evidence", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-evidence", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "facet-matrix", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["facet-matrix", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_skipped", "data": {"step": "quality", "reason": "déjà terminée"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["quality", "skipped"]]}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_started", "data": {"step": "synthesis", "reason": "reprise après décision humaine"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "planned", "data": {"source": "llm", "notes": []}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Conception et données", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Modèles et génération", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ1", "theme": "Mesure et résultats", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ2", "theme": "Risques et causes", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ2", "theme": "Évaluation et métriques", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ2", "theme": "Atténuation", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ3", "theme": "Architecture et données", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ3", "theme": "Fine-tuning et renforcement", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "theme_done", "data": {"rq_id": "RQ3", "theme": "Évaluation et déploiement", "status": "written"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "synthesis", "event": "written", "data": {"themes": 9, "written": 9, "partial": 0, "abstained": 0, "llm_error": 0, "sentences_verified": 22, "sentences_rejected": 0, "cited_papers": 3, "llm_calls": 0, "tokens": 0, "review_item": "G6:synthesis:13caf4966d34"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "step_finished", "data": {"step": "synthesis", "status": "done", "artifact": "synthesis", "review": [], "message": "synthèse approuvée en G6; rapport exporté dans report.md"}}
+{"ts": "2026-12-06T20:23:57+00:00", "agent": "orchestrator", "event": "run_stopped", "data": {"exit_code": 0, "steps": [["synthesis", "done"]]}}

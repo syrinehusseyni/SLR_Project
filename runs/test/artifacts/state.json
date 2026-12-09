@@ -1,0 +1,62 @@
+{
+  "run_id": "test",
+  "topic": "Utilisation des grands modèles de langage (LLM) pour générer des tests unitaires de logiciels",
+  "stages": {
+    "questions": {
+      "name": "questions",
+      "state": "done",
+      "artifact": "questions",
+      "started_at": "2026-12-06T08:16:37+00:00",
+      "finished_at": "2026-12-06T08:17:02+00:00",
+      "error": ""
+    },
+    "protocol": {
+      "name": "protocol",
+      "state": "done",
+      "artifact": "protocol",
+      "started_at": "2026-12-06T08:20:13+00:00",
+      "finished_at": "2026-12-06T08:20:13+00:00",
+      "error": ""
+    },
+    "search": {
+      "name": "search",
+      "state": "done",
+      "artifact": "search",
+      "started_at": "2026-12-06T08:20:13+00:00",
+      "finished_at": "2026-12-06T08:21:14+00:00",
+      "error": ""
+    },
+    "screening": {
+      "name": "screening",
+      "state": "done",
+      "artifact": "screening",
+      "started_at": "2026-12-06T10:22:04+00:00",
+      "finished_at": "2026-12-06T10:22:04+00:00",
+      "error": ""
+    },
+    "download": {
+      "name": "download",
+      "state": "done",
+      "artifact": "documents",
+      "started_at": "2026-12-06T10:22:05+00:00",
+      "finished_at": "2026-12-06T10:27:29+00:00",
+      "error": ""
+    },
+    "extraction": {
+      "name": "extraction",
+      "state": "done",
+      "artifact": "extraction",
+      "started_at": "2026-12-06T10:27:29+00:00",
+      "finished_at": "2026-12-06T10:27:33+00:00",
+      "error": ""
+    },
+    "studycards": {
+      "name": "studycards",
+      "state": "failed",
+      "artifact": "",
+      "started_at": "2026-12-06T10:31:15+00:00",
+      "finished_at": "2026-12-06T10:33:32+00:00",
+      "error": "arrêt : budget d'appels insuffisant pour le papier W4400484796 (5 appels nécessaires, 4 restants). 4 fiches sur 30 sont faites et conservées ; relancez la même commande avec un --max-calls plus grand pour reprendre."
+    }
+  }
+}

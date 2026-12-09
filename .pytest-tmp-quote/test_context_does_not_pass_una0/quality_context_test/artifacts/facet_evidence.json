@@ -1,0 +1,195 @@
+{
+  "version": "test",
+  "plan_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "judge_model": "judge-model",
+  "extraction_model": "extractor-model",
+  "papers": [
+    {
+      "paper_id": "P1",
+      "evidence": [
+        {
+          "paper_id": "P1",
+          "facet_id": "design",
+          "source_facet_ids": [
+            "F1"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "",
+          "value": "A labeled dataset",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "metrics",
+          "source_facet_ids": [
+            "F2"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "",
+          "value": "A labeled dataset",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "models",
+          "source_facet_ids": [
+            "F3"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "",
+          "value": "A labeled dataset",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "data",
+          "source_facet_ids": [
+            "F4"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "rejected",
+          "source_field": "",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "parameters",
+          "source_facet_ids": [
+            "F5"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "",
+          "value": "A labeled dataset",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "results",
+          "source_facet_ids": [
+            "F6"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "",
+          "value": "A labeled dataset",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "risks_limits",
+          "source_facet_ids": [
+            "F7"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "",
+          "value": "A labeled dataset",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "methodology",
+          "source_facet_ids": [
+            "F8"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "",
+          "value": "A labeled dataset",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "",
+          "fidelity": null
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "papers": 1,
+    "found": 7,
+    "not_reported": 0,
+    "missing": 0,
+    "human_review": 0,
+    "rejected": 1,
+    "llm_error": 0,
+    "reused": 0,
+    "llm_calls": 0,
+    "tokens": 0
+  },
+  "retrieval_mode": "lexical",
+  "embedding_model": ""
+}

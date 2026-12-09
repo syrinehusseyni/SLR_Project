@@ -1,0 +1,249 @@
+{
+  "version": "facet-plan-v2",
+  "protocol_sha256": "9b0667aba174d8f766acea345350df38e36af350b3a203068b0986d4542dfc78",
+  "gate_id": "G1:facet_plan:9b0667aba174",
+  "source_facets": [
+    {
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "original_label": "Type d'étude",
+      "original_description": "Nature de l'étude (expérimentale, benchmark, étude de cas)",
+      "category": "design"
+    },
+    {
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "original_label": "Jeu de données",
+      "original_description": "Description et provenance des bases de code hétérogènes utilisées",
+      "category": "data"
+    },
+    {
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "original_label": "Modèle utilisé",
+      "original_description": "Architecture du grand modèle de langage (ex. GPT, CodeBERT) et paramètres",
+      "category": "models"
+    },
+    {
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "original_label": "Métrique",
+      "original_description": "Mesure de performance rapportée (précision, rappel, F1, AUC)",
+      "category": "metrics"
+    },
+    {
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "original_label": "Valeur obtenue",
+      "original_description": "Valeurs numériques des métriques pour les vulnérabilités non documentées",
+      "category": "results"
+    },
+    {
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "original_label": "Limites",
+      "original_description": "Contraintes ou biais identifiés dans l'étude (ex. couverture de langages)",
+      "category": "risks_limits"
+    },
+    {
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "original_label": "Mécanisme d'interprétabilité",
+      "original_description": "Technique d'explication appliquée (ex. attention, SHAP, LIME)",
+      "category": "methodology"
+    },
+    {
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "original_label": "Validation des alertes",
+      "original_description": "Méthode de vérification des alertes (ex. revue humaine, tests unitaires)",
+      "category": "methodology"
+    },
+    {
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "original_label": "Métrique d'interprétabilité",
+      "original_description": "Indicateur de qualité de l'explication (ex. cohérence, couverture)",
+      "category": "metrics"
+    },
+    {
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "original_label": "Évaluation humaine",
+      "original_description": "Processus d'évaluation par des experts en sécurité logicielle",
+      "category": "methodology"
+    },
+    {
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "original_label": "Documentation des alertes",
+      "original_description": "Présence de documentation ou de rapports d'alerte détaillés",
+      "category": "methodology"
+    },
+    {
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "original_label": "Limites de l'interprétabilité",
+      "original_description": "Limites ou défis rencontrés dans l'interprétation des résultats",
+      "category": "risks_limits"
+    },
+    {
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "original_label": "Corpus d'entraînement",
+      "original_description": "Composition du corpus (pourcentage de code sécurisé vs non sécurisé)",
+      "category": "data"
+    },
+    {
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "original_label": "Méthode d'entraînement",
+      "original_description": "Détails sur le fine-tuning ou pré-entraînement sur le corpus sécurisé",
+      "category": "methodology"
+    },
+    {
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "original_label": "Impact sur précision",
+      "original_description": "Changements observés dans la précision et le rappel après entraînement",
+      "category": "results"
+    },
+    {
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "original_label": "Généralisation",
+      "original_description": "Évaluation sur des ensembles de données hors distribution ou nouveaux projets",
+      "category": "results"
+    },
+    {
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "original_label": "Étude d'ablation",
+      "original_description": "Analyse de l'effet de la suppression du corpus sécurisé",
+      "category": "results"
+    },
+    {
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "original_label": "Comparaison baseline",
+      "original_description": "Comparaison avec des modèles non entraînés sur code sécurisé",
+      "category": "results"
+    }
+  ],
+  "facets": [
+    {
+      "id": "design",
+      "label": "Type et dessin de l'étude",
+      "description": "Dessin de l'étude des auteurs : expérience, comparaison, benchmark ou autre approche.",
+      "query_en": "study design experimental comparative benchmark methodology evaluation large language model LLM transformer-based model generative pre-trained transformer code vulnerability detection automated vulnerability detection",
+      "blocking": true,
+      "reuse_field": "design",
+      "source_facet_ids": [
+        "F1"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "metrics",
+      "label": "Métriques",
+      "description": "Mesures utilisées pour évaluer l'approche étudiée (précision, rappel, couverture, coût, fiabilité).",
+      "query_en": "evaluation metrics accuracy precision recall F1 coverage cost reliability large language model LLM transformer-based model generative pre-trained transformer code vulnerability detection automated vulnerability detection",
+      "blocking": true,
+      "reuse_field": "findings",
+      "source_facet_ids": [
+        "F4",
+        "F9"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ2"
+      ]
+    },
+    {
+      "id": "models",
+      "label": "Modèles et outils",
+      "description": "Modèles, méthodes et outils évalués ou utilisés, avec leur rôle.",
+      "query_en": "model system tool method approach LLM GPT fine-tuned zero-shot large language model LLM transformer-based model generative pre-trained transformer code vulnerability detection automated vulnerability detection",
+      "blocking": true,
+      "reuse_field": "models",
+      "source_facet_ids": [
+        "F3"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Données",
+      "description": "Jeux de données, échantillons, tailles et domaines utilisés dans l'étude.",
+      "query_en": "dataset corpus sample size benchmark projects domain large language model LLM transformer-based model generative pre-trained transformer code vulnerability detection automated vulnerability detection",
+      "blocking": true,
+      "reuse_field": "data",
+      "source_facet_ids": [
+        "F2",
+        "F13"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ3"
+      ]
+    },
+    {
+      "id": "results",
+      "label": "Résultats",
+      "description": "Résultats rapportés qui répondent à la question de recherche associée.",
+      "query_en": "results findings performance outcomes comparison improvement large language model LLM transformer-based model generative pre-trained transformer code vulnerability detection automated vulnerability detection",
+      "blocking": true,
+      "reuse_field": "findings",
+      "source_facet_ids": [
+        "F5",
+        "F15",
+        "F16",
+        "F17",
+        "F18"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ3"
+      ]
+    },
+    {
+      "id": "risks_limits",
+      "label": "Risques et limites",
+      "description": "Risques, biais, erreurs et limites rapportés par les auteurs.",
+      "query_en": "risks limitations bias errors hallucination reliability threats validity large language model LLM transformer-based model generative pre-trained transformer code vulnerability detection automated vulnerability detection",
+      "blocking": false,
+      "reuse_field": "limitations",
+      "source_facet_ids": [
+        "F6",
+        "F12"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ2"
+      ]
+    },
+    {
+      "id": "methodology",
+      "label": "Méthodologie et pratiques",
+      "description": "Méthodes d'intégration, workflow et recommandations de bonnes pratiques.",
+      "query_en": "methodology workflow integration implementation guidelines best practices large language model LLM transformer-based model generative pre-trained transformer code vulnerability detection automated vulnerability detection",
+      "blocking": true,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F7",
+        "F8",
+        "F10",
+        "F11",
+        "F14"
+      ],
+      "rq_ids": [
+        "RQ2",
+        "RQ3"
+      ]
+    }
+  ]
+}

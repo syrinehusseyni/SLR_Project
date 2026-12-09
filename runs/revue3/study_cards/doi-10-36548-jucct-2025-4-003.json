@@ -1,0 +1,57 @@
+{
+ "paper_id": "doi-10-36548-jucct-2025-4-003",
+ "fingerprint": "e81af0aa76765943",
+ "model": "llama3.1:8b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "méthodologie de travail en cycle",
+   "chunk_id": "doi-10-36548-jucct-2025-4-003_p4_c1",
+   "page": 4,
+   "quote": "The CRISP-DM framework has been chosen for its iterative and structured approach, fitting the requirements of automated unit test case generation workflows.",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "verified",
+   "value": "Les auteurs ont amélioré la couverture de test.",
+   "chunk_id": "doi-10-36548-jucct-2025-4-003_p12_c1",
+   "page": 12,
+   "quote": "Subsequent improvements focused on increasing test coverage, particularly for modules with conditional logic not fully exercised by the original tests.",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "verified",
+   "value": "Utilisation de modèles de prompts pour guider la génération de tests unitaires",
+   "chunk_id": "doi-10-36548-jucct-2025-4-003_p9_c1",
+   "page": 9,
+   "quote": "The Prompt Template Module crafts clear, factual prompts to guide the LLM in generating, refining, and optimizing unit test cases.",
+   "note": ""
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "verified",
+   "value": "83.9% d'exactitude",
+   "chunk_id": "doi-10-36548-jucct-2025-4-003_p14_c1",
+   "page": 14,
+   "quote": "The initial mutation testing achieved a score of 83.9%, showing a strong test suite.",
+   "note": ""
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "verified",
+   "value": "temps et coûts de revue et de reprise",
+   "chunk_id": "doi-10-36548-jucct-2025-4-003_p2_c1",
+   "page": 2,
+   "quote": "Manually creating unit test cases is time-consuming and error-prone, increasing review time and rework costs.",
+   "note": ""
+  }
+ ]
+}

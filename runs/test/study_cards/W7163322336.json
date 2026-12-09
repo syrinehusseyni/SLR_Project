@@ -1,0 +1,57 @@
+{
+ "paper_id": "W7163322336",
+ "fingerprint": "1c7baf08f368ee5a",
+ "model": "llama3.1:8b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "expérience comparative",
+   "chunk_id": "W7163322336_p4_c1",
+   "page": 4,
+   "quote": "The framework was evaluated on four widely-used open-source Java projects: Apache Commons CLI (7.2K LOC), Google Gson (15.8K LOC), JFreeChart (96K LOC), and Alibaba FastJSON (52K LOC).",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "verified",
+   "value": "quatre projets Java",
+   "chunk_id": "W7163322336_p4_c1",
+   "page": 4,
+   "quote": "The framework was evaluated on four widely-used open-source Java projects: Apache Commons CLI (7.2K LOC), Google Gson (15.8K LOC), JFreeChart (96K LOC), and Alibaba FastJSON (52K LOC).",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "verified",
+   "value": "Une méthode de construction de prompts contextuelle",
+   "chunk_id": "W7163322336_p1_c2",
+   "page": 1,
+   "quote": "The framework incorporates a context-aware prompt construction module that extracts method signatures, docstrings, and dependent class hierarchies to formulate targeted prompts.",
+   "note": ""
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "rejected",
+   "value": "LLM-Test a atteint 81,5% d'coverage des branches, 72,8% de score de mutation et 94,1% de taux de compilation.",
+   "chunk_id": "W7163322336_p5_c1",
+   "page": null,
+   "quote": "Table 2. Overall Performance Comparison Across All Projects",
+   "note": "nombres de la valeur absents de la citation : ['72.8', '81.5', '94.1']"
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "verified",
+   "value": "limites",
+   "chunk_id": "W7163322336_p6_c1",
+   "page": 6,
+   "quote": "The evaluation was limited to four Java projects, and generalization to other languages and domains requires further investigation.",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "paper_id": "doi-10-1109-spw67851-2025-00040",
+ "fingerprint": "f58ae792b47f4cfc",
+ "model": "openai/gpt-oss-20b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "Expérience comparative utilisant 156 extraits de code vulnérables pour tester Copilot.",
+   "chunk_id": "doi-10-1109-spw67851-2025-00040_p3_c1",
+   "page": 3,
+   "quote": "Our experiment comprises 156 code snippets containing various buffer overflow vulnerabilities that we employ to prompt Copilot.",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "verified",
+   "value": "Copilot",
+   "chunk_id": "doi-10-1109-spw67851-2025-00040_p1_c2",
+   "page": 1,
+   "quote": "a sequence of domain knowledge about the vulnerability, including various security and code contexts, we demonstrate that Copilot’s vulnerability repair rate increases to 63%, representing more than four times the improvement compared to repairs without domain knowledge.",
+   "note": ""
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "verified",
+   "value": "Les techniques de prompt tuning sont souvent complexes et difficiles à générer pour les utilisateurs réguliers, entraînant des résultats mitigés et peu fiables.",
+   "chunk_id": "doi-10-1109-spw67851-2025-00040_p1_c3",
+   "page": 1,
+   "quote": "prompttuning techniques are often complex and challenging to generate for regular users, leading to mixed and unreliable outcomes.",
+   "note": ""
+  }
+ ]
+}

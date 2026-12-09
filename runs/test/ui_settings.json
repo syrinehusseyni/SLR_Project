@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "options": {
+    "download": {
+      "max_calls": 20
+    },
+    "extraction": {
+      "max_calls": 15
+    },
+    "facet-evidence": {
+      "max_calls": 10
+    },
+    "facet-matrix": {
+      "max_calls": 25
+    },
+    "facet-plan": {
+      "max_calls": 10
+    },
+    "fidelity": {
+      "max_calls": 10
+    },
+    "protocol": {
+      "max_calls": 10
+    },
+    "quality": {
+      "max_calls": 10
+    },
+    "questions": {
+      "max_calls": 10
+    },
+    "screening": {
+      "max_calls": 20
+    },
+    "search": {
+      "max_calls": 10,
+      "results_per_query": 10
+    },
+    "studycards": {
+      "max_calls": 15
+    },
+    "synthesis": {
+      "max_calls": 10
+    }
+  }
+}

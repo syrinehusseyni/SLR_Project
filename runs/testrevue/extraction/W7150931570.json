@@ -1,0 +1,401 @@
+{
+ "paper_id": "W7150931570",
+ "source_sha256": "b3741f78d4aa14243575d9a802e44d1b57cfec676117a7973b311fc2674a86af",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 11,
+ "pages_read": 11,
+ "page_chars": [
+  5604,
+  7026,
+  4241,
+  4581,
+  5693,
+  5866,
+  6672,
+  4248,
+  1797,
+  7219,
+  4279
+ ],
+ "repeated_lines": [],
+ "chunks": [
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p1_c1",
+   "page": 1,
+   "text": "Sustainability Analysis of Prompt Strategies for SLM-based\nAutomated Test Generation\nPragati Kumari\nUniversity Of Calgary\nCalgary, Canada\npragati.kumari@ucalgary.ca\nNovarun Deb\nUniversity Of Calgary\nCalgary, Canada\nnovarun.deb@ucalgary.ca\nAbstract\nThe growing adoption of prompt-based automation in software testing raises important issues regarding its computational and environmental sustainability. Existing sustainability studies in AI-driven\ntesting primarily focus on large language models, leaving the impact\nof prompt engineering strategies largely unexplored—particularly\nin the context of Small Language Models (SLMs). This gap is critical,\nas prompt design directly influences inference behavior, execution\ncost, and resource utilization, even when model size is fixed. To\nthe best of our knowledge, this paper presents the first systematic sustainability evaluation of prompt engineering strategies for\nautomated test generation using SLMs. We analyze seven prompt\nstrategies across three open-source SLMs under a controlled experimental setup. Our evaluation jointly considers execution time,\ntoken usage, energy consumption, carbon emissions, and coverage test quality, the latter"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p1_c2",
+   "page": 1,
+   "text": "three open-source SLMs under a controlled experimental setup. Our evaluation jointly considers execution time,\ntoken usage, energy consumption, carbon emissions, and coverage test quality, the latter assessed through coverage analysis of\nthe generated test scripts. The results show that prompt strategies have a substantial and independent impact on sustainability\noutcomes, often outweighing the effect of model choice. Reasoningintensive strategies such as Chain of Thought and Self-Consistency\nachieve higher coverage but incur significantly higher execution\ntime, energy consumption, and carbon emissions. In contrast, simpler strategies such as Zero-Shot and ReAct deliver competitive coverage test quality with markedly lower environmental cost, while\nLeast-to-Most and Program of Thought offer balanced trade-offs.\nCCS Concepts\n• Software and its engineering →Software testing and debugging; Automated software engineering; • Computing methodologies →Artificial intelligence; • Hardware →Power and energy.\nKeywords\nSmall Language Models, Prompt Strategies, Sustainable Software\nTesting, Automated Test Generation, Carbon Aware AI\n1\nIntroduction\nAutomated testing frameworks such as JUnit and"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p1_c3",
+   "page": 1,
+   "text": "and energy.\nKeywords\nSmall Language Models, Prompt Strategies, Sustainable Software\nTesting, Automated Test Generation, Carbon Aware AI\n1\nIntroduction\nAutomated testing frameworks such as JUnit and Selenium, together\nwith continuous integration and delivery pipelines, enable tests to\nbe executed repeatedly across development cycles. While this automation improves software quality and development productivity,\nfrequent test execution introduces non-trivial computational and\nenergy costs, motivating increasing interest in sustainability-aware\ntesting practices [18, 24].\nRecent advances in large and small language models have transformed software testing by enabling automated unit test generation\nand augmentation. Empirical studies demonstrate that language\nmodels can generate useful unit tests under realistic conditions,\nalthough effectiveness varies across tasks, prompt designs, and execution settings [15]. Hybrid approaches combining search-based\ntesting with language model guidance show that interaction patterns and prompt structures can significantly influence coverage\noutcomes [8]. At the same time, survey studies indicate that prompt\nengineering is pervasive in language model"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p1_c4",
+   "page": 1,
+   "text": "show that interaction patterns and prompt structures can significantly influence coverage\noutcomes [8]. At the same time, survey studies indicate that prompt\nengineering is pervasive in language model based testing workflows,\nwhile evaluation practices remain heterogeneous [20]. Notwithstanding these advances, designing, validating, and refining correct\nand runnable test scripts continues to require substantial human\neffort.\nDespite growing evidence of effectiveness, the environmental\nimpact of language model assisted testing remains less systematically studied. Recent work shows that even small language models\ncan incur substantial energy overheads when used for automated\nunit test generation, underscoring the need to treat sustainability\nas a first-class evaluation dimension in testing workflows [5]. More\nbroadly, emerging research on efficient and green language models\nfor software engineering emphasizes the importance of balancing\nquality improvements with computational, energy, and carbon costs\n[16]. However, task-specific analyses that jointly examine prompt\nstrategies, sustainability metrics, and testing effectiveness are still\nlimited.\nThis paper investigates how prompt"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p1_c5",
+   "page": 1,
+   "text": "and carbon costs\n[16]. However, task-specific analyses that jointly examine prompt\nstrategies, sustainability metrics, and testing effectiveness are still\nlimited.\nThis paper investigates how prompt strategy selection influences sustainability and coverage test quality in automated unit test\ngeneration using small language models. We analyze three opensource SLMs deployed with 4-bit quantization to reflect resourceconstrained inference settings commonly encountered in practice.\nAcross these models, we systematically evaluate seven prompt\nstrategies: Zero-shot [1, 4], Few-shot[17], Chain-of-Thought[22],\nLeast-to-Most[25], Program-of-Thought[12], Self-Consistency[11,\n21], and ReAct[23]. For each model and prompt combination, we\nquantify total token usage (by aggregating input and output tokens),\nexecution duration, CPU, GPU, and RAM energy consumption,\nand carbon emissions measured using CodeCarbon1. Test effectiveness is assessed using normalized code coverage computed via\ncoverage.py.\nThe results show that prompt strategy selection can substantially influence tokenization behavior, runtime, energy consumption, and carbon emissions, even when the underlying model and\ntask remain"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p1_c6",
+   "page": 1,
+   "text": "The results show that prompt strategy selection can substantially influence tokenization behavior, runtime, energy consumption, and carbon emissions, even when the underlying model and\ntask remain unchanged. Reasoning-intensive prompt strategies often improve coverage but incur disproportionately higher sustainability costs, whereas simpler or more structured prompts exhibit\nmore favorable coverage quality–cost trade-offs. These observations highlight prompt design as an important and actionable factor\nin sustainability-aware software testing.\n1https://codecarbon.io/\narXiv:2604.02761v1 [cs.SE] 3 Apr 2026"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p2_c1",
+   "page": 2,
+   "text": "Contributions. The main contributions of this paper are as\nfollows: (I) We present a prompt-centric sustainability evaluation\nframework for automated unit test generation using small language\nmodels, integrating token usage, execution time, energy consumption, carbon emissions, and coverage test quality. (II) We apply this\nframework to carry out a controlled experimental evaluation of\nseven prompt strategies across three quantized open-source SLMs,\nenabling a systematic comparison of sustainability and coverage\nquality trade-offs. (III) We analyze the experimental results to examine how different prompt strategies influence execution behavior\nand sustainability-related metrics in automated testing.\nThe remainder of this paper is organized as follows. Section 2\npresents the related work. Section 3 describes the proposed framework. Section 4 details the experimental setup. Section 5 reports the\nresults. Section 6 discusses the findings. Section 7 outlines threats\nto validity. Finally, Section 8 concludes the paper and discusses\ndirections for future work.\n2\nRelated Work\nRecent research has highlighted prompt engineering as a promising lever for reducing the environmental cost of"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p2_c2",
+   "page": 2,
+   "text": "Section 8 concludes the paper and discusses\ndirections for future work.\n2\nRelated Work\nRecent research has highlighted prompt engineering as a promising lever for reducing the environmental cost of language model\ninference, particularly in code generation and testing tasks. Prior\nstudies systematically evaluate zero-shot, one-shot, and few-shot\nprompting variants, as well as custom prompt tags, using benchmarks such as CodeXGLUE [9] and locally deployed models. These\nworks measure execution time and energy consumption using tools\nlike CodeCarbon and assess output quality via exact match and edit\ndistance, demonstrating that carefully designed prompt structures\ncan significantly reduce GPU energy usage without degrading generation quality [13]. Complementary analyses further reveal that\nnon-semantic prompt characteristics, including code formatting\nelements such as indentation, whitespace, and newlines, can substantially inflate token counts and computational cost, motivating\nformat-aware prompt optimization strategies [10].\nBuilding on prompt-structure analysis, recent work has examined how prompt linguistic complexity and interaction patterns\ninfluence energy–performance"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p2_c3",
+   "page": 2,
+   "text": "format-aware prompt optimization strategies [10].\nBuilding on prompt-structure analysis, recent work has examined how prompt linguistic complexity and interaction patterns\ninfluence energy–performance trade-offs in software engineering\ntasks. Green Prompt Engineering explicitly frames prompt design\nas a sustainability lever alongside hardware and model selection,\nshowing that simpler, more readable prompts significantly reduce\nenergy and carbon consumption with minimal loss in task performance [3]. Related profiling studies using fine-grained monitoring\nframeworks demonstrate that inference duration and response token length are strongly correlated with energy usage, while prompt\nlinguistic complexity alone plays a comparatively smaller role [6].\nEmpirical studies on automated unit test generation further show\nthat prompt design and interaction structure can substantially influence test effectiveness and coverage outcomes [8, 15]. However,\nthese works primarily emphasize effectiveness or general inference\nbehavior rather than sustainability-aware evaluation.\nSustainability-oriented research, at a broader systems level, has\nanalyzed the life-cycle energy and carbon footprint of"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p2_c4",
+   "page": 2,
+   "text": "or general inference\nbehavior rather than sustainability-aware evaluation.\nSustainability-oriented research, at a broader systems level, has\nanalyzed the life-cycle energy and carbon footprint of AI-driven\nsystems, demonstrating that inference-time usage and large-scale\ndeployment can rival or exceed training-related emissions [7]. In\nparallel, Green IT and Green Software research establishes foundational principles for reducing the environmental impact of software\nsystems, emphasizing that software design and execution decisions\nsignificantly influence long-term energy usage across large-scale\ninfrastructures [19]. While these works provide high-level sustainability guidance, they do not examine prompt-level decisions or\ninference-time trade-offs in AI-driven workflows.\nRecent work has also examined the role of AI-assisted development tools in improving software productivity and sustainability from a human-centered perspective. Using mixed-method approaches and large-scale surveys, these studies report benefits in\nterms of reduced development time, improved testing efficiency,\nand evolving prompt usage practices within software engineering\nworkflows [14, 20]. However, such"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p2_c5",
+   "page": 2,
+   "text": "these studies report benefits in\nterms of reduced development time, improved testing efficiency,\nand evolving prompt usage practices within software engineering\nworkflows [14, 20]. However, such perspectives focus on perceived\nproductivity and adoption trends rather than quantifying energy\nconsumption, carbon emissions, or inference-time costs introduced\nby prompt design.\nEnergy-aware software testing has emerged within software\nengineering as a response to the overlooked environmental impact\nof testing and quality assurance activities. Foundational work introduces energy-aware testing as a paradigm that treats energy\nconsumption as a first-class concern, proposing strategies such as\nenergy-aware test prioritization, batching, and execution scheduling to reduce testing energy usage without significantly impacting\neffectiveness [18]. Empirical studies further quantify the electricity consumption of automated testing and continuous integration\npipelines, revealing substantial variation in energy usage across\nprojects and highlighting the non-trivial cost of frequent test execution [24]. Recent analyses also demonstrate that automated unit\ntest generation using small language models"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p2_c6",
+   "page": 2,
+   "text": "in energy usage across\nprojects and highlighting the non-trivial cost of frequent test execution [24]. Recent analyses also demonstrate that automated unit\ntest generation using small language models can introduce measurable energy overheads, even under resource-constrained settings\n[5]. Complementary approaches leverage runtime measurements\nand system call traces to estimate software energy consumption at\nscale, enabling automated detection of energy regressions during\ntesting [2]. While these efforts advance sustainability-aware testing\nmethodologies, they do not address prompt-level optimization in\nAI-driven test generation pipelines.\nRecent advances in prompt-based reasoning have explored structured prompting strategies such as chain-of-thought, least-to-most,\nand action-based prompting to improve reasoning accuracy in language models. ReAct introduces a unified prompting paradigm\nthat interleaves reasoning traces with task-specific actions, enabling models to dynamically plan, retrieve information, and adapt\ndecisions during execution [23]. Parallel work on green and efficient language models for software engineering emphasizes balancing quality improvements with"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p2_c7",
+   "page": 2,
+   "text": "plan, retrieve information, and adapt\ndecisions during execution [23]. Parallel work on green and efficient language models for software engineering emphasizes balancing quality improvements with computational, energy, and carbon\ncosts across tasks [16]. These approaches demonstrate that prompt\nstructure significantly influences model behavior and execution\ndynamics, making them directly relevant to prompt-strategy-driven\nsustainability evaluation frameworks.\nExisting literature establishes prompt engineering as an important factor in inference efficiency, highlights energy-aware testing\nas a necessary response to sustainable software development, and\nunderscores the growing environmental impact of AI-driven systems. However, current studies either focus on general inference\nbehavior, prompt readability, reasoning accuracy, or process-level\nsustainability, without jointly analyzing prompt strategies, environmental cost, and coverage test quality in automated software\ntesting. This gap motivates our work, which provides a systematic,\n2"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p3_c1",
+   "page": 3,
+   "text": "Figure 1: The experiment framework.\nprompt-centric sustainability evaluation for automated test generation using Small Language Models, explicitly quantifying the\ntrade-offs between energy consumption, carbon emissions, execution efficiency, and test coverage.\n3\nSustainability Analysis of Prompts\nThe overall architecture of the proposed framework is illustrated in\nFig. 1. It is designed to systematically analyze how different prompt\nstrategies influence the sustainability and coverage quality of automated software testing using Small Language Models (SLMs). The\nframework is organized as a linear pipeline consisting of five key\ncomponents, each of which is described below.\nA. Dataset: The framework operates on the MBPP2 (Mostly Basic Python Problems) dataset, which consists of a collection of\nPython programming tasks designed to be solvable by entry-level\nprogrammers. Each task represents a standalone unit of executable\nPython code and serves as the system under test. The dataset provides a structured schema including a unique task identifier, a\nnatural language problem description, a reference code solution,\nand associated test specifications. Specifically, each task includes a"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p3_c2",
+   "page": 3,
+   "text": "a structured schema including a unique task identifier, a\nnatural language problem description, a reference code solution,\nand associated test specifications. Specifically, each task includes a\nlist of automated test cases (test_list), optional test setup code\n(test_setup_code), and an additional set of challenge or edgecase tests (challenge_test_list) when available. This structure\nenables consistent generation, execution, and evaluation of test\nscripts across different prompt strategies and model executions,\nwhile ensuring a controlled and standardized experimental setting.\nB. Prompt Strategies: The prompt strategies component defines\nhow instructions are formulated and provided to the language models for test generation. The framework evaluates seven prompt\nstrategies, including Zeroshot, Fewshot, Chain-of-Thought (CoT),\nLeast-to-Most (LtM), Self-Consistency CoT (SC_CoT), and ReAct.\nEach strategy introduces varying levels of structure, reasoning guidance, or interaction patterns, allowing the framework to isolate the\nimpact of prompt design on both computational cost and coverage\ntest quality.\n2https://github.com/google-research/google-research/tree/master/mbpp\nC. Test Script"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p3_c3",
+   "page": 3,
+   "text": "allowing the framework to isolate the\nimpact of prompt design on both computational cost and coverage\ntest quality.\n2https://github.com/google-research/google-research/tree/master/mbpp\nC. Test Script Generation: The generated prompts are executed\nusing Small Language Models, specifically Meta-Llama-3-8B-\n-Instruct, DeepSeek-Coder-7B-Instruct-v1.5, and Mistral-\n-7B-Instruct-v0.3. These models are selected to represent compact, instruction-tuned SLMs commonly used in automated coderelated tasks. By keeping model configurations fixed, the framework\nensures that observed variations in sustainability and coverage quality metrics can be primarily attributed to prompt strategies rather\nthan model-side differences. In this stage, the prepared prompts\nare used to generate automated test scripts. The prompt strategies\nare applied to the input Python code, guiding the model to synthesize executable unit tests. This component represents the core\ngeneration phase of the framework, where prompt design directly\ninfluences the nature, length, and structure of the generated test\nscripts.\nD. Primary Parameters: Following test generation, the framework collects primary execution parameters directly"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p3_c4",
+   "page": 3,
+   "text": "directly\ninfluences the nature, length, and structure of the generated test\nscripts.\nD. Primary Parameters: Following test generation, the framework collects primary execution parameters directly from the inference process. These include carbon emissions, energy consumption\nacross CPU, GPU, and RAM, token counts, execution time, and test\ncoverage. These parameters represent raw measurements obtained\nduring execution and form the foundation for subsequent analysis.\nE. Derived Parameters: The final component of the framework\ncomputes derived parameters from the collected primary measurements. These derived metrics include total energy consumption,\ntoken efficiency measures, coverage quality efficiency metrics, and\na sustainability–coverage quality trade-off score. By transforming\nraw measurements into normalized and comparative indicators,\nthis component enables systematic evaluation of sustainability and\ncoverage quality trade-offs across prompt strategies and models.\n3.1\nPrimary Parameters\nEach model prompt strategy combination is evaluated by executing\nthe automated test generation pipeline and collecting the following\nprimary parameters:\n– 𝑇: Total number of generated tokens,"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p3_c5",
+   "page": 3,
+   "text": "Each model prompt strategy combination is evaluated by executing\nthe automated test generation pipeline and collecting the following\nprimary parameters:\n– 𝑇: Total number of generated tokens, including both input\nand output tokens\n3"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p4_c1",
+   "page": 4,
+   "text": "– 𝜏: Total execution duration measured in seconds\n–𝐶𝑂2: Total carbon emissions measured in kilograms of CO2\nequivalent\n– 𝐸𝑐𝑝𝑢: Energy consumption attributed to CPU usage (kWh)\n– 𝐸𝑔𝑝𝑢: Energy consumption attributed to GPU usage (kWh)\n– 𝐸𝑟𝑎𝑚: Energy consumption attributed to memory usage\n(kWh)\n– 𝑄: Normalized test coverage\nAll primary parameters are recorded after each model completion. Execution duration, energy consumption, and carbon emissions are measured using CodeCarbon, which provides fine-grained\naccounting across CPU, GPU, and RAM resources. Test coverage\nis computed using coverage.py and initially reported as a percentage. To ensure compatibility with subsequent efficiency and\nsustainability metrics, coverage is normalized to the range [0, 1] as:\n𝑄= Coverage\n100\n.\n(1)\nInterpretation. 𝑄represents the normalized proportion of program logic exercised by the generated test suite.\nRelevance to sustainability. Normalization enables coverage to\nbe consistently combined with time, energy, and carbon emission\nmetrics in composite sustainability and efficiency measures.\nNote: Justification of Coverage as a Quality Proxy. While 𝑄is a\nwidely used structural metric in automated"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p4_c2",
+   "page": 4,
+   "text": "energy, and carbon emission\nmetrics in composite sustainability and efficiency measures.\nNote: Justification of Coverage as a Quality Proxy. While 𝑄is a\nwidely used structural metric in automated testing, it does not\ncapture all dimensions of test quality, such as semantic correctness,\nfault detection capability, or oracle strength. Therefore, in this study,\ncoverage is treated as a proxy for structural test adequacy rather\nthan a comprehensive measure of overall test quality. Accordingly,\nall quality-related interpretations and conclusions are scoped to\ncoverage evaluation.\n3.2\nDerived Parameters\nAggregate energy and normalized time measures are derived from\nthe primary measurement parameters and used in subsequent efficiency and trade-off analyses.\n3.2.1\nTotal Energy Consumption.\n𝐸𝑡𝑜𝑡= 𝐸𝑐𝑝𝑢+ 𝐸𝑔𝑝𝑢+ 𝐸𝑟𝑎𝑚\n(2)\nInterpretation. 𝐸𝑡𝑜𝑡represents the complete computational energy footprint of a prompt strategy, aggregated across CPU, GPU,\nand memory usage.\nRelevance to sustainability. Total energy consumption directly\nreflects operational cost, as higher energy usage corresponds to\nincreased computational resource expenditure during test generation. It also reflects environmental impact"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p4_c3",
+   "page": 4,
+   "text": "energy consumption directly\nreflects operational cost, as higher energy usage corresponds to\nincreased computational resource expenditure during test generation. It also reflects environmental impact because computational\nenergy use is directly associated with carbon emissions, making it\na central metric for sustainability evaluation.\n3.2.2\nExecution Time in Hours.\n𝜏ℎ𝑟=\n𝜏\n3600\n(3)\nInterpretation. 𝜏ℎ𝑟expresses execution time in hours, ensuring\nconsistency with energy and carbon accounting units.\nRelevance to sustainability. Longer execution times typically lead\nto increased energy consumption and higher carbon emissions\nduring inference.\n3.2.3\nToken Throughput.\nTokRate = 𝑇\n𝜏ℎ𝑟\n(4)\nInterpretation. Token throughput measures tokens generated per\nhour.\nRelevance to sustainability. Higher throughput indicates more\nefficient use of compute resources.\n3.3\nCost per 1K Tokens\nPer-1K token metrics are computed to normalize execution cost\nby output volume, capturing time, carbon emissions, and energy\nconsumption relative to the amount of generated output. These metrics enable fair comparison across prompt strategies with differing\ntoken lengths.\n3.3.1\nTime per 1K Tokens.\nSecPer1KTok = 1000 ·"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p4_c4",
+   "page": 4,
+   "text": "consumption relative to the amount of generated output. These metrics enable fair comparison across prompt strategies with differing\ntoken lengths.\n3.3.1\nTime per 1K Tokens.\nSecPer1KTok = 1000 · 𝜏\n𝑇\n(5)\nInterpretation. This metric represents the average execution time\nrequired to generate 1,000 tokens. Lower values indicate faster\ntoken generation and higher inference efficiency.\nRelevance to sustainability. Reduced execution time directly contributes to lower energy consumption and resource utilization, particularly in repeated or large-scale testing workflows.\n3.3.2\nCarbon per 1K Tokens.\n𝐶𝑂2Per1KTok = 1000 · 𝐶𝑂2\n𝑇\n(6)\nInterpretation. This metric quantifies the amount of carbon emissions associated with producing 1,000 tokens during model inference.\nRelevance to sustainability. This measure enables direct comparison of the carbon efficiency of different prompt strategies by\nnormalizing emissions to output volume, independent of total generation scale.\n3.3.3\nEnergy per 1K Tokens.\nEPer1KTok = 1000 · 𝐸𝑡𝑜𝑡\n𝑇\n(7)\nInterpretation. This metric captures the total computational energy consumed, across CPU, GPU, and RAM, to generate 1,000\ntokens.\nRelevance to sustainability. Lower energy"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p4_c5",
+   "page": 4,
+   "text": "= 1000 · 𝐸𝑡𝑜𝑡\n𝑇\n(7)\nInterpretation. This metric captures the total computational energy consumed, across CPU, GPU, and RAM, to generate 1,000\ntokens.\nRelevance to sustainability. Lower energy per 1K tokens indicates more energy-efficient inference behavior, which is critical for\nsustainable deployment of language model driven testing pipelines.\nOverall interpretation. Together, these per-1K token metrics provide a scale-independent view of execution efficiency, enabling\nsystematic comparison of prompt strategies in terms of time, energy, and carbon cost per unit output.\n4"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p5_c1",
+   "page": 5,
+   "text": "3.4\nCoverage Quality Efficiency Metrics\ncoverage Quality-normalized efficiency metrics are defined to assess how effectively computational and environmental resources\ntranslate into test coverage, relating achieved coverage to token\nusage, energy consumption, and carbon emissions.\n3.4.1\nCoverage Quality per 1K Tokens.\nQPer1KTok = 1000 · 𝑄\n𝑇\n(8)\nInterpretation. This metric represents the amount of test coverage\nachieved for every 1,000 generated tokens, capturing how efficiently\ngenerated output contributes to testing coverage quality.\nRelevance to sustainability. Higher values indicate prompt strategies that achieve greater coverage with fewer tokens, reducing\nunnecessary computation and associated energy and carbon costs.\n3.4.2\nCoverage Quality per kWh.\nQPerkWh = 𝑄\n𝐸𝑡𝑜𝑡\n(9)\nInterpretation. This metric quantifies the amount of test coverage\nobtained per unit of total energy consumed during inference.\nRelevance to sustainability. It directly reflects energy efficiency, favoring prompt strategies that maximize testing effectiveness while\nminimizing energy usage across CPU, GPU, and memory resources.\n3.4.3\nCoverage Quality per kg CO2.\nQPer𝐶𝑂2 =\n𝑄\n𝐶𝑂2\n(10)\nInterpretation. This metric"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p5_c2",
+   "page": 5,
+   "text": "strategies that maximize testing effectiveness while\nminimizing energy usage across CPU, GPU, and memory resources.\n3.4.3\nCoverage Quality per kg CO2.\nQPer𝐶𝑂2 =\n𝑄\n𝐶𝑂2\n(10)\nInterpretation. This metric measures how much test coverage is\nachieved per kilogram of carbon emissions produced during model\ninference.\nRelevance to sustainability. This metric, by normalizing coverage\nquality against carbon emissions, highlights prompt strategies that\ndeliver higher testing benefits with lower environmental impact.\nOverall interpretation. Collectively, these coverage quality efficiency metrics capture how effectively prompt strategies convert\ncomputational and environmental resources into testing value, enabling principled comparison of sustainability–coverage quality\ntrade-offs across models and prompts.\n3.5\nSustainability–Coverage Quality Trade-off\nScore\nA composite score is defined to jointly capture testing coverage\nquality and sustainability dimensions by integrating test coverage,\nenergy consumption, carbon emissions, and execution time into a\nsingle metric. The formulation is motivated by the need to evaluate how effectively testing outcomes are achieved relative to the\ncomputational"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p5_c3",
+   "page": 5,
+   "text": "consumption, carbon emissions, and execution time into a\nsingle metric. The formulation is motivated by the need to evaluate how effectively testing outcomes are achieved relative to the\ncomputational and environmental cost incurred during inference.\nBy placing coverage (𝑄) in the numerator and cost-related factors\nin the denominator, the score reflects the efficiency with which\ntesting outcomes are obtained per unit of resource usage.\nThis metric enables principled comparison of prompt strategies\nunder different sustainability preferences by combining coverage\nquality, energy, emissions, and runtime into a single formulation,\nwithout relying on isolated efficiency measures.\nSQScore = 𝛼·\n𝑄\n𝐶𝑂2 · 𝐸𝑡𝑜𝑡· 𝜏ℎ𝑟\n(11)\nThe multiplicative combination of 𝐶𝑂2, 𝐸𝑡𝑜𝑡, and 𝜏ℎ𝑟is used to\ncapture the joint effect of environmental impact and computational\ncost, ensuring that increases in any one factor proportionally reduce\nthe overall score. This design emphasizes balanced optimization\nrather than improvement along a single dimension. The weighting\nfactor 𝛼controls the relative emphasis between coverage quality\nand sustainability objectives and is evaluated under three prioritization settings: 𝛼="
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p5_c4",
+   "page": 5,
+   "text": "along a single dimension. The weighting\nfactor 𝛼controls the relative emphasis between coverage quality\nand sustainability objectives and is evaluated under three prioritization settings: 𝛼= 0.5 (eco-first prioritization), 𝛼= 1.0 (balanced\nprioritization), and 𝛼= 2.0 (coverage quality-first prioritization).\nThese settings enable a simple sensitivity analysis by varying the\nrelative importance of coverage versus sustainability cost, allowing\ncomparison of prompt strategies under different practical priorities.\nInterpretation. The Sustainability–Coverage Quality Trade-off\nScore increases when higher test coverage is achieved with lower\nenergy consumption, reduced carbon emissions, and shorter execution time, reflecting more efficient use of computational resources.\nRelevance to sustainability. A single formulation combining coverage quality, energy, emissions, and runtime enables principled\ncomparison of prompt strategies under different sustainability preferences without relying on isolated efficiency measures. It also\nprovides a normalized basis for comparing trade-offs across models\nand prompt strategies with differing execution characteristics.\n4\nExperimental Setup\nThis section"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p5_c5",
+   "page": 5,
+   "text": "efficiency measures. It also\nprovides a normalized basis for comparing trade-offs across models\nand prompt strategies with differing execution characteristics.\n4\nExperimental Setup\nThis section describes the experimental environment, model configurations, prompt strategy execution, and measurement pipeline\nused to ensure fair and reproducible evaluation across all prompt\nstrategies and language models 3, with the fixed generation and\nruntime parameters summarized in Table 1.\n4.1\nModels and Prompt Strategies\nThe experiments evaluate three open-source SLMs—\n(i) deepseek-coder-7b-instruct-v1.5, (ii) Meta-Llama-\n-3-8B-Instruct, and (iii) Mistral-7B-Instruct-v0.3 across\nseven prompt strategies. Each model is executed under identical\ngeneration parameters to ensure fairness and isolate the impact of\nprompt strategy selection. The prompt strategies include Zero-shot,\nFew-shot, Chain-of-Thought, Least-to-Most, Program-of-Thought,\nSelf-Consistency, and ReAct. For each model–strategy combination,\nonly the prompt formulation and minimal strategy-specific logic\nare modified, while all other parameters remain fixed.\n4.2\nExecution Environment and Tooling\nAll experiments are conducted on Google"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p5_c6",
+   "page": 5,
+   "text": "only the prompt formulation and minimal strategy-specific logic\nare modified, while all other parameters remain fixed.\n4.2\nExecution Environment and Tooling\nAll experiments are conducted on Google Colab using an NVIDIA\nA100 GPU with approximately 80 GB of GPU memory. The experimental environment employs the transformers and accelerate\nlibraries for model loading and inference, bitsandbytes for low-bit\nquantization, tqdm for batch-level progress tracking, and CodeCar-\n-bon for energy and emissions monitoring. All models are loaded\n3All experimental code, logs, coverage reports, and derived results are available at\nhttps://github.com/Kumari-Pragati/Sustanability_SLMs_Study.\n5"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p6_c1",
+   "page": 6,
+   "text": "Table 1: Generation and Run Parameters\nParameter\nValue\nTemperature\n0.2\nMax new tokens\n1024\nBatch size\n10 executions per batch\nModel quantization\n4-bit (bitsandbytes)\nTop-𝑝\n0.9\nTracking tool\nCodeCarbon\nToken counting\nHugging Face tokenizer\nusing 4-bit quantization with NF4 configuration to reflect resourceconstrained inference settings. Inference is executed using the Hugging Face generate API under a fixed configuration across all runs.\n4.3\nGeneration Configuration\nEach model invocation uses identical generation parameters. Sampling is enabled with a temperature of 0.2 and nucleus sampling\nwith top-𝑝set to 0.9. The maximum number of generated tokens\nis capped at 1024 per invocation. Tokenization parallelism is disabled to avoid non-deterministic runtime behavior. Inference is\nexecuted in batches, where each batch consists of 10 functional test\ngeneration executions. All executions within a batch share a single CodeCarbon monitoring session to capture cumulative energy,\nemissions, and runtime statistics.\n4.4\nEnergy, Emissions, and Token Tracking\nEnergy consumption and carbon emissions are tracked using Code-\nCarbon at the batch level. For each batch execution, CodeCarbon\nrecords"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p6_c2",
+   "page": 6,
+   "text": "runtime statistics.\n4.4\nEnergy, Emissions, and Token Tracking\nEnergy consumption and carbon emissions are tracked using Code-\nCarbon at the batch level. For each batch execution, CodeCarbon\nrecords CPU, GPU, and RAM energy consumption (in kWh), total\ncarbon emissions (in kg CO2 equivalent), and execution duration\n(in sec). Energy values are later aggregated using summation to\ncompute total energy consumption per model–prompt strategy\ncombination. Token counts are recorded after each model completion by explicitly tracking input tokens, output tokens, and total\ntokens. These token statistics are logged independently and later\nmerged with energy and emissions data for metric computation.\n4.5\nRun Structure and Data Consolidation\nEach of the three models is evaluated under seven prompt strategies using a separate execution pipeline, yielding a total of 21\nCodeCarbon CSV logs. For each model strategy pair, the corresponding CSV file contains 98 batch-level executions, providing\nsufficient granularity for subsequent summation and normalization\nof sustainability metrics.\nAll 21 CSV logs are merged into a unified dataset containing\nexecution time, energy consumption across CPU, GPU, and"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p6_c3",
+   "page": 6,
+   "text": "granularity for subsequent summation and normalization\nof sustainability metrics.\nAll 21 CSV logs are merged into a unified dataset containing\nexecution time, energy consumption across CPU, GPU, and RAM,\ncarbon emissions, and token statistics. Coverage is computed separately using coverage.py on the generated test suites and normalized to the range [0, 1] before being combined with sustainability\nmetrics as described in Section 3.\nThis consolidated dataset serves as the basis for computing costnormalized metrics, coverage quality efficiency measures, and the\nsustainability–coverage quality trade-off score.\n5\nResults\nThis section presents an empirical evaluation of the sustainability\nand efficiency behavior of different prompt strategies applied to\nsmall language models for automated test generation. The results\nare organized to mirror the structure of the framework (Section 3),\nenabling direct alignment between measured parameters, derived\nmetrics, and observed outcomes.\nWe first analyze execution-level behavior, including token usage,\nruntime, energy consumption, carbon emissions, and normalized\ntest coverage. These primary observations establish the baseline\nupon which"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p6_c4",
+   "page": 6,
+   "text": "first analyze execution-level behavior, including token usage,\nruntime, energy consumption, carbon emissions, and normalized\ntest coverage. These primary observations establish the baseline\nupon which efficiency-oriented and trade-off analyses are later\nconstructed. Subsequent subsections then examine token efficiency,\ncoverage quality-normalized efficiency, and sustainability–coverage\nquality trade-offs in a progressive manner.\n5.1\nExecution Time, Energy Consumption, and\nCoverage Characteristics\nThis subsection analyzes the execution-level behavior of different\nprompt strategies based on execution time (𝜏ℎ𝑟, Eq. (3)), total energy\nconsumption (𝐸𝑡𝑜𝑡, Eq. (2)), and normalized test coverage (𝑄, Eq. (1)).\nThese metrics are derived from the primary measurements defined\nin the framework and characterize the baseline sustainability and\ncoverage test quality of automated test generation prior to tokennormalized analysis.\nObservations. As shown in Fig. 2a, prompt strategies exhibit\nsubstantial variation in execution time across all evaluated models. Lightweight strategies such as Zeroshot and Fewshot consistently achieve the shortest execution times, completing within\n6.69–10.19 h across"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p6_c5",
+   "page": 6,
+   "text": "variation in execution time across all evaluated models. Lightweight strategies such as Zeroshot and Fewshot consistently achieve the shortest execution times, completing within\n6.69–10.19 h across the three SLMs. Moderately structured strategies, including LtM, PoT, and ReAct, incur slightly higher execution\ntimes, generally ranging between 7.28 and 11.71 h. Standard reasoning via CoT remains in a similar band (7.85–10.29 h), whereas\nthe reasoning-intensive SC_CoT strategy substantially increases\nruntime for all models, reaching 23.65–27.38 h.\nTotal energy consumption follows a similar pattern, as illustrated\nin Fig. 2b. Zeroshot, Fewshot, LtM, and PoT consistently remain\nbelow 1.24 kWh across models, while CoT is slightly higher but still\nmoderate (0.95–1.25 kWh). ReAct incurs a further increase (0.99–\n1.42 kWh). In contrast, SC_CoT produces the highest energy demand\nfor all SLMs, ranging from 2.88 to 3.34 kWh. These results indicate\nthat increasing reasoning complexity most notably through SC_CoT\nincurs a clear energy overhead that is consistent across models.\nIn contrast, normalized test coverage varies within a comparatively narrower range across prompt strategies, as shown"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p6_c6",
+   "page": 6,
+   "text": "through SC_CoT\nincurs a clear energy overhead that is consistent across models.\nIn contrast, normalized test coverage varies within a comparatively narrower range across prompt strategies, as shown in Fig. 2c.\nZeroshot yields the lowest coverage values (𝑄= 0.81–0.88), while\nFewshot achieves the highest overall coverage (𝑄= 0.92–0.98). CoT\nand ReAct remain competitive (𝑄= 0.87–0.97 and 𝑄= 0.91–0.98,\nrespectively). LtM and PoT provide moderate coverage (𝑄= 0.80–\n0.92 and 𝑄= 0.82–0.96), while SC_CoT does not consistently improve coverage despite its high cost, ranging from 𝑄= 0.75 to 0.96\ndepending on the model.\nThese results indicate that although structured prompt strategies\ncan marginally improve coverage, the gains are not proportional\nto the substantial increases in execution time and energy demand\nobserved for computationally intensive strategies. This suggests\n6"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p7_c1",
+   "page": 7,
+   "text": "diminishing returns in coverage when increasing reasoning complexity at the execution level.\nOverall, these results establish execution time and energy consumption as the primary differentiators among prompt strategies\nat this stage, while coverage remains relatively robust across strategies. This motivates the subsequent analysis of token-normalized\nefficiency and coverage quality-aware sustainability trade-offs.\n5.2\nToken-Normalized Efficiency Metrics\nThis subsection evaluates execution efficiency by normalizing computational cost with respect to generated output tokens. Using\nthe token-normalized metrics namely token throughput (TokRate,\nEq. (4)), time per 1,000 tokens (SecPer1KTok, Eq. (5)), carbon emissions per 1,000 tokens (CO2Per1KTok, Eq. (6)), and energy per 1,000\ntokens (EPer1KTok, Eq. (7)), we analyze how different prompt strategies convert computation time, energy, and carbon emissions into\nusable test artifacts, with observations verified across multiple\nSLMs.\nObservations. As shown in Fig. 3, token throughput (TokRate)\nvaries substantially across prompt strategies, with consistent trends\nobserved across all evaluated models. Zeroshot prompting consistently yields"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p7_c2",
+   "page": 7,
+   "text": "As shown in Fig. 3, token throughput (TokRate)\nvaries substantially across prompt strategies, with consistent trends\nobserved across all evaluated models. Zeroshot prompting consistently yields lower throughput, while lightweight and moderately\nstructured strategies such as Fewshot, LtM, and PoT achieve higher\ntoken generation rates. For example, under deepseek-coder-7b,\nthroughput increases from 75,299.25 tokens/hour for Zeroshot\nto 121,733.04, 116,104.42, and 110,801.95 tokens/hour for Fewshot,\nLtM, and PoT, respectively, while reasoning-intensive strategies\nsuch as SC_CoT and ReAct reduce throughput. The same promptlevel ordering is reflected for Meta-Llama-3-8B-Instruct and\nMistral-7B-Instruct-v0.3. These trends indicate that deeper\nreasoning chains reduce effective token generation speed despite\nincreased computational effort.\nThe time cost per 1,000 tokens (SecPer1KTok, Fig. 4a) further reinforces prompt-driven differences in execution efficiency. Across\nall models, Fewshot and LtM consistently exhibit the lowest latency, while PoT and CoT incur moderate time costs. In contrast,\nSC_CoT, ReAct, and especially Zeroshot introduce higher latency.\nFor instance, under"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p7_c3",
+   "page": 7,
+   "text": "Fewshot and LtM consistently exhibit the lowest latency, while PoT and CoT incur moderate time costs. In contrast,\nSC_CoT, ReAct, and especially Zeroshot introduce higher latency.\nFor instance, under deepseek-coder-7b, latency decreases from\n47.81 s for Zeroshot to 29.57 s for Fewshot, while SC_CoT increases\nlatency to 34.17 s. Similar prompt-level patterns are observed for\nMeta-Llama-3-8B-Instruct and Mistral-7B-Instruct-v0.3,\nconfirming that reasoning depth and prompt structure directly\ninfluence token-level latency independent of the underlying model.\nCarbon emissions per 1,000 tokens (CO2Per1KTok, Fig. 4b) show\nclear differences across prompt strategies, with consistent relative\nbehavior across models. Lightweight strategies such as Fewshot and\nLtM consistently incur lower emissions, whereas ReAct, SC_CoT,\nand Zeroshot exhibit higher carbon costs. For example, under\ndeepseek-coder-7b, emissions decrease from 0.00055 kg for Zero-\n-shot to 0.00035 kg for Fewshot, while SC_CoT increases emissions\nto 0.00040 kg. Comparable prompt-level differences are observed for\nMeta-Llama-3-8B-Instruct and Mistral-7B-Instruct-v0.3,\ndemonstrating that prompt strategy selection materially affects"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p7_c4",
+   "page": 7,
+   "text": "emissions\nto 0.00040 kg. Comparable prompt-level differences are observed for\nMeta-Llama-3-8B-Instruct and Mistral-7B-Instruct-v0.3,\ndemonstrating that prompt strategy selection materially affects\ntoken-level carbon cost across models.\nEnergy per 1,000 tokens (EPer1KTok, Fig. 4c) follows a similar prompt-driven pattern. Across all evaluated models, Fewshot\nand LtM maintain the lowest energy consumption, while PoT and\nCoT incur moderate costs. In contrast, SC_CoT and ReAct consistently occupy the higher end of the energy spectrum. For instance,\nunder Meta-Llama-3-8B-Instruct, energy usage decreases from\n0.0021 kWh for Zeroshot to approximately 0.0012–0.0013 kWh for\nlightweight strategies, while SC_CoT increases energy consumption\nto 0.0014 kWh. The same ordering of prompt strategies is observed\nfor deepseek-coder-7b and Mistral-7B-Instruct-v0.3.\nOverall, token-normalized efficiency metrics consistently show\nthat structured but lightweight prompt strategies deliver higher output efficiency with lower time, energy, and carbon cost per unit of\ngenerated content across all evaluated models, as reflected in Figs. 3–\n4. In contrast, reasoning-intensive strategies such as SC_CoT and"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p7_c5",
+   "page": 7,
+   "text": "with lower time, energy, and carbon cost per unit of\ngenerated content across all evaluated models, as reflected in Figs. 3–\n4. In contrast, reasoning-intensive strategies such as SC_CoT and\nReAct, as well as unstructured Zeroshot prompting, incur higher\nsustainability costs without proportional gains in token-level efficiency. These consolidated observations provide the analytical\ngrounding for the subsequent analysis of how such efficiency differences translate into coverage testing quality and sustainability–\ncoverage quality trade-offs.\n5.3\nCoverage Quality Efficiency Metrics\nThis subsection analyzes how effectively different prompt strategies\ntranslate computational and environmental resources into coverage\ntesting quality. Quality is measured using normalized test coverage\n(𝑄) and evaluated through three quality-efficiency metrics: coverage\nquality per 1,000 tokens (QPer1KTok, Eq. (8)), coverage quality per\nkilowatt-hour (QPerkWh, Eq. (9)), and coverage quality per kilogram\nof CO2 (QPerCO2, Eq. (10)). Together, these metrics assess whether\nincreased computational cost yields proportionate improvements\nin testing effectiveness.\nCoverage Quality per 1,000 tokens (QPer1KTok,"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p7_c6",
+   "page": 7,
+   "text": "CO2 (QPerCO2, Eq. (10)). Together, these metrics assess whether\nincreased computational cost yields proportionate improvements\nin testing effectiveness.\nCoverage Quality per 1,000 tokens (QPer1KTok, Fig 5a) reports\ncoverage efficiency normalized by token usage. Across all evaluated models, lightweight and moderately structured strategies\nachieve higher quality per 1,000 tokens than reasoning-intensive\napproaches. For Meta-Llama-3-8B-Instruct, Zeroshot, Fewshot,\nand CoT attain comparable peak values around 0.0015, whereas\nSC_CoT drops sharply to approximately 0.0004. A similar reduction\nunder SC_CoT is observed for deepseek-coder-7b (0.0004) and\nMistral-7B-Instruct-v0.3 (0.0003), indicating that increased token volume from self-consistency does not translate into proportional coverage gains.\nCoverage Quality per kilowatt-hour (QPerkWh, Fig. 5b) reports\nenergy-normalized coverage efficiency. Energy-normalized coverage quality further highlights sustainability differences among\nprompt strategies. Fewshot achieves the highest coverage quality\nper unit energy for deepseek-coder-7b (1.12𝑄/kWh) and Meta-\n-Llama-3-8B-Instruct (1.21𝑄/kWh), while LtM and PoT also remain energy efficient"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p7_c7",
+   "page": 7,
+   "text": "strategies. Fewshot achieves the highest coverage quality\nper unit energy for deepseek-coder-7b (1.12𝑄/kWh) and Meta-\n-Llama-3-8B-Instruct (1.21𝑄/kWh), while LtM and PoT also remain energy efficient across models. In contrast, SC_CoT consistently yields the lowest energy-normalized coverage quality, with\nvalues around 0.33𝑄/kWh for deepseek-coder-7b and Meta-\n-Llama-3-8B-Instruct and 0.22𝑄/kWh for Mistral-7B-Inst-\n-ruct-v0.3, reflecting poor energy efficiency relative to coverage\ngains.\nCoverage Quality per kilogram of CO2 (QPerCO2, Fig. 5c) reports\ncarbon-normalized coverage efficiency. Carbon-normalized coverage quality shows strong separation between prompt strategies.\n7"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p8_c1",
+   "page": 8,
+   "text": "(a) 𝜏ℎ𝑟\n(b) 𝐸𝑡𝑜𝑡\n(c) 𝑄\nFigure 2: Execution time, energy consumption, and normalized coverage characteristics observed across different prompt\nstrategies.\nFigure 3: TokRate (TokenThroughput.)\nLightweight strategies such as Fewshot, LtM, and Zero-\n-shot achieve high coverage per kilogram of emitted CO2, exceeding 3.0𝑄/kg for deepseek-coder-7b and reaching values close\nto 5.0𝑄/kg for Mistral-7B-Instruct-v0.3. While SC_CoT yields\nthe lowest carbon-normalized coverage quality for deepseek-\n-coder-7b (0.95𝑄/kg), it remains substantially less efficient than\nlightweight strategies for Meta-Llama-3-8B-Instruct and Mis-\n-tral-7B-Instruct-v0.3 as well, indicating that its increased\nemissions are not offset by commensurate coverage improvements.\nOverall, coverage quality efficiency metrics consistently demonstrate that structured yet lightweight prompt strategies provide\na superior sustainability–coverage quality trade-off. In contrast,\nreasoning-intensive strategies such as SC_CoT substantially increase\ntoken usage, energy consumption, and carbon emissions without\ndelivering proportional gains in coverage testing quality, underscoring the importance of prompt design for sustainable automated"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p8_c2",
+   "page": 8,
+   "text": "increase\ntoken usage, energy consumption, and carbon emissions without\ndelivering proportional gains in coverage testing quality, underscoring the importance of prompt design for sustainable automated\nsoftware testing.\n5.4\nSustainability–Coverage Quality Trade-off\nAnalysis\nThis subsection evaluates the sustainability–coverage quality tradeoff using the composite SQScore defined in Eq. (11). Results are\nreported for three prioritization regimes—eco-first (𝛼= 0.5), balanced (𝛼= 1.0), and quality-first (𝛼= 2.0)—to analyze how different\nprompt strategies behave under varying sustainability preferences.\nObservations. The results for deepseek-coder-7b-instruct-\n-v1.5 (Fig. 6a) show that Fewshot consistently achieves the highest\nSQScore across all settings (0.52 at 𝛼= 0.5, 0.51 at 𝛼= 1.0, and 0.50\nat 𝛼= 2.0). Zeroshot and LtM form the next tier, with Zeroshot\ndecreasing from 0.46 to 0.38 as 𝛼increases and LtM decreasing from\n0.48 to 0.42. In contrast, SC_CoT remains the lowest (0.01 for all\n𝛼), indicating that its increased execution overhead dominates any\nmarginal quality benefit under the composite score.\nThe results for Meta-Llama-3-8B-Instruct (Fig. 6b) show that\nFewshot yields the"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p8_c3",
+   "page": 8,
+   "text": "𝛼), indicating that its increased execution overhead dominates any\nmarginal quality benefit under the composite score.\nThe results for Meta-Llama-3-8B-Instruct (Fig. 6b) show that\nFewshot yields the strongest trade-off, with a slight decrease from\n0.48 at 𝛼= 0.5 to 0.47 at 𝛼= 1.0 and 0.47 at 𝛼= 2.0. PoT is consistently the second-best option (from 0.30 at 𝛼= 0.5 to 0.28 at\n𝛼= 2.0), while CoT and LtM cluster in a similar range (approximately 0.29 down to 0.26). As in the other models, SC_CoT produces\nthe lowest SQScore (0.04, 0.03, and 0.03), reflecting an unfavorable\nsustainability–coverage quality balance.\nThe results for Mistral-7B-Instruct-v0.3 (Fig. 6c) show that\nLtM achieves the highest SQScore under all settings, decreasing from\n0.50 (eco-first) to 0.36 (quality-first). Zeroshot ranks second and\nshows a clearer decline with increasing 𝛼(0.42 →0.33). Other\nstrategies remain comparatively lower (e.g., PoT: 0.26 →0.19;\nFewshot: 0.17 →0.15), while SC_CoT again yields the minimum\nscores (0.02, 0.02, and 0.01).\nOverall, the SQScore analysis (Eq. (11)) shows that the best sustainability coverage quality trade-off is typically achieved by lightweight yet structured prompting, with"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p8_c4",
+   "page": 8,
+   "text": "(0.02, 0.02, and 0.01).\nOverall, the SQScore analysis (Eq. (11)) shows that the best sustainability coverage quality trade-off is typically achieved by lightweight yet structured prompting, with Fewshot dominating for\ndeepseek-cod- er-7b-instruct-v1.5 and Meta-Llama-3-8B-\n-Instruct, and LtM dominating for Mistral-7B-Instruct-v0.3.\nAcross all three models and prioritization settings, SC_CoT consistently ranks last, indicating that its added computational and\nenvironmental cost is not compensated by commensurate quality\ngains within the composite trade-off formulation.\n6\nDiscussion\nThe experimental results show that prompt strategies can induce\nmarkedly different computational and environmental behaviors for\nthe same testing task, even when the model and dataset remain fixed.\nThis indicates that prompt formulation itself acts as a first-order\nfactor in shaping execution dynamics and sustainability characteristics. From an interpretive perspective, these differences arise from\nhow reasoning structure influences model behavior. Lightweight\nand moderately structured prompts tend to encourage more direct\nsolution paths, resulting in lower execution overhead. However,\ndeeper reasoning"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p8_c5",
+   "page": 8,
+   "text": "structure influences model behavior. Lightweight\nand moderately structured prompts tend to encourage more direct\nsolution paths, resulting in lower execution overhead. However,\ndeeper reasoning formulations introduce additional generation and\n8"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p9_c1",
+   "page": 9,
+   "text": "(a) SecPer1KTok\n(b) 𝐶𝑂2Per1KTok\n(c) EPer1KTok\nFigure 4: Normalized sustainability metrics per 1K generated tokens: (a) execution time in seconds, (b) carbon emissions, and\n(c) energy consumption.\n(a) QPer1KTok\n(b) QPerkWh\n(c) QPer𝐶𝑂2\nFigure 5: coverage quality-efficiency metrics across prompt strategies: (a) normalized coverage per 1K tokens, (b) coverage per\nkWh, and (c) coverage per 𝐶𝑂2 emissions.\n(a) deepseek-coder-7b-instruct-v1.5\n(b) Meta-Llama-3-8B-Instruct\n(c) Mistral-7B-Instruct-v0.3\nFigure 6: SQScore comparison across small language models under different prompt strategies: (a) DeepSeek-Coder-7B, (b)\nMeta-Llama-3-8B, and (c) Mistral-7B.\nverification steps that amplify runtime, energy usage, and emissions.\nThe results summarized in Table 2 indicate that these increased\ncosts do not consistently translate into proportional improvements\nin coverage testing quality. Strategies such as PoT and ReAct illustrate this trade-off, where structured reasoning can enhance\ninterpretability and control but at the expense of reduced efficiency\nunder sustainability-aware evaluation. Conversely, SC_CoT demonstrates that increasing reasoning depth beyond a certain point leads\nto diminishing"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p9_c2",
+   "page": 9,
+   "text": "and control but at the expense of reduced efficiency\nunder sustainability-aware evaluation. Conversely, SC_CoT demonstrates that increasing reasoning depth beyond a certain point leads\nto diminishing returns, with environmental and execution costs\ndominating overall outcomes. The consistency of these patterns\nacross models suggests that sustainability-sensitive behavior is\ndriven more by prompt-induced reasoning characteristics than by\narchitectural differences alone. This indeed implies that prompt\nengineering has the potential to emerge as a practical mechanism\nfor controlling the environmental footprint of automated software\ntesting workflows.\n7\nThreats to Validity\nIt is important to highlight some potential threats to the validity of\nthe results presented in the previous sections.\n9"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p10_c1",
+   "page": 10,
+   "text": "Table 2: Overall sustainability and coverage quality summary\nacross prompt strategies and models.\nModel\nPrompt\n𝑄\n𝐸1K\n𝐶1K\nSQScore𝛼=1.0\nMeta-Llama-3-8B-Instruct\nZeroshot\n0.81\n0.0021\n0.00073\n0.20\nFewshot\n0.98\n0.0012\n0.00057\n0.48\nCoT\n0.94\n0.0015\n0.00072\n0.28\nLtM\n0.92\n0.0013\n0.00062\n0.28\nPoT\n0.96\n0.0014\n0.00049\n0.30\nSC_CoT\n0.94\n0.0014\n0.00019\n0.03\nReAct\n0.98\n0.0014\n0.00065\n0.26\nDeepSeek-Coder-7B-Instruct\nZeroshot\n0.88\n0.0016\n0.00055\n0.43\nFewshot\n0.97\n0.0010\n0.00035\n0.51\nCoT\n0.97\n0.0013\n0.00046\n0.32\nLtM\n0.92\n0.0010\n0.00037\n0.46\nPoT\n0.94\n0.0011\n0.00051\n0.33\nSC_CoT\n0.98\n0.0012\n0.00040\n0.01\nReAct\n0.98\n0.0012\n0.00045\n0.27\nMistral-7B-Instruct\nZeroshot\n0.85\n0.0019\n0.00027\n0.39\nFewshot\n0.92\n0.0012\n0.00058\n0.17\nCoT\n0.87\n0.0015\n0.00053\n0.15\nLtM\n0.80\n0.0013\n0.00018\n0.45\nPoT\n0.82\n0.0012\n0.00043\n0.24\nSC_CoT\n0.75\n0.0013\n0.00018\n0.02\nReAct\n0.91\n0.0015\n0.00068\n0.08\nInternal Validity: Although the experimental pipeline was kept\nconstant across all prompt strategies and models, uncontrolled\nsystem-level factors such as background processes, model loading variability, caching effects, and runtime scheduling may have\ninfluenced execution time, energy consumption, and token measurements. All experiments"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p10_c2",
+   "page": 10,
+   "text": "factors such as background processes, model loading variability, caching effects, and runtime scheduling may have\ninfluenced execution time, energy consumption, and token measurements. All experiments were conducted with the system continuously connected to a power source to mitigate battery-related\nfluctuations; however, minor variations in power draw or thermal\nbehavior may still introduce small measurement biases. Additionally, stochasticity in model generation may introduce variability\nacross runs despite controlled configurations.\nExternal Validity: The generalizability of the results is limited\nby the use of a single benchmark dataset (MBPP), a fixed hardware configuration, and assumed electricity carbon intensity values. While MBPP supports controlled evaluation of automated test\ngeneration, sustainability and efficiency trends may differ for larger\nsoftware systems, alternative datasets, programming languages, or\nreal-world industrial environments. Results may also vary across\nhardware platforms, geographic regions, or execution settings, particularly where energy infrastructure and carbon intensity differ.\nConstruct Validity: Energy consumption and carbon emissions\nwere"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p10_c3",
+   "page": 10,
+   "text": "hardware platforms, geographic regions, or execution settings, particularly where energy infrastructure and carbon intensity differ.\nConstruct Validity: Energy consumption and carbon emissions\nwere estimated using CodeCarbon, which relies on standardized\ncarbon intensity factors rather than direct power-meter readings.\nConsequently, reported emission values represent approximations.\nToken usage was aggregated from input and output tokens during\nbatch execution and serves as a proxy for inference cost, but does\nnot capture all low-level hardware or runtime optimizations. Test\nquality was measured using code coverage via coverage.py, which\nreflects structural test adequacy but does not fully capture semantic\ncorrectness, fault-detection effectiveness, or test oracle strength.\nTherefore, quality-related conclusions in this study are limited to\ncoverage evaluation.\nStatistical Conclusion Validity: Experiments were conducted over\na finite set of MBPP tasks and aggregated at the batch level for\neach model–prompt combination. As a result, stochastic variation\nin model inference and system execution may affect individual\nmeasurements. Minor differences in sustainability and efficiency"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p10_c4",
+   "page": 10,
+   "text": "for\neach model–prompt combination. As a result, stochastic variation\nin model inference and system execution may affect individual\nmeasurements. Minor differences in sustainability and efficiency\nmetrics may not reach statistical significance, as formal statistical\ntests and confidence intervals were not explicitly evaluated, and\nobserved correlations should therefore be interpreted with caution.\n8\nConclusion and Future Work\nThis work presented a systematic sustainability–coverage quality\nevaluation of prompt engineering strategies for automated unit test\ngeneration using the MBPP benchmark. The proposed framework\nintegrates execution behavior, environmental impact, and coverage\ntesting quality into a unified assessment, enabling prompt strategies\nto be compared beyond coverage alone.\nThe experimental results reveal strong prompt-dependent sustainability patterns. Lightweight strategies such as Zero-shot and\nFew-shot consistently exhibit lower energy consumption and carbon emissions, while reasoning-intensive approaches, particularly\nSelf-Consistency and Chain-of-Thought, achieve marginally\nhigher coverage at substantially increased computational and environmental cost. These"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p10_c5",
+   "page": 10,
+   "text": "while reasoning-intensive approaches, particularly\nSelf-Consistency and Chain-of-Thought, achieve marginally\nhigher coverage at substantially increased computational and environmental cost. These findings demonstrate that prompt design\nalone can significantly influence sustainability outcomes, largely\nindependent of the underlying model, and that no single prompt\nstrategy optimizes all efficiency and coverage quality dimensions\nsimultaneously.\nFuture work will extend this evaluation to broader software\nbenchmarks, explore additional quality indicators beyond code\ncoverage, and investigate adaptive prompt selection approaches\nthat dynamically balance testing effectiveness with sustainability\nconstraints in practical automated testing pipelines.\nReferences\n[1] Xiang Cheng, Chengyan Pan, Minjun Zhao, Deyang Li, Fangchao Liu, Xinyu\nZhang, Xiao Zhang, and Yong Liu. 2025. Revisiting Chain-of-Thought Prompting:\nZero-shot Can Be Stronger than Few-shot. arXiv preprint arXiv:2506.14641 (2025).\nhttps://arxiv.org/abs/2506.14641\n[2] Shaiful Alam Chowdhury and Abram Hindle. 2016. GreenOracle: Estimating\nSoftware Energy Consumption with Energy Measurement Corpora. In Proceedings of the 13th"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p10_c6",
+   "page": 10,
+   "text": "https://arxiv.org/abs/2506.14641\n[2] Shaiful Alam Chowdhury and Abram Hindle. 2016. GreenOracle: Estimating\nSoftware Energy Consumption with Energy Measurement Corpora. In Proceedings of the 13th International Conference on Mining Software Repositories (MSR).\n49–60. doi:10.1145/2901739.2901763\n[3] Vincenzo De Martino, Mohammad Amin Zadenoori, Xavier Franch, and Alessio\nFerrari. 2026. Green Prompt Engineering: Investigating the Energy Impact of\nPrompt Design in Software Engineering. In Proceedings of the ACM Conference\non Software Engineering. Pre-print.\n[4] Antonio Della Porta, Stefano Lambiase, and Fabio Palomba. 2025. Do Prompt Patterns Affect Code Quality? A First Empirical Assessment of ChatGPT-Generated\nCode. In Proceedings of the 29th International Conference on Evaluation and Assessment in Software Engineering. ACM, Istanbul, Turkiye. doi:10.1145/3756681.\n3756938\n[5] Rafael Durelli, Andre Endo, and Vinicius Durelli. 2025. On the Energy Footprint\nof Using a Small Language Model for Unit Test Generation. Technical Report\n(2025). https://zenodo.org/records/15809327 Available on Zenodo.\n[6] Erik Johannes Husom, Arda Goknil, Lwin Khin Shar, and Sagar Sen. 2024. The\nPrice of"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p10_c7",
+   "page": 10,
+   "text": "for Unit Test Generation. Technical Report\n(2025). https://zenodo.org/records/15809327 Available on Zenodo.\n[6] Erik Johannes Husom, Arda Goknil, Lwin Khin Shar, and Sagar Sen. 2024. The\nPrice of Prompting: Profiling Energy Use in Large Language Models Inference.\narXiv preprint arXiv:2407.16893 (2024). https://arxiv.org/abs/2407.16893 Under\nreview.\n[7] Peng Jiang, Christian Sonne, Wangliang Li, Fengqi You, and Siming You. 2024.\nPreventing the Immense Increase in the Life-Cycle Energy and Carbon Footprints\nof LLM-Powered Intelligent Chatbots. Engineering 40 (2024), 202–210. doi:10.\n1016/j.eng.2024.04.002\n[8] Caroline Lemieux, Jeevana Priya Inala, Shuvendu K. Lahiri, and Saurabh Sen.\n2023. CodaMOSA: Escaping Coverage Plateaus in Test Generation with Pretrained Large Language Models. In Proceedings of the 45th IEEE/ACM International\nConference on Software Engineering (ICSE). doi:10.1109/ICSE48619.2023.00085\n[9] Shuai Lu, Daya Guo, Shuo Ren, Junjie Huang, Alexey Svyatkovskiy, Ambrosio\nBlanco, Colin Clement, Dawn Drain, Daxin Jiang, Duyu Tang, Ge Li, Lidong Zhou,\nLinjun Shou, Long Zhou, Michele Tufano, Ming Gong, Ming Zhou, Nan Duan,\nNeel Sundaresan, Shao Kun Deng, Shengyu Fu, and"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p10_c8",
+   "page": 10,
+   "text": "Blanco, Colin Clement, Dawn Drain, Daxin Jiang, Duyu Tang, Ge Li, Lidong Zhou,\nLinjun Shou, Long Zhou, Michele Tufano, Ming Gong, Ming Zhou, Nan Duan,\nNeel Sundaresan, Shao Kun Deng, Shengyu Fu, and Shujie Liu. 2021. CodeXGLUE:\n10"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p11_c1",
+   "page": 11,
+   "text": "A Machine Learning Benchmark Dataset for Code Understanding and Generation.\narXiv preprint arXiv:2102.04664 (2021). https://arxiv.org/abs/2102.04664\n[10] Dangfeng Pan, Zhensu Sun, Cenyuan Zhang, David Lo, and Xiaoning Du. 2025.\nThe Hidden Cost of Readability: How Code Formatting Silently Consumes Your\nLLM Budget. arXiv preprint arXiv:2508.13666 (2025).\n[11] Ruwei Pan and Hongyu Zhang. 2025. Modularization is Better: Effective Code\nGeneration with Modular Prompting. arXiv preprint arXiv:2503.12483 (2025).\nhttps://arxiv.org/abs/2503.12483\n[12] Patomporn Payoungkhamdee, Pume Tuchinda, Jinheon Baek, Samuel Cahyawijaya, Can Udomcharoenchaikit, Potsawee Manakul, Peerat Limkonchotiwat,\nEkapol Chuangsuwanich, and Sarana Nutanong. 2025. Towards Better Understanding of Program-of-Thought Reasoning in Cross-Lingual and Multilingual\nEnvironments. arXiv preprint arXiv:2502.17956 (2025). https://arxiv.org/abs/\n2502.17956\n[13] Riccardo Rubei, Aicha Moussaid, Claudio Di Sipio, and Davide Di Ruscio. 2025.\nPrompt Engineering and Its Implications on the Energy Consumption of Large\nLanguage Models. In Proceedings of the IEEE/ACM 9th International Workshop on\nGreen and Sustainable Software (GREENS)."
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p11_c2",
+   "page": 11,
+   "text": "2025.\nPrompt Engineering and Its Implications on the Energy Consumption of Large\nLanguage Models. In Proceedings of the IEEE/ACM 9th International Workshop on\nGreen and Sustainable Software (GREENS). 1–6. doi:10.1109/GREENS66463.2025.\n00014\n[14] Asif Hassan Russel, Md Sanaul Haque, Hatef Shamshiri, and Jari Porras. 2024.\nImpact of Incorporating AI Tools on Software Sustainability among Software\nDevelopers. SSRN Electronic Journal (2024). https://ssrn.com/abstract=5519476\nPreprint.\n[15] Max Schaefer, Sarah Nadi, Aryaz Eghbali, and Frank Tip. 2024. An Empirical\nEvaluation of Using Large Language Models for Automated Unit Test Generation.\nIEEE Transactions on Software Engineering (2024). doi:10.1109/TSE.2023.3334955\n[16] Jieke Shi, Zhou Yang, and David Lo. 2025. Efficient and Green Large Language\nModels for Software Engineering: Vision and the Road Ahead. ACM Transactions\non Software Engineering and Methodology (2025). doi:10.1145/3708525\n[17] Yongjian Tang, Doruk Tuncel, Christian Koerner, and Thomas Runkler. 2025.\nThe Few-shot Dilemma: Over-prompting Large Language Models. arXiv preprint\narXiv:2509.13196 (2025). https://arxiv.org/abs/2509.13196\n[18] Roberto Verdecchia, Emilio"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p11_c3",
+   "page": 11,
+   "text": "Koerner, and Thomas Runkler. 2025.\nThe Few-shot Dilemma: Over-prompting Large Language Models. arXiv preprint\narXiv:2509.13196 (2025). https://arxiv.org/abs/2509.13196\n[18] Roberto Verdecchia, Emilio Cruciani, Antonia Bertolino, and Breno Miranda. 2021.\nEnergy-Aware Software Testing. In Proceedings of the IEEE/ACM International\nConference on Software Engineering Workshops. 1–5.\n[19] Roberto Verdecchia, Patricia Lago, Christof Ebert, and Carol De Vries. 2021. Green\nIT and Green Software. IEEE Software 38, 6 (2021), 7–15. doi:10.1109/MS.2021.\n3102254\n[20] Junjie Wang, Yuchao Huang, Chunyang Chen, Zhe Liu, Song Wang, and Qing\nWang. 2024. Software Testing with Large Language Models: Survey, Landscape,\nand Vision. IEEE Transactions on Software Engineering (2024). doi:10.1109/TSE.\n2024.3368208\n[21] Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed H. Chi, Sharan Narang,\nAakanksha Chowdhery, and Denny Zhou. 2023. Self-Consistency Improves Chain\nof Thought Reasoning in Language Models. In Proceedings of the International\nConference on Learning Representations. https://arxiv.org/abs/2203.11171\n[22] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei\nXia, Ed H. Chi,"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p11_c4",
+   "page": 11,
+   "text": "Proceedings of the International\nConference on Learning Representations. https://arxiv.org/abs/2203.11171\n[22] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei\nXia, Ed H. Chi, Quoc V. Le, and Denny Zhou. 2022. Chain-of-Thought Prompting\nElicits Reasoning in Large Language Models. In Advances in Neural Information\nProcessing Systems. https://arxiv.org/abs/2201.11903\n[23] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,\nand Yuan Cao. 2023. ReAct: Synergizing Reasoning and Acting in Language\nModels. In Proceedings of the International Conference on Learning Representations\n(ICLR). https://arxiv.org/abs/2210.03629\n[24] Andy Zaidman. 2024. An Inconvenient Truth in Software Engineering? The\nEnvironmental Impact of Testing Open Source Java Projects. In Proceedings of\nthe 5th ACM/IEEE International Conference on Automation of Software Test (AST).\n1–5. doi:10.1145/3644032.3644461\n[25] Denny Zhou, Nathanael Scharli, Le Hou, Jason Wei, Nathan Scales, Xuezhi Wang,\nDale Schuurmans, Claire Cui, Olivier Bousquet, Quoc Le, and Ed Chi. 2023. Leastto-Most Prompting Enables Complex Reasoning in Large Language Models. In\nProceedings of the"
+  },
+  {
+   "paper_id": "W7150931570",
+   "chunk_id": "W7150931570_p11_c5",
+   "page": 11,
+   "text": "Nathan Scales, Xuezhi Wang,\nDale Schuurmans, Claire Cui, Olivier Bousquet, Quoc Le, and Ed Chi. 2023. Leastto-Most Prompting Enables Complex Reasoning in Large Language Models. In\nProceedings of the International Conference on Learning Representations (ICLR).\nhttps://arxiv.org/abs/2205.10625\n11"
+  }
+ ]
+}

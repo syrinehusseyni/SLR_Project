@@ -1,0 +1,348 @@
+{
+  "topic": "Utilisation des grands modèles de langage pour la détection automatique de vulnérabilités dans le code source",
+  "prompt": "screening.txt",
+  "fingerprint": "f3c314cb2773bdd7",
+  "min_confidence": 0.6,
+  "records": [
+    {
+      "paper_id": "doi-10-1016-j-procs-2025-09-405",
+      "title": "Java Source Code Vulnerability Detection Using Large Language Model",
+      "rule": {
+        "paper_id": "doi-10-1016-j-procs-2025-09-405",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "tt"
+    },
+    {
+      "paper_id": "doi-10-20944-preprints202510-1458-v1",
+      "title": "CQLLM: A Framework for Generating CodeQL Security Vulnerability Detection Code Based on Large Language Model",
+      "rule": {
+        "paper_id": "doi-10-20944-preprints202510-1458-v1",
+        "decision": "uncertain",
+        "reasons": [
+          "Concepts présents : C1 ; absents : C2, C3, C4"
+        ],
+        "concepts_matched": [
+          "C1"
+        ],
+        "decisive": false
+      },
+      "llm_status": "ok",
+      "llm": {
+        "paper_id": "doi-10-20944-preprints202510-1458-v1",
+        "decision": "exclude",
+        "confidence": 0.9,
+        "criteria": [
+          "E3"
+        ],
+        "reasons": [
+          "Article does not describe any interpretability or validation mechanisms for the generated vulnerability alerts"
+        ],
+        "evidence": "experimental results show that CQLLM significantly improves the executability of the generated QL code, with the execution success rate improving from 0.31% to 72.48%, outperforming the original model by a large margin. Meanwhile, CQLLM also enhances the effectiveness of the generated results, achieving a CWE coverage rate of 57.4% in vulnerability detection tasks"
+      },
+      "final": "include",
+      "origin": "human",
+      "escalation": "Désaccord entre la règle (uncertain) et le LLM (exclude)",
+      "human_by": "rahma",
+      "human_why": "ssssss"
+    },
+    {
+      "paper_id": "doi-10-21428-594757db-b85e6625",
+      "title": "Low Level Source Code Vulnerability Detection Using Advanced BERT Language Model",
+      "rule": {
+        "paper_id": "doi-10-21428-594757db-b85e6625",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "qqqq"
+    },
+    {
+      "paper_id": "doi-10-65470-james-v1i03-34",
+      "title": "Hybrid Machine Learning Model for UPI QR Code Fraud Detection and Secure Online Payment Authentication",
+      "rule": {
+        "paper_id": "doi-10-65470-james-v1i03-34",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "gg"
+    },
+    {
+      "paper_id": "doi-10-1109-spw67851-2025-00040",
+      "title": "Code Vulnerability Repair with Large Language Model Using Context-Aware Prompt Tuning",
+      "rule": {
+        "paper_id": "doi-10-1109-spw67851-2025-00040",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "khkhkh"
+    },
+    {
+      "paper_id": "doi-10-5220-0012060400003555",
+      "title": "Labelled Vulnerability Dataset on Android Source Code (LVDAndro) to Develop AI-Based Code Vulnerability Detection Models",
+      "rule": {
+        "paper_id": "doi-10-5220-0012060400003555",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "frfr"
+    },
+    {
+      "paper_id": "doi-10-2139-ssrn-6908358",
+      "title": "CyberTrust AI: An LLM-Based Framework for Automated Smart Contract Vulnerability Detection, Classification, and Remediation",
+      "rule": {
+        "paper_id": "doi-10-2139-ssrn-6908358",
+        "decision": "uncertain",
+        "reasons": [
+          "Concepts présents : C1 ; absents : C2, C3, C4"
+        ],
+        "concepts_matched": [
+          "C1"
+        ],
+        "decisive": false
+      },
+      "llm_status": "ok",
+      "llm": {
+        "paper_id": "doi-10-2139-ssrn-6908358",
+        "decision": "exclude",
+        "confidence": 0.9,
+        "criteria": [
+          "E4"
+        ],
+        "reasons": [
+          "The abstract does not report precision, recall or F1 metrics for the detection results."
+        ],
+        "evidence": "demonstrating that LLM-based contextual analysis successfully detects all vulnerability instances while conventional static analysis tools miss approximately 13% of contextual cases"
+      },
+      "final": "include",
+      "origin": "human",
+      "escalation": "Désaccord entre la règle (uncertain) et le LLM (exclude)",
+      "human_by": "rahma",
+      "human_why": "fkhh"
+    },
+    {
+      "paper_id": "doi-10-1145-3786181-3788716",
+      "title": "LLM-Driven SQL Remediation: Towards Safe and Explainable Code for Automated Schema Refactoring",
+      "rule": {
+        "paper_id": "doi-10-1145-3786181-3788716",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "ll"
+    },
+    {
+      "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+      "title": "Real-Time AI Code Security Auditing: Automated Vulnerability Detection and Remediation Through Meta-Experimental Analysis",
+      "rule": {
+        "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+        "decision": "uncertain",
+        "reasons": [
+          "Concepts présents : C2 ; absents : C1, C3, C4"
+        ],
+        "concepts_matched": [
+          "C2"
+        ],
+        "decisive": false
+      },
+      "llm_status": "ok",
+      "llm": {
+        "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+        "decision": "exclude",
+        "confidence": 0.95,
+        "criteria": [
+          "E4"
+        ],
+        "reasons": [
+          "results do not provide quantitative performance measures"
+        ],
+        "evidence": "The system successfully identified all intentionally created vulnerabilities"
+      },
+      "final": "include",
+      "origin": "human",
+      "escalation": "Désaccord entre la règle (uncertain) et le LLM (exclude)",
+      "human_by": "rahma",
+      "human_why": "hhhhhh"
+    },
+    {
+      "paper_id": "doi-10-1109-access-2025-3560911",
+      "title": "LLM Agentic Workflow for Automated Vulnerability Detection and Remediation in Infrastructure-as-Code",
+      "rule": {
+        "paper_id": "doi-10-1109-access-2025-3560911",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "dd"
+    },
+    {
+      "paper_id": "doi-10-5220-0013176200003899",
+      "title": "CASTL: A Composable Source Code Query Language for Security and Vulnerability Analysis",
+      "rule": {
+        "paper_id": "doi-10-5220-0013176200003899",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "hh"
+    },
+    {
+      "paper_id": "doi-10-1109-isdfs65363-2025-11012039",
+      "title": "An Ensemble Transformer Approach with Cross-Attention for Automated Code Security Vulnerability Detection and Documentation",
+      "rule": {
+        "paper_id": "doi-10-1109-isdfs65363-2025-11012039",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "llllllll"
+    },
+    {
+      "paper_id": "doi-10-1145-3732365-3732421",
+      "title": "EFVD: A Framework of Source Code Vulnerability Detection via Fusion of Enhanced Graph Representation Learning and Pre-trained Transformer-Based Model",
+      "rule": {
+        "paper_id": "doi-10-1145-3732365-3732421",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "gg"
+    },
+    {
+      "paper_id": "doi-10-1109-gaiis69281-2026-11519325",
+      "title": "VulD-SRCM: A Source Code Vulnerability Detection Model Based on Semantic Residual Compensation",
+      "rule": {
+        "paper_id": "doi-10-1109-gaiis69281-2026-11519325",
+        "decision": "uncertain",
+        "reasons": [
+          "Résumé absent : décision impossible sans revue humaine"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "human",
+      "escalation": "Résumé absent : décision impossible sans revue humaine",
+      "human_by": "rahma",
+      "human_why": "kkkkk"
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "included": 14,
+    "excluded": 0,
+    "pending": 0,
+    "by_origin": {
+      "human": 14
+    },
+    "without_abstract": 11,
+    "llm_failures": 0,
+    "agreement": {
+      "n": 3,
+      "agreed": 0,
+      "observed": 0.0,
+      "kappa": 0.0,
+      "matrix": {
+        "uncertain|exclude": 3
+      },
+      "note": ""
+    }
+  }
+}

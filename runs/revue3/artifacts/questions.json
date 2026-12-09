@@ -1,0 +1,21 @@
+{
+  "topic": "Utilisation des grands modèles de langage (LLM) pour générer des tests unitaires de logiciels",
+  "status": "accepted",
+  "text": "RQ1. Comment les grands modèles de langage (LLM) peuvent-ils être utilisés pour générer des tests unitaires de logiciels de manière efficace ?\nRQ2. Quels sont les défis et les limites de l'utilisation des LLM pour la génération de tests unitaires de logiciels ?\nRQ3. Quelles sont les meilleures pratiques pour intégrer les LLM dans le processus de génération de tests unitaires de logiciels ?",
+  "questions": [
+    {
+      "identifier": "RQ1",
+      "question": "Comment les grands modèles de langage (LLM) peuvent-ils être utilisés pour générer des tests unitaires de logiciels de manière efficace ?"
+    },
+    {
+      "identifier": "RQ2",
+      "question": "Quels sont les défis et les limites de l'utilisation des LLM pour la génération de tests unitaires de logiciels ?"
+    },
+    {
+      "identifier": "RQ3",
+      "question": "Quelles sont les meilleures pratiques pour intégrer les LLM dans le processus de génération de tests unitaires de logiciels ?"
+    }
+  ],
+  "error": "",
+  "repair_attempts": 0
+}

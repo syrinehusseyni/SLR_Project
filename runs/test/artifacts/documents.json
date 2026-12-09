@@ -1,0 +1,1727 @@
+{
+  "limits": {
+    "max_papers": null,
+    "on_missing": "unavailable",
+    "max_mb": 50.0,
+    "max_http_calls": 400,
+    "pause": 1.0,
+    "min_title_coverage": 0.7,
+    "min_chars_per_page": 50.0
+  },
+  "records": [
+    {
+      "paper_id": "W4403536268",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "openalex_oa",
+          "url": "https://arxiv.org/pdf/2406.18181",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/W4403536268.pdf",
+      "sha256": "ece60821fcd4865e5501eca1e16e16170fbce3850df199345abe7e55459a8d23",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "W4389104713",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "openalex_oa",
+          "url": "https://arxiv.org/pdf/2302.06527",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/W4389104713.pdf",
+      "sha256": "e6bc9c052a0bc9bb1a870f28366f7cbc05630881d62a49576d3116b3f2ccc203",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "W7163322336",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "openalex_oa",
+          "url": "https://www.eduresearchjournal.com/index.php/ijitrs/article/download/642/616",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/W7163322336.pdf",
+      "sha256": "b6a573dfd6823189b64edb18e1139c28d479e246b9925c5795daab9989acd8fc",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "W4409163756",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "openalex_oa",
+          "url": "https://www.mdpi.com/2079-9292/14/7/1463/pdf?version=1743762295",
+          "http_status": 403,
+          "validation": "http_error",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.3390/electronics14071463",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.3390/electronics14071463",
+          "http_status": 403,
+          "validation": "lookup:HTTP 403",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "W7153155872",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "openalex_oa",
+          "url": "https://arxiv.org/pdf/2506.02954",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/W7153155872.pdf",
+      "sha256": "e24006e78acb3305684b0ed1f30a2f09d3f1a4f332f5b8426a21824353b0eeb6",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "W4417338309",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/iceccme64568.2025.11277902",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/iceccme64568.2025.11277902",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/11277412/11277266/11277902.pdf?arnumber=11277902",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/iceccme64568.2025.11277902",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "W4414093251",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "openalex_oa",
+          "url": "https://www.mdpi.com/2504-4990/7/3/97/pdf?version=1757423261",
+          "http_status": 403,
+          "validation": "http_error",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.3390/make7030097",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.3390/make7030097",
+          "http_status": 403,
+          "validation": "lookup:HTTP 403",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "W4406267868",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/asyu62119.2024.10756954",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/asyu62119.2024.10756954",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/10756808/10756953/10756954.pdf?arnumber=10756954",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/asyu62119.2024.10756954",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "W4400484796",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "openalex_oa",
+          "url": "https://arxiv.org/pdf/2402.09171",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/W4400484796.pdf",
+      "sha256": "8334ccf3de0555abd0153d01f684f68a76d4bc96b07f0dd07b78a821ae70a45e",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "arxiv-2412-16620",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2412.16620",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/arxiv-2412-16620.pdf",
+      "sha256": "0d3c0a5c7dd33369b9fbaa62402867e907a02d68d0038356ef0d8749e7047d19",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "arxiv-2506-15227",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2506.15227",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/arxiv-2506-15227.pdf",
+      "sha256": "258fa31d125ac320fb5089dc170ff580f803937be974467058c8e16872dc295c",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1109-icstw64639-2025-10962454",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2408.07846",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-1109-icstw64639-2025-10962454.pdf",
+      "sha256": "0683593930578aa079e65dcda28907f068c7e7d5287a7e00875bd51b93c29afa",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-48550-arxiv-2609-14784",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "s2_open_access",
+          "url": "https://arxiv.org/pdf/2609.14784",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-48550-arxiv-2609-14784.pdf",
+      "sha256": "361f69383fb52a6ec165d7960ca8675f0aba2021cfcc85d9552eea150b597e8c",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "arxiv-2507-17271",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2507.17271",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/arxiv-2507-17271.pdf",
+      "sha256": "f4f1bf72f14a9beae368711443968060639ed8612907d64f4891334715235e29",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "arxiv-2501-00217",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2501.00217",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/arxiv-2501-00217.pdf",
+      "sha256": "544f8a7887964e5c47eaac47f3620005d03dd6d396b268131242058516d6dd75",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "arxiv-2509-23812",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2509.23812",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/arxiv-2509-23812.pdf",
+      "sha256": "ab20d6003fd291054280c946d5c33f4d064a185c0078785bff0ef92a296826d5",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "arxiv-2608-25939",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2608.25939",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/arxiv-2608-25939.pdf",
+      "sha256": "77820f34788d669ee826252cc9beb86c76c074fc38ec9aa3dd5f5e33baa94aa6",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1109-icsme64153-2025-00025",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://arxiv.org/pdf/2511.02108",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-1109-icsme64153-2025-00025.pdf",
+      "sha256": "799280d1020d0cc36edd94a933fcd27b0883cb1e890bec61f3a094b043f9ef05",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://actainnovations.com/index.php/pub/article/download/2527/1333",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-62441-actainnovations-v63i-2527.pdf",
+      "sha256": "38fec343a6e9a2531d52bedd6d566cc9cb88b419ab4490963b5326186e863747",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-31235-osf-io-ew5zq-v1",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://osf.io/ew5zq_v1/download",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.31235/osf.io/ew5zq_v1",
+          "http_status": 404,
+          "validation": "lookup:no_record",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.31235/osf.io/ew5zq_v1",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.31235/osf.io/ew5zq_v1",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-1109-eit67313-2025-11232178",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/eit67313.2025.11232178",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/eit67313.2025.11232178",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/11231796/11231784/11232178.pdf?arnumber=11232178",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/eit67313.2025.11232178",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-55640-ijcsis-volume11issue11-02",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "s2_open_access",
+          "url": "https://scientiamreearch.org/index.php/ijcsis/article/download/526/474/1035",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-55640-ijcsis-volume11issue11-02.pdf",
+      "sha256": "c4b8111723a84436a12d7a60d884c3bcf7d6f21718f93ade06b37e82373bb26e",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1109-commantel68363-2025-11368431",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/commantel68363.2025.11368431",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/commantel68363.2025.11368431",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/11367798/11368340/11368431.pdf?arnumber=11368431",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/commantel68363.2025.11368431",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-1145-3859497-3859545",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1145/3859497.3859545",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://doi.org/10.1145/3859497.3859545",
+          "http_status": 403,
+          "validation": "http_error",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.1145/3859497.3859545",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1145/3859497.3859545",
+          "http_status": 403,
+          "validation": "lookup:HTTP 403",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-3390-software4010005",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://www.mdpi.com/2674-113X/4/1/5/pdf?version=1741599844",
+          "http_status": 403,
+          "validation": "http_error",
+          "ok": false
+        },
+        {
+          "resolver": "unpaywall",
+          "url": "https://arxiv.org/pdf/2502.02866",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-3390-software4010005.pdf",
+      "sha256": "3f87d7d5de8cc6aa6426953d4e4bae33f0125c4cb829ead541be8de41cf57146",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-5121-csit-2025-150904",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://doi.org/10.5121/csit.2025.150904",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-5121-csit-2025-150904.pdf",
+      "sha256": "161e259527d234abad0e2db7194258ffc23745957fd3a5f4ab2274cea879e47e",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-5220-0014834600004015",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.5220/0014834600004015",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://doi.org/10.5220/0014834600004015",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.5220/0014834600004015",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.5220/0014834600004015",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-1109-aitest70988-2026-00012",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/aitest70988.2026.00012",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/aitest70988.2026.00012",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/11661597/11662346/11662414.pdf?arnumber=11662414",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/aitest70988.2026.00012",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-1109-aitest70988-2026-00021",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/aitest70988.2026.00021",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/aitest70988.2026.00021",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/11661597/11662346/11662530.pdf?arnumber=11662530",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/aitest70988.2026.00021",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-1109-icst62969-2025-10989033",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://arxiv.org/pdf/2501.10200",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-1109-icst62969-2025-10989033.pdf",
+      "sha256": "c6acdccde88304f3f134cb86a32b09194a00ba1f439e4d956d6b0f0c3a9f1a01",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-36548-jucct-2025-4-003",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.36548/jucct.2025.4.003",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://doi.org/10.36548/jucct.2025.4.003",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://irojournals.com/jucct/article/download/1818/1646",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-36548-jucct-2025-4-003.pdf",
+      "sha256": "7978085d91ef96901f412ce2c6a756e0563b36047f4ab72583eec57eb4768453",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1109-sbst-2019-00010",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/sbst.2019.00010",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "http://resolver.tudelft.nl/uuid:05a94496-8880-43a0-b362-71f3cfc96142",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx7/8798486/8812174/08812175.pdf?arnumber=8812175",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/sbst.2019.00010",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-2139-ssrn-6143746",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.2139/ssrn.6143746",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.2139/ssrn.6143746",
+          "http_status": 404,
+          "validation": "lookup:no_record",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.2139/ssrn.6143746",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.2139/ssrn.6143746",
+          "http_status": 403,
+          "validation": "lookup:HTTP 403",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-1109-ics-2016-0123",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/ics.2016.0123",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/ics.2016.0123",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx7/7857977/7858422/07858545.pdf?arnumber=7858545",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/ics.2016.0123",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-2139-ssrn-5019627",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.2139/ssrn.5019627",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.2139/ssrn.5019627",
+          "http_status": 404,
+          "validation": "lookup:no_record",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.2139/ssrn.5019627",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.2139/ssrn.5019627",
+          "http_status": 403,
+          "validation": "lookup:HTTP 403",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-21275-sr24427043741",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://doi.org/10.21275/sr24427043741",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-21275-sr24427043741.pdf",
+      "sha256": "67d017972f976e02c1beef0e16721ba46519767a6c50bf18b037c8fad2e720bc",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1007-978-3-032-24013-2-7",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1007/978-3-032-24013-2_7",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-032-24013-2_7",
+          "http_status": 404,
+          "validation": "lookup:no_record",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.1007/978-3-032-24013-2_7",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://link.springer.com/content/pdf/10.1007/978-3-032-24013-2_7.pdf",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-36948-ijfmr-2025-v07i04-52575",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://www.ijfmr.com/papers/2025/4/52575.pdf",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-36948-ijfmr-2025-v07i04-52575.pdf",
+      "sha256": "69ac15a67a6b0e45dc28b4943255640888984565445eacc72505cf8e51d2d8e9",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1177-02655322261458364",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1177/02655322261458364",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1177/02655322261458364",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://journals.sagepub.com/doi/pdf/10.1177/02655322261458364",
+          "http_status": 403,
+          "validation": "http_error",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1177/02655322261458364",
+          "http_status": 403,
+          "validation": "lookup:HTTP 403",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-30574-ijsra-2025-14-1-0266",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://journalijsra.com/sites/default/files/fulltext_pdf/IJSRA-2025-0266.pdf",
+          "http_status": null,
+          "validation": "http_error",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.30574/ijsra.2025.14.1.0266",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://ijsra.net/sites/default/files/fulltext_pdf/IJSRA-2025-0266.pdf",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-30574-ijsra-2025-14-1-0266.pdf",
+      "sha256": "db5666a5a413a7e4fe6471ba4023be9f3e089bc9776634b9518a679eb1715af0",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-2139-ssrn-7203094",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://arxiv.org/pdf/2608.00054",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-2139-ssrn-7203094.pdf",
+      "sha256": "c33298acff66fcafcdd1b7ab334c0e3e89972ab0a4796e4284f57de4529883d8",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1109-ase63991-2025-00385",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://arxiv.org/pdf/2603.23611",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-1109-ase63991-2025-00385.pdf",
+      "sha256": "d9f23ba69d4e5d4962933024e34d69acf9c07b0cfb08bb2410c5d28fc54e0821",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1109-icnlp65360-2025-11108520",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/icnlp65360.2025.11108520",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/icnlp65360.2025.11108520",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/11108313/11108319/11108520.pdf?arnumber=11108520",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/icnlp65360.2025.11108520",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-70528-ijlrp-v5-i12-1586",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://www.ijlrp.com/papers/2024/12/1586.pdf",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-70528-ijlrp-v5-i12-1586.pdf",
+      "sha256": "4177915dd21f905ff4602bcb792d23f974237f958bd9f6a30b31324c5ff03234",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1007-978-3-031-80889-0-17",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "s2_open_access",
+          "url": "https://ifip.hal.science/hal-05761162",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1007/978-3-031-80889-0_17",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "https://api.crossref.org/works/10.1007/978-3-031-80889-0_17",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://link.springer.com/content/pdf/10.1007/978-3-031-80889-0_17.pdf",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-1109-jcsse67377-2025-11297930",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/jcsse67377.2025.11297930",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/jcsse67377.2025.11297930",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/11297888/11297860/11297930.pdf?arnumber=11297930",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/jcsse67377.2025.11297930",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-1109-dsa63982-2024-00027",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/dsa63982.2024.00027",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/dsa63982.2024.00027",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/10817827/10818227/10818233.pdf?arnumber=10818233",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/dsa63982.2024.00027",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-48550-arxiv-2408-00161",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.48550/arxiv.2408.00161",
+          "http_status": 404,
+          "validation": "lookup:no_record",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.48550/arxiv.2408.00161",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2408.00161",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-48550-arxiv-2408-00161.pdf",
+      "sha256": "7de7fd5a3e87270e861f3ac66df80692ecc07382e65dc18187385828e66cfacd",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-1109-iceccme62383-2024-10796866",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.1109/iceccme62383.2024.10796866",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/iceccme62383.2024.10796866",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "crossref",
+          "url": "http://xplorestaging.ieee.org/ielx8/10795800/10795974/10796866.pdf?arnumber=10796866",
+          "http_status": 200,
+          "validation": "not_pdf",
+          "ok": false
+        },
+        {
+          "resolver": "landing_page",
+          "url": "https://doi.org/10.1109/iceccme62383.2024.10796866",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "policy",
+          "url": "",
+          "http_status": null,
+          "validation": "unavailable:policy",
+          "ok": false
+        }
+      ],
+      "pdf_path": "",
+      "sha256": "",
+      "has_text_layer": false
+    },
+    {
+      "paper_id": "doi-10-48175-ijarsct-38713",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "s2_open_access",
+          "url": "https://doi.org/10.48175/ijarsct-38713",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-48175-ijarsct-38713.pdf",
+      "sha256": "feb091562e6fb7b2e4b7480b11c6d5a720c7f9d51a98d1faddd9e23b596125e9",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-48550-arxiv-2312-12598",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.48550/arxiv.2312.12598",
+          "http_status": 404,
+          "validation": "lookup:no_record",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.48550/arxiv.2312.12598",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2312.12598",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-48550-arxiv-2312-12598.pdf",
+      "sha256": "bd5cfceafb1916bef5e5cfb7a0a93c1e39659a459b1b9fc43bf2dcbdaf8e805d",
+      "has_text_layer": true
+    },
+    {
+      "paper_id": "doi-10-48550-arxiv-2606-06563",
+      "status": "downloaded",
+      "attempts": [
+        {
+          "resolver": "unpaywall",
+          "url": "https://api.unpaywall.org/v2/10.48550/arxiv.2606.06563",
+          "http_status": 404,
+          "validation": "lookup:no_record",
+          "ok": false
+        },
+        {
+          "resolver": "europepmc",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "s2_open_access",
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.48550/arxiv.2606.06563",
+          "http_status": null,
+          "validation": "lookup:no_pdf_link",
+          "ok": false
+        },
+        {
+          "resolver": "arxiv",
+          "url": "https://arxiv.org/pdf/2606.06563",
+          "http_status": 200,
+          "validation": "ok",
+          "ok": true
+        }
+      ],
+      "pdf_path": "documents/doi-10-48550-arxiv-2606-06563.pdf",
+      "sha256": "0332fc27c86469c0354413cb056dfc1801bcf653468a7ec1e423460aa8d9c35d",
+      "has_text_layer": true
+    }
+  ],
+  "summary": {
+    "total": 52,
+    "downloaded": 30,
+    "manual_required": 0,
+    "unavailable": 22,
+    "by_resolver": {
+      "openalex_oa": 5,
+      "arxiv": 10,
+      "s2_open_access": 3,
+      "unpaywall": 10,
+      "crossref": 1,
+      "landing_page": 1
+    }
+  }
+}

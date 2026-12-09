@@ -1,0 +1,21 @@
+{
+  "topic": "Utilisation des grands modèles de langage pour la détection automatique de vulnérabilités dans le code source",
+  "status": "accepted",
+  "text": "RQ1. Dans quelle mesure les grands modèles de langage peuvent-ils identifier des vulnérabilités non documentées dans des bases de code hétérogènes ?  \nRQ2. Quels mécanismes d'interprétabilité permettent de valider les alertes de vulnérabilité générées par ces modèles ?  \nRQ3. Comment l'entraînement sur des corpus de code sécurisé influence-t-il la précision et la généralisation des modèles de détection de vulnérabilités ?",
+  "questions": [
+    {
+      "identifier": "RQ1",
+      "question": "Dans quelle mesure les grands modèles de langage peuvent-ils identifier des vulnérabilités non documentées dans des bases de code hétérogènes ?"
+    },
+    {
+      "identifier": "RQ2",
+      "question": "Quels mécanismes d'interprétabilité permettent de valider les alertes de vulnérabilité générées par ces modèles ?"
+    },
+    {
+      "identifier": "RQ3",
+      "question": "Comment l'entraînement sur des corpus de code sécurisé influence-t-il la précision et la généralisation des modèles de détection de vulnérabilités ?"
+    }
+  ],
+  "error": "",
+  "repair_attempts": 0
+}

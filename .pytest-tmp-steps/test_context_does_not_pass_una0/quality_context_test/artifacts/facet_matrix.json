@@ -1,0 +1,132 @@
+{
+  "version": "test",
+  "plan_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "papers": [
+    {
+      "paper_id": "P1",
+      "cells": [
+        {
+          "paper_id": "P1",
+          "facet_id": "F1",
+          "rq_id": "RQ1",
+          "category": "design",
+          "blocking": true,
+          "status": "found",
+          "evidence_status": "found",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "note": ""
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "F2",
+          "rq_id": "RQ1",
+          "category": "metrics",
+          "blocking": true,
+          "status": "found",
+          "evidence_status": "found",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "note": ""
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "F3",
+          "rq_id": "RQ1",
+          "category": "models",
+          "blocking": true,
+          "status": "found",
+          "evidence_status": "found",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "note": ""
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "F4",
+          "rq_id": "RQ1",
+          "category": "data",
+          "blocking": true,
+          "status": "missing",
+          "evidence_status": "rejected",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "note": ""
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "F5",
+          "rq_id": "RQ1",
+          "category": "parameters",
+          "blocking": true,
+          "status": "found",
+          "evidence_status": "found",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "note": ""
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "F6",
+          "rq_id": "RQ1",
+          "category": "results",
+          "blocking": true,
+          "status": "found",
+          "evidence_status": "found",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "note": ""
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "F7",
+          "rq_id": "RQ1",
+          "category": "risks_limits",
+          "blocking": true,
+          "status": "found",
+          "evidence_status": "found",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "note": ""
+        },
+        {
+          "paper_id": "P1",
+          "facet_id": "F8",
+          "rq_id": "RQ1",
+          "category": "methodology",
+          "blocking": true,
+          "status": "found",
+          "evidence_status": "found",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "papers": 1,
+    "cells": 8,
+    "found": 7,
+    "not_reported": 0,
+    "missing": 1,
+    "contradictory": 0,
+    "blocking_missing": 1
+  }
+}

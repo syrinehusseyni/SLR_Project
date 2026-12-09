@@ -1,0 +1,160 @@
+{
+ "paper_id": "doi-10-1109-ase63991-2025-00385",
+ "source_sha256": "d9f23ba69d4e5d4962933024e34d69acf9c07b0cfb08bb2410c5d28fc54e0821",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 4,
+ "pages_read": 4,
+ "page_chars": [
+  5773,
+  4211,
+  5307,
+  5800
+ ],
+ "repeated_lines": [],
+ "chunks": [
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p1_c1",
+   "page": 1,
+   "text": "LLMORPH: Automated Metamorphic Testing\nof Large Language Models\nSteven Cho\nUniversity of Auckland\nAuckland, New Zealand\nsteven.cho@auckland.ac.nz\nStefano Ruberto\nJRC European Commission\nIspra, Italy\nstefano.ruberto@ec.europa.eu\nValerio Terragni\nUniversity of Auckland\nAuckland, New Zealand\nv.terragni@auckland.ac.nz\nAbstract—Automated testing is essential for evaluating and\nimproving the reliability of Large Language Models (LLMs), yet\nthe lack of automated oracles for verifying output correctness\nremains a key challenge. We present LLMORPH, an automated\ntesting tool specifically designed for LLMs performing NLP\ntasks, which leverages Metamorphic Testing (MT) to uncover\nfaulty behaviors without relying on human-labeled data. MT uses\nMetamorphic Relations (MRs) to generate follow-up inputs from\nsource test input, enabling detection of inconsistencies in model\noutputs without the need of expensive labelled data. LLMORPH\nis aimed at researchers and developers who want to evaluate the\nrobustness of LLM-based NLP systems. In this paper, we detail\nthe design, implementation, and practical usage of LLMORPH,\ndemonstrating how it can be easily extended to any LLM, NLP\ntask, and set of MRs."
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p1_c2",
+   "page": 1,
+   "text": "of LLM-based NLP systems. In this paper, we detail\nthe design, implementation, and practical usage of LLMORPH,\ndemonstrating how it can be easily extended to any LLM, NLP\ntask, and set of MRs. In our evaluation, we applied 36 MRs across\nfour NLP benchmarks, testing three state-of-the-art LLMs: GPT-\n4, LLAMA3, and HERMES 2. This produced over 561,000 test\nexecutions. The results demonstrate LLMORPH’s effectiveness in\nautomatically exposing incorrect model behaviors at scale. The tool\nsource code is available at https://github.com/steven-b-cho/llmorph.\nA screencast demo is available at https://youtu.be/sHmqdieCfw4.\nIndex Terms—large language models, metamorphic testing,\nmachine learning testing, NLP, Software Engineering for AI\nI. INTRODUCTION\nLarge Language Models (LLMs) have seen widespread\nadoption across various domains thanks to their strong performance in natural language understanding and generation\ntasks. Despite this success, serious concerns remain regarding\ntheir reliability and trustworthiness (e.g., bias, hallucination) [1].\nIdentifying these problems is a critical prerequisite to effectively\naddressing and mitigating them. Therefore, automated testing\nof LLM is crucial"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p1_c3",
+   "page": 1,
+   "text": "and trustworthiness (e.g., bias, hallucination) [1].\nIdentifying these problems is a critical prerequisite to effectively\naddressing and mitigating them. Therefore, automated testing\nof LLM is crucial for evaluating the quality of LLM outputs.\nMoreover, automated testing of LLMs is becoming more\nimportant in industry, as many companies are moving away\nfrom using public LLM services and instead are running their\nown fine-tuned models locally [2]. This change is often due to\nconcerns about privacy, security, and legal rules, or simply the\nneed for better results in their specific tasks [2].\nOne of the primary challenges in automatically testing LLMs\nis the oracle problem [3]; the problem of distinguishing\nbetween correct and incorrect test executions. In Natural\nLanguage Processing (NLP), generating new test inputs is\nrelatively easy because large amounts of text data are readily\navailable. However, checking whether the model’s outputs are\ncorrect given an NLP task is much harder. This task usually\nrelies on human-annotated labels, which act as “oracle” to judge\ncorrectness. Since manually creating these labeled datasets is\ntime-consuming and costly, there is a strong need for"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p1_c4",
+   "page": 1,
+   "text": "This task usually\nrelies on human-annotated labels, which act as “oracle” to judge\ncorrectness. Since manually creating these labeled datasets is\ntime-consuming and costly, there is a strong need for automated\noracles that can evaluate output quality without depending on\nhuman-generated labels.\nMetamorphic Testing (MT) [4] is a widely used technique\nfor addressing the oracle problem in software testing. Instead\nof requiring expected results for every test case, MT relies\non Metamorphic Relations (MRs): expected relationships\namong the outputs of related inputs. The key idea is that, even\nif one cannot automatically determine whether a single output\nis correct, we can use the relationships among the expected\noutputs of multiple related inputs as a test oracle [4]. An MR\ndescribes how the output should change (or remain consistent)\nwhen the input is modified in a specific way. For example,\nif two input texts are paraphrases of one another, then their\noutputs should also be similar. If this expected relationship is\nviolated, the system may have produced an incorrect result.\nTo apply MT in practice, testing begins with a source input.\nThis input is then transformed to create one or"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p1_c5",
+   "page": 1,
+   "text": "this expected relationship is\nviolated, the system may have produced an incorrect result.\nTo apply MT in practice, testing begins with a source input.\nThis input is then transformed to create one or more follow-up\ninputs that satisfy the conditions of a given MR. The system\nunder test is executed on both the original and the transformed\ninputs, and their outputs are compared. If the outputs do not\nsatisfy the expected relationship defined by the MR, the test\nreports a failure. Thus, MT can detect faults even though the\nexact ground truth labels are not required for either case. A key\nadvantage of MT is that the same MRs can be applied to many\ndifferent inputs, enabling automated testing at large scale. This\nis particularly useful for testing LLMs, where failures often\nemerge only under specific input conditions [1], and where\nlarge volumes of unlabeled data are available.\nAlthough MT has been applied across many NLP tasks, its\nuse with LLMs remains relatively understudied [5]. To fill this\ngap, we recently presented the most comprehensive study on\nMT for LLMs in NLP to date. Our study was recently accepted\nat ICSME 2025 [6]. We conducted the first systematic literature\nsearch on"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p1_c6",
+   "page": 1,
+   "text": "this\ngap, we recently presented the most comprehensive study on\nMT for LLMs in NLP to date. Our study was recently accepted\nat ICSME 2025 [6]. We conducted the first systematic literature\nsearch on MRs for NLP, reviewing 1,024 papers and identifying\n44 that explicitly defined MRs. This resulted in a catalog of 191\nunique MRs across 24 tasks. We also presented LLMORPH,\nan automated test tool for MT on LLMs, implementing 36 of\nthe 191 MRs across four tasks.\nLLMORPH was originally produced as a means to conduct\nThis is the authors’ accepted manuscript of the paper published in 40th IEEE/ACM International Conference on Automated\nSoftware Engineering (ASE 2025). The version of record is available via DOI: 10.1109/ASE63991.2025.00385.\narXiv:2603.23611v1 [cs.SE] 24 Mar 2026"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p2_c1",
+   "page": 2,
+   "text": "Input\nTransformation\nOutput\nComparison\nOutput :\nLLM under test\nMetamorphic\nRelations (MRs)\nInput Data\nTask(s) Prompts\nsource\ntest input\nLLMorph\nfollow-up\ntest input\nfollow-up\noutput\nsource\noutput\nTEST PASS\nTEST FAIL\nTest Results\nReport\nInput :\nFig. 1. Logical architecture of LLMORPH\nour study [6]. In this demonstration paper, we focus specifically\non the tool itself, giving details on its design, implementation\nand usage. The intended users of LLMORPH are researchers\nand developers who wish to verify the robustness of an LLM\nsystem for the purpose of verification or improvement. Given an\nLLM and a list of test inputs, LLMORPH produces a list of failing metamorphic test pairs, allowing users to identify potentially\nunknown faults. The source code of LLMORPH can be found\nat: https://github.com/steven-b-cho/llmorph\nII. LLMORPH\nThe tool leverages metamorphic testing to measure the\nrobustness of an LLM system. It enables users to apply\nmetamorphic relations to any natural language task of their\nchoice. Figure 1 illustrates the logical architecture of the tool.\nA. Input\nLLMORPH takes as input four items:\nLLM under test. Currently, LLMORPH supports LLMs via\nthe OPENAI API, and thus it is"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p2_c2",
+   "page": 2,
+   "text": "their\nchoice. Figure 1 illustrates the logical architecture of the tool.\nA. Input\nLLMORPH takes as input four items:\nLLM under test. Currently, LLMORPH supports LLMs via\nthe OPENAI API, and thus it is not necessary to host a local\nmodel. However, the tool can easily be extended to work with\nother APIs as well as locally deployed LLMs, if desired.\nInput data. The input test data is structured as a list of textual\nsource inputs of arbitrary length. Unlike in traditional testing,\nthe inputs in LLMORPH do not need to be labelled, as it is a\nmetamorphic testing tool. This allows for a much larger amount\nof data to be used, since the cost associated with labelling the\ndata is no longer a concern.\nTask(s) prompts. The user can choose which NLP tasks to\ntest the LLM on. LLMORPH currently supports four built-in\ntasks: context-based question answering (QA), natural language\ninference (NLI), continuous sentiment analysis (SA), and\nrelation extraction (RE). These tasks are implemented using\nzero-shot prompts to the LLM under test. Users can easily\nextend the tool by adding new tasks or modifying the existing\nones through simple JSON files, which define the prompts\nused for each task. This is"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p2_c3",
+   "page": 2,
+   "text": "prompts to the LLM under test. Users can easily\nextend the tool by adding new tasks or modifying the existing\nones through simple JSON files, which define the prompts\nused for each task. This is particularly useful when testing a\nfine-tuned LLM on any arbitrary task.\nMetamorphic Relations (MRs). The user can choose which\nMRs to test the LLM using. Some relations can be used in\nmultiple tasks, while others are specific to only one. In our\nrecent work, we performed a systematic literature review and\nidentified 191 MRs for NLP [6]; of these, LLMORPH currently\nimplements 36 (see [6] for more details). This subset was\nchosen based on commonality, applicability across different\ntasks, specificity to individual tasks, and ease of understanding.\nB. Output\nLLMORPH produces as output a test result report, which is a\nJSON file containing information about all test runs. It includes\nthe original source inputs, the generated follow-up inputs, the\ncorresponding source and follow-up outputs produced by the\nLLM under test, and whether the metamorphic relation was\nviolated or not in each case.\nC. Process\nFor each combination of source input, task, and MR,\nLLMORPH uses the input transformation"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p2_c4",
+   "page": 2,
+   "text": "by the\nLLM under test, and whether the metamorphic relation was\nviolated or not in each case.\nC. Process\nFor each combination of source input, task, and MR,\nLLMORPH uses the input transformation specified by the MR\nto produce a follow-up input. Both inputs are processed through\nthe same LLM under test using the task prompt to produce\nthe respective source and follow-up outputs. These are then\ncompared to determine whether they satisfy the output relation\nspecified by the MR.\nExample. Given GPT-4O as the LLM under test, and the\nsource test input: \"The area in which a glacier\nforms is called a cirque. What geological\nfeatures formed by glaciers?\", let us assume the\nuser selects the Question Answering (QA) task and the\nmetamorphic relation: \"Adding random spaces to\nthe input should not change the output.\"\nLLMORPH begins by applying the transformation associated with the MR, resulting in the follow-up input:\n\"Th e a rea in wh ich a gl acier forms\nis cal l ed a ci rque. Wha t geologi cal f\neatures form ed by glaci ers?\"\nThe QA task is defined by the following prompt:\nHere is some information: \"INPUT_0\"\nUsing only this information,\nnothing else, answer the following\nquestion: \"INPUT_1\""
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p2_c5",
+   "page": 2,
+   "text": "f\neatures form ed by glaci ers?\"\nThe QA task is defined by the following prompt:\nHere is some information: \"INPUT_0\"\nUsing only this information,\nnothing else, answer the following\nquestion: \"INPUT_1\" Keep your"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p3_c1",
+   "page": 3,
+   "text": "answer to a short sentence. If\nyou cannot give an answer, write\n’unknown’.\nGiven this prompt, the LLM is queried twice: once with the\noriginal input and once with the transformed input. The source\noutput is unknown, the follow-up output is cirque.\nThe output comparison based on the MR expects that\nboth outputs should be the same. Since they differ, the MR is\nviolated, and a faulty execution is detected. Note that we can\nfind this real fault in GPT-4o without the need for labeled data\nspecifying that unknown should be the correct output1.\nThis simple example illustrates how LLMORPH automatically detects bugs in LLMs using MT. LLMORPH supports a\nbroader set of more complex (and potentially more insightful)\nMRs across three additional, more advanced NLP tasks. A\nkey strength of LLMORPH is its extensibility: additional\nmetamorphic relations and tasks can be easily incorporated by\nsimply adding to corresponding files.\nD. Implementation Details\nLLMORPH is implemented as a PYTHON3 project. It uses\nthe openai library for communication with the LLM, the\nsentence_transformers library for semantic similarity\ncalculation, and the nlpaug library to implement some MRs.\nThe implementation of the"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p3_c2",
+   "page": 3,
+   "text": "uses\nthe openai library for communication with the LLM, the\nsentence_transformers library for semantic similarity\ncalculation, and the nlpaug library to implement some MRs.\nThe implementation of the MRs are, on the whole, derived from semantic, non-precise definitions. The relations\nimplemented currently have the following properties: An input\ntransformation function that takes a source input and transforms\nit to create a follow-up output; a output comparison function\nthat takes two outputs and compares them to determine whether\nthey satisfy the MR’s output relation; and (optionally) a set of\nverifications, which are restrictions to the inputs and outputs\nthat must hold for the MR to be valid. This latter property is\nnot how MRs are typically definitionally structured; however, it\nwas done this way for ease of implementation. We implement\nthe MRs through both function-based and LLM-based means.\nSimpler relations, such as MR-84: Concatenating a random\nsentence, are done through traditional functions, or a library.\nMore complex MRs – for instance, MR-51: Paraphrasing –\nare implemented using a few-shot prompted LLM. The use of\nLLMs to test LLMs is a commonly used technique, enabling"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p3_c3",
+   "page": 3,
+   "text": "functions, or a library.\nMore complex MRs – for instance, MR-51: Paraphrasing –\nare implemented using a few-shot prompted LLM. The use of\nLLMs to test LLMs is a commonly used technique, enabling\nprocesses which would be much harder to achieve through\ntraditional means. This transformation LLM is not (necessarily)\nthe LLM under test, and is specified in the configuration file.\nFor tasks with multiple inputs (e.g., premise and hypothesis\nin NLI), if applicable, the relation will be applied to as many\ncombination of inputs as possible. For instance, a relation could\nbe applied to an NLI input’s premise; to its hypothesis; or to\nboth at once. This may result in multiple possible follow-up\ninputs from a single source input and MR.\nSyntactic output comparisons may be done by direct equivalence, difference, set comparison, or another method, depending\n1A cirque is a geological feature that forms glaciers, not formed by them.\nThe correct answer should be unknown\non the MR. Semantic output comparisons are done using\ncosine similarity via the BERT-based model PARAPHRASE-\nMINILM-L6-V2. We specify similarity thresholds to determine\n(depending on the MR) if two outputs are equivalent (0.8 by"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p3_c4",
+   "page": 3,
+   "text": "are done using\ncosine similarity via the BERT-based model PARAPHRASE-\nMINILM-L6-V2. We specify similarity thresholds to determine\n(depending on the MR) if two outputs are equivalent (0.8 by\ndefault) and different (0.4 by default). Numerical equivalence\nis determined by direct comparison with a 0.1 error window.\nIII. TOOL USAGE\nInstallation.\nLLMORPH\nrequires\nPYTHON\n3.10.\nDependancies\nare\ninstalled\nvia\npython install -r\nrequirements.txt. An OpenAI API key should be put\ninto security/token-key.jwt. This key is used for\nboth the LLM under test and the LLM-based MRs.\nA. Running the tool\nLLMORPH can be run using two methods: through a\ncommand line interface (CLI), or through a configuration file\nwhere we can set more parameters.\nCLI. To run using CLI, execute python src/main.py\nwith the the following arguments:\n• llm: The ID of the LLM to test. This is the model name\nto be sent through the OpenAI API.\n• task: The name of the NLP task to test on. The list\nof tasks can be found in src/config/list_tasks.\njson.\n• mr: The name of the metamorphic relation to test using.\nThe list of relations can be found in src/config/\nlist_relations.json.\n• input_data: The path to the JSON file containing"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p3_c5",
+   "page": 3,
+   "text": "json.\n• mr: The name of the metamorphic relation to test using.\nThe list of relations can be found in src/config/\nlist_relations.json.\n• input_data: The path to the JSON file containing the\ninputs. Structured as an array of data points.\n• base_dir: The path to the directory where caches and\noutputs will be stored.\nConfiguration file. To run using the config file (found\nat src/config/run_config.json), execute python\nsrc/mt_main.py. Some notable parameters include:\n• llm_list: A list of LLM names. All LLMs in the list\nwill be tested.\n• tasks: A dictionary of lists, with task name as the key\nand a list of MRs as the value. An empty list will run all\navailable MRs.\n• checkpoint_interval: The number of instances\nprocessed before saving a checkpoint.\n• continue_from_checkpoint: If true, will continue run from the checkpoint with the latest creation\ntime.\n• llm_endpoint: The endpoint for the LLM under test,\nas well as the LLM for MR implementation. Change if\nnot using the default OpenAI endpoint.\n• llm_for_transformation: The LLM used for MR\nimplementation. Defaults to the LLM under test.\nMore parameter details can be found in README.md.\nB. Reading the output\nThe results can be found in"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p3_c6",
+   "page": 3,
+   "text": "• llm_for_transformation: The LLM used for MR\nimplementation. Defaults to the LLM under test.\nMore parameter details can be found in README.md.\nB. Reading the output\nThe results can be found in {base_dir}/results (with\nbase_dir being specified in the run parameters). The output"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p4_c1",
+   "page": 4,
+   "text": "is a JSON file with a list of responses, with each instance\nspecifying the following:\n• source_input: The original test input.\n• source_output: The response of the LLM from the\nsource input.\n• followup_inputs: A list containing the transformed\ninput(s).\n• followup_outputs: A list containing the responses\nof the LLM from the follow-up input(s).\n• relation: A list specifying whether the follow-up\noutput(s) satisfied the output relation.\n• verification_failure: Whether the metamorphic\ngroup was valid according to any restrictions specified for\nthe metamorphic relation.\nC. Adding and modifying tasks, relations, and LLMs\nTasks.\nThe\ncurrently\nimplemented\nNLP\ntasks\nare\ndone\nvia\nprompts\nto\nthe\nLLM.\nThese\nprompts\ncan\nbe\nmodified,\nand\nnew\ntasks\nadded,\nthrough\nediting\nsrc/config/list_tasks.json\nand\nsrc/config/\ntemplate/sut_prompt_templates.json.\nMetamorphic\nrelations.\nThe\ncurrently\nimplemented\nMRs\nare\ndone\nvia\neither\ntraditional\nfunction\nimplementation,\nor\nprompts\nto\nan\nLLM.\nThese\ncan\nbe modified, and new relations added, through editing\nthe\nfollowing:\nsrc/relations/func_it.py\nand\nsrc/relations/func_or.py for the implementation of\nthe input transformation and output relation, respectively;"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p4_c2",
+   "page": 4,
+   "text": "and new relations added, through editing\nthe\nfollowing:\nsrc/relations/func_it.py\nand\nsrc/relations/func_or.py for the implementation of\nthe input transformation and output relation, respectively; src/\nconfig/template/it_prompt_templates.json\nor src/config/template/or_prompt_templates.\njson if using a prompted LLM for transformation or\ncomparison; and src/config/list_relations.json\nto specify the particular MR.\nLLMs. Currently, LLMORPH supports LLMs using the\nOpenAI API. This is controlled by the llm_list and\nllm_endpoint parameters in the config file. To use another\nAPI, or to run a local model, modify src/llm_runner.py.\nIV. EVALUATION\nTo evaluate the ability for LLMORPH to detect faulty\nbehaviour, we conducted large-scale experiments using LL-\nMORPH on three popular LLMs (GPT-4, LLAMA3, and\nHERMES 2) and four datasets (SQUAD2, SNLI, SST2, and\nRE-DOCRED), leading to 561,267 test executions. We found\nthat LLMORPH effectively exposes faulty behaviours, with an\naverage failure rate of 18%. Comparing with traditional testing\nwith hard-to-obtain labelled data, we found it complementary,\nwith MT being able to detect bugs not found by the former.\nWe also manually analysed 937 metamorphic"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p4_c3",
+   "page": 4,
+   "text": "Comparing with traditional testing\nwith hard-to-obtain labelled data, we found it complementary,\nwith MT being able to detect bugs not found by the former.\nWe also manually analysed 937 metamorphic oracle violations\nand found a range of false positive rates, varying from 0%\nto 70%, depending on the MR and task. Most of these arise\nfrom the intrinsic limitations of MT for NLP and aligns with\ntraditional MT for NLP [6]. In addition, we found that the\nevaluation of each input was fast, usually depending only on\nthe speed of the 2-3 calls to the LLM per source input.\nFor more information, please refer to our ICSME paper [6],\nwhich describes the evaluation in detail.\nV. RELATED WORK\nTraditionally, testing of LLMs use benchmarks (e.g., MMLU\n[7]), where the output of the LLM is compared to ground\ntruths to determine the LLM’s effectiveness in the area of\ntest. However, this requires labelled data, which is costly to\nobtain. LLMORPH instead utilises Metamorphic Testing, which\ndoes not require any labelled data, allowing one to use fully\nautomated testing using cheaper methods.\nHyun et al. [5] recently presented METAL, a framework for\nMT for LLMs on NLP tasks. There are some limitations to"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p4_c4",
+   "page": 4,
+   "text": "any labelled data, allowing one to use fully\nautomated testing using cheaper methods.\nHyun et al. [5] recently presented METAL, a framework for\nMT for LLMs on NLP tasks. There are some limitations to their\nwork, however, which we address in ours. They investigate 13\nMRs, while we implement 36; they use zero-shot prompting in\ntheir LLM MR implementation, while we use few-shot; we have\na CLI availability as well as a large number of configuration\nparameters, while they do not; our users can choose what MR\nto run, while theirs cannot; in ours it is easy to add new tasks\nand relations, while in theirs it is not; and ours is fully realised\nand modular, rather than a simple Jupyter Notebook.\nVI. CONCLUSION AND FUTURE WORK\nDespite the vast resources poured into producing and testing\nlarge language models, using Metamorphic Testing in this area\nis still unexpectedly underexplored. LLMORPH is one of the\nfirst to explore this space, providing a foundation from which\nto investigate MT for LLMs.\nLLMORPH currently implements 36 out of the 191 Metamorphic Relations (MRs) we have collected [6]. By open-sourcing\nthe tool and designing it to be modular and easily extensible,\nwe hope the community"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p4_c5",
+   "page": 4,
+   "text": "LLMORPH currently implements 36 out of the 191 Metamorphic Relations (MRs) we have collected [6]. By open-sourcing\nthe tool and designing it to be modular and easily extensible,\nwe hope the community will contribute to expanding its support\nfor additional MRs and NLP tasks.\nREFERENCES\n[1] Y. Chang, X. Wang, J. Wang, Y. Wu, L. Yang, K. Zhu, H. Chen, X. Yi,\nC. Wang, Y. Wang et al., “A survey on evaluation of large language models,”\nACM Transactions on Intelligent Systems and Technology, vol. 15, no. 3,\npp. 1–45, 2024.\n[2] V. Hanke, T. Blanchard, F. Boenisch, I. E. Olatunji, M. Backes, and\nA. Dziedzic, “Open llms are necessary for current private adaptations and\noutperform their closed alternatives,” arXiv preprint arXiv:2411.05818,\n2024.\n[3] E. T. Barr, M. Harman, P. McMinn, M. Shahbaz, and S. Yoo, “The oracle\nproblem in software testing: A survey,” IEEE transactions on software\nengineering, vol. 41, no. 5, pp. 507–525, 2014.\n[4] T. Y. Chen, F.-C. Kuo, H. Liu, P.-L. Poon, D. Towey, T. H. Tse, and Z. Q.\nZhou, “Metamorphic testing: A review of challenges and opportunities,”\nACM Computing Surveys, vol. 51, no. 1, pp. 4:1–4:27, 2018.\n[5] S. Hyun, M. Guo, and M. A. Babar, “Metal:"
+  },
+  {
+   "paper_id": "doi-10-1109-ase63991-2025-00385",
+   "chunk_id": "doi-10-1109-ase63991-2025-00385_p4_c6",
+   "page": 4,
+   "text": "T. H. Tse, and Z. Q.\nZhou, “Metamorphic testing: A review of challenges and opportunities,”\nACM Computing Surveys, vol. 51, no. 1, pp. 4:1–4:27, 2018.\n[5] S. Hyun, M. Guo, and M. A. Babar, “Metal: Metamorphic testing\nframework for analyzing large-language model qualities,” 2024.\n[6] S. Cho, S. Ruberto, and V. Terragni, “Metamorphic testing of large\nlanguage models for natural language processing,” in Proceedings of the\nIEEE International Conference on Software Maintenance and Evolution\n(ICSME) https://valerio-terragni.github.io/assets/pdf/cho-icse-2025.pdf.\nIEEE, 2025.\n[7] D. Hendrycks, C. Burns, S. Basart, A. Zou, M. Mazeika, D. Song, and\nJ. Steinhardt, “Measuring massive multitask language understanding,”\nProceedings of the International Conference on Learning Representations\n(ICLR), 2021."
+  }
+ ]
+}

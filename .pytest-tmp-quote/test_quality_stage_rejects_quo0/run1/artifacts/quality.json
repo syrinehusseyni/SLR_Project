@@ -1,0 +1,121 @@
+{
+  "version": "quality-appraisal-v1",
+  "rubric_version": "slr-screening-quality-v1",
+  "judge_model": "judge-model",
+  "plan_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "papers": [
+    {
+      "paper_id": "P1",
+      "fingerprint": "ad8bad341ac80eb0d58e8145b23e189da4735fa5970059549a3e12d11d227fc0",
+      "status": "incomplete",
+      "review_item_id": "",
+      "assessments": [
+        {
+          "criterion_id": "Q1",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "A fabricated citation.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": false,
+          "status": "llm_error",
+          "note": "Citation absente du chunk source ou chunk_id incorrect; évaluation non acceptée.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q2",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q3",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q4",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q5",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q6",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        }
+      ],
+      "note": "Citation absente du chunk pour au moins un critère; relancez pour refaire cet article."
+    }
+  ],
+  "summary": {
+    "papers": 1,
+    "complete": 0,
+    "waiting_human": 0,
+    "incomplete": 1,
+    "rejected": 0,
+    "assessments": 6,
+    "accepted": 5,
+    "human_review": 0,
+    "rejected_items": 0,
+    "llm_errors": 1,
+    "ratings": {
+      "yes": 6,
+      "partial": 0,
+      "no": 0,
+      "not_reported": 0
+    },
+    "llm_calls": 1,
+    "tokens": 0
+  }
+}

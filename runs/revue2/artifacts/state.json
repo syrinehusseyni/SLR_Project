@@ -1,0 +1,38 @@
+{
+  "run_id": "revue2",
+  "topic": "Utilisation des grands modèles de langage (LLM) pour générer des tests unitaires de logiciels",
+  "stages": {
+    "questions": {
+      "name": "questions",
+      "state": "done",
+      "artifact": "questions",
+      "started_at": "2026-12-05T16:54:00+00:00",
+      "finished_at": "2026-12-05T16:54:24+00:00",
+      "error": ""
+    },
+    "protocol": {
+      "name": "protocol",
+      "state": "done",
+      "artifact": "protocol",
+      "started_at": "2026-12-05T16:57:50+00:00",
+      "finished_at": "2026-12-05T16:57:50+00:00",
+      "error": ""
+    },
+    "search": {
+      "name": "search",
+      "state": "done",
+      "artifact": "search",
+      "started_at": "2026-12-05T16:57:50+00:00",
+      "finished_at": "2026-12-05T16:58:52+00:00",
+      "error": ""
+    },
+    "screening": {
+      "name": "screening",
+      "state": "running",
+      "artifact": "",
+      "started_at": "2026-12-05T16:58:52+00:00",
+      "finished_at": "",
+      "error": ""
+    }
+  }
+}

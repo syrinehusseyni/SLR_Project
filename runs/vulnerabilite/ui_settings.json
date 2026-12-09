@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "options": {
+    "search": {
+      "results_per_query": 5
+    }
+  }
+}

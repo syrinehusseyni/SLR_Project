@@ -1,0 +1,121 @@
+{
+  "version": "quality-appraisal-v1",
+  "rubric_version": "slr-screening-quality-v1",
+  "judge_model": "judge-model",
+  "plan_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "papers": [
+    {
+      "paper_id": "P1",
+      "fingerprint": "ad8bad341ac80eb0d58e8145b23e189da4735fa5970059549a3e12d11d227fc0",
+      "status": "rejected",
+      "review_item_id": "G4:quality:P1:7c324c6c0f3f",
+      "assessments": [
+        {
+          "criterion_id": "Q1",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q2",
+          "rating": "partial",
+          "confidence": 0.8,
+          "rationale": "Only part of the dataset details are shown.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "rejected",
+          "note": "À revoir : rating partiel/négatif, confiance basse ou information non trouvée dans les extraits. Décision G4 : rejected par reviewer.",
+          "review_decision": "rejected",
+          "reviewer": "reviewer"
+        },
+        {
+          "criterion_id": "Q3",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q4",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q5",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        },
+        {
+          "criterion_id": "Q6",
+          "rating": "yes",
+          "confidence": 0.95,
+          "rationale": "The excerpt supports this criterion.",
+          "quote": "The study evaluated the screening workflow on a labeled dataset.",
+          "chunk_id": "P1_p1_c1",
+          "page": 1,
+          "quote_in_chunk": true,
+          "status": "accepted",
+          "note": "Citation retrouvée dans le chunk source.",
+          "review_decision": null,
+          "reviewer": ""
+        }
+      ],
+      "note": "Revoir les critères qualité Q2. Vérifier les citations dans le PDF; pour not_reported, vérifier le texte complet avant de confirmer l'absence."
+    }
+  ],
+  "summary": {
+    "papers": 1,
+    "complete": 0,
+    "waiting_human": 0,
+    "incomplete": 0,
+    "rejected": 1,
+    "assessments": 6,
+    "accepted": 5,
+    "human_review": 0,
+    "rejected_items": 1,
+    "llm_errors": 0,
+    "ratings": {
+      "yes": 5,
+      "partial": 1,
+      "no": 0,
+      "not_reported": 0
+    },
+    "llm_calls": 0,
+    "tokens": 0
+  }
+}

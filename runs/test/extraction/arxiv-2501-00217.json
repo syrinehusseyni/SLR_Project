@@ -1,0 +1,192 @@
+{
+ "paper_id": "arxiv-2501-00217",
+ "source_sha256": "544f8a7887964e5c47eaac47f3620005d03dd6d396b268131242058516d6dd75",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 6,
+ "pages_read": 6,
+ "page_chars": [
+  5463,
+  6008,
+  3222,
+  3639,
+  3378,
+  4131
+ ],
+ "repeated_lines": [],
+ "chunks": [
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p1_c1",
+   "page": 1,
+   "text": "The Potential of LLMs in Automating Software\nTesting: From Generation to Reporting\n1st Betim Sherifi\nElectrical Eng. and Computer Science\nFlorida Institute of Technology\nMelbourne, Florida\nbsherifi2023@my.fit.edu\n2nd Khaled Slhoub\nElectrical Eng. and Computer Science\nFlorida Institute of Technology\nMelbourne, Florida\nkslhoub@fit.edu\n2nd Fitzroy Nembhard\nElectrical Eng. and Computer Science\nFlorida Institute of Technology\nMelbourne, Florida\nfnembhard@fit.edu\nAbstract—Having a high quality software is essential in software engineering, which requires robust validation and verification processes during testing activities. Manual testing, while\neffective, can be time consuming and costly, leading to an\nincreased demand for automated methods. Recent advancements\nin Large Language Models (LLMs) have significantly influenced\nsoftware engineering, particularly in areas like requirements\nanalysis, test automation, and debugging. This paper explores\nan agent-oriented approach to automated software testing, using\nLLMs to reduce human intervention and enhance testing efficiency. The proposed framework integrates LLMs to generate\nunit tests, visualize call graphs, and automate test execution"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p1_c2",
+   "page": 1,
+   "text": "testing, using\nLLMs to reduce human intervention and enhance testing efficiency. The proposed framework integrates LLMs to generate\nunit tests, visualize call graphs, and automate test execution and\nreporting. Evaluations across multiple applications in Python and\nJava demonstrate the system’s high test coverage and efficient\noperation. This research underscores the potential of LLMpowered agents to streamline software testing workflows while\naddressing challenges in scalability and accuracy.\nIndex Terms—software testing, automation, agents, LLM,\nLarge Language Models\nI. INTRODUCTION\nSimilarly to other industries, ensuring that software products\nperform as intended and meet quality standards is a critical aspect of software engineering. Software engineers must ensure\nthat the development artifacts are defect-free and that the software system satisfies the specified business requirements. This\nchallenge is resolved during the software testing phase, where\na cross-examination of the implementation results against the\ndesired user requirements occurs; software testing, through\nvalidation and verification, portrays an accurate image of the\nquality of the software. Although ensuring a"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p1_c3",
+   "page": 1,
+   "text": "results against the\ndesired user requirements occurs; software testing, through\nvalidation and verification, portrays an accurate image of the\nquality of the software. Although ensuring a total absence of\nerrors and defects is virtually impossible, the goal is to identify\nand address as many detectable errors as possible prior to the\nrelease of the product to end users [6], [9].\nSince the early 1970s, the software industry’s focus on\ntesting has grown consistently, accompanied by ongoing advancements in the methods and practices employed in the field.\nIn fact, it is also considered one of the most important areas\nin the education of software engineering [7]. Due to the timeconsuming and costly nature of manual testing, particularly\nfor regression testing, the need for effective automated testing\napproaches has increasingly emerged. However, both manual\nand automated approaches have the potential to improve or\nrestrict the efficiency of the test. Although automated testing\nmay appear to be a straightforward alternative to manual\nmethods, it is not a complete substitute. For example, in GUI\ntesting, automation tools can help with specific tasks, but\ncannot provide a fully"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p1_c4",
+   "page": 1,
+   "text": "appear to be a straightforward alternative to manual\nmethods, it is not a complete substitute. For example, in GUI\ntesting, automation tools can help with specific tasks, but\ncannot provide a fully comprehensive testing process without\nhuman involvement [8].\nA software agent is a flexible and autonomous entity that\ninteracts directly with their environment, receives input from\nsensors, and influences it through actuators [13]. A multiagent system (MAS), in contrast, comprises a collection of\ndistinct agents that collaborate through communication and\ninformation exchange to accomplish tasks that exceed the\ncapabilities of a single agent.\nSignificant advancements in machine learning and natural language processing techniques, combined with increased\ncomputational power and the availability of extensive training datasets, have driven the development of Large Language Models (LLMs). These models are capable of generating human-like text, often making the distinction between\nmachine-generated and human-created content challenging.\nThe advent of LLMs has proven to be highly beneficial\nacross various domains of software engineering, including\nsoftware implementation (e.g., code"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p1_c5",
+   "page": 1,
+   "text": "and human-created content challenging.\nThe advent of LLMs has proven to be highly beneficial\nacross various domains of software engineering, including\nsoftware implementation (e.g., code completion, generation,\nand summarization), software maintenance, quality assurance,\nand requirements engineering. For example, in requirements\nengineering, tools such as ChatGPT and Gemini are particularly effective in resolving ambiguities in specifications\nand categorizing requirements as either functional or nonfunctional. [10].\nBuilding on the capabilities of LLMs and using recent\nadvances in automated testing tools, this research proposes\na multi-agent-based software testing approach powered by\nadvanced LLMs. Unlike traditional automated methods where\ntest cases are written by software developers or testers, our\napproach leverages LLMs to generate tests dynamically, significantly reducing the need for manual input and minimizing the\ntime required for test case creation and execution. The primary\nobjective is to reduce reliance on human intervention while\ndelivering a comprehensive framework for automated software\ntesting. The research aims to demonstrate how integrating\nLLMs into a"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p1_c6",
+   "page": 1,
+   "text": "primary\nobjective is to reduce reliance on human intervention while\ndelivering a comprehensive framework for automated software\ntesting. The research aims to demonstrate how integrating\nLLMs into a multi-agent system can transform software testing\nfrom a primarily reactive and manual process to a proactive,\nintelligent, and more autonomous quality assurance mechanism. This approach seeks to address critical challenges in\narXiv:2501.00217v1 [cs.SE] 31 Dec 2024"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p2_c1",
+   "page": 2,
+   "text": "software testing, including test case design and comprehensive\ncoverage, by generating test cases, identifying edge scenarios,\nand providing a rationale behind the tests.\nThe structure of this paper is organized as follows. Section 2\nprovides a discussion of related prior work. Section 3 outlines\nthe proposed methodology and summarizes the results. Section\n4 evaluates the proposed methodology through case studies.\nFinally, Section 5 concludes the paper with final remarks.\nII. RELATED WORK\nThis section presents a review of pertinent research studies\nin the domain of software testing, with a particular focus on\nAgent-Based Software Testing (ABST). The analysis encompasses existing methodologies, including those LLM Models\nas well as more conventional approaches that do not incorporate such models.\nA. Traditional Approaches to Agent-Based Software Testing\nAgent-Based Software Testing (ABST) refers to the application of agent-based systems—encompassing software agents,\nintelligent agents, autonomous agents, and multi-agent systems—to address challenges in software testing. ABST aims\nto enhance the testing process by automating complex and\nresource-intensive testing tasks, thereby"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p2_c2",
+   "page": 2,
+   "text": "autonomous agents, and multi-agent systems—to address challenges in software testing. ABST aims\nto enhance the testing process by automating complex and\nresource-intensive testing tasks, thereby improving efficiency\nand accuracy [1]. This approach has attracted interest since\n1999, with research activity reaching notable peaks over the\npast decade. The majority of ABST studies emphasize systemlevel testing, with Java serving as the predominant target\nlanguage. Nevertheless, other programming languages, such\nas C, C++, Python, and Perl, have also been explored. In [2],\nthe authors propose an agent-based framework designed for\nthe automated testing of web-based systems. The framework\nincorporates multiple agents, including the Test Runtime Environment (TRE) agent, which serves as the central component\nof the system, as well as the Test Script Generator, Test Executor (TE) agents, and the Dashboard agent. These agents work\ncollaboratively to execute and monitor the testing processes.\nSimilarly, [11] introduces a multi-agent-based software environment tailored for web-based applications, in which agents\ncan dynamically join or leave the system. Communication\namong agents is structured"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p2_c3",
+   "page": 2,
+   "text": "[11] introduces a multi-agent-based software environment tailored for web-based applications, in which agents\ncan dynamically join or leave the system. Communication\namong agents is structured across three layers: the lowest layer\nfacilitates message transmission between agents, the middle\nlayer defines message content and ontology, and the highest\nlayer employs communication protocols grounded in speechact theory. An alternative approach is presented in [3], where\nthe authors developed multiple agents to test an industrial\ncoffee machine. Each agent represents a software module and\nemploys fuzzy logic to prioritize software tests based on fault\nprobabilities.\nB. Enhancing Agent-Based Software Testing with Large Language Models (LLMs)\nA study by [4] explores the practical application of Large\nLanguage Models in software testing within the software\nindustry. Drawing insights from 83 completed questionnaires\nsubmitted by experienced and diverse professionals in the field,\nthe research seeks to understand the extent and manner in\nwhich software testing practitioners utilize LLMs across different phases of the software testing lifecycle. The anonymous\nsurvey gathered data on"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p2_c4",
+   "page": 2,
+   "text": "research seeks to understand the extent and manner in\nwhich software testing practitioners utilize LLMs across different phases of the software testing lifecycle. The anonymous\nsurvey gathered data on participants’ usage of LLMs in testing\nactivities, the specific tools employed, and their perspectives\non the potential of LLMs in this domain. The findings indicate\nthat while 52% of respondents have not yet utilized LLMs\nfor testing, 48% have integrated these models into various\nactivities, including requirements analysis, test plan development, and test automation. Tools such as ChatGPT and GitHub\nCopilot were frequently mentioned. The study concludes that\nLLMs hold significant promise as tools for enhancing software\ntesting practices. However, the authors caution against indiscriminate usage, particularly in scenarios involving sensitive\ninformation, underscoring the need for careful consideration\nin such contexts. A recent comprehensive review by [12]\nanalyzed 102 research papers, including 82 published in 2023,\nfocused on the application of Large Language Models (LLMs)\nin software testing. The review highlights the utility of LLMs\nin mid-phase software testing activities, such"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p2_c5",
+   "page": 2,
+   "text": "including 82 published in 2023,\nfocused on the application of Large Language Models (LLMs)\nin software testing. The review highlights the utility of LLMs\nin mid-phase software testing activities, such as generating unit\ntest cases, crafting test assertions, and producing system test\ninputs. Furthermore, LLMs are identified as valuable tools in\nlater stages of the software testing lifecycle, providing support\nfor bug analysis, debugging, and automated repair processes.\nIn [5], the researchers introduced Kashef, a tool designed to\nassist software testers in designing, generating, and executing\ntest cases, with a particular focus on web microservices applications. Kashef employs a multi-agent architecture comprising\ntwo agents powered by Large Language Models (LLMs)—the\nTest Engineer and the HTML Interpreter—alongside a non-\nLLM agent, the Code Executor. The tool integrates various\nLLMs, including GPT-3.5, GPT-4, CodeLlama, and Llama2,\nin conjunction with supporting libraries such as LangGraph\nfor machine learning functionalities and Selenium for testing\npurposes.\nIII. PROPOSED METHODOLOGY\nA. High Level Architecture Description\nAs depicted in Fig. 1, the proposed architecture"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p2_c6",
+   "page": 2,
+   "text": "as LangGraph\nfor machine learning functionalities and Selenium for testing\npurposes.\nIII. PROPOSED METHODOLOGY\nA. High Level Architecture Description\nAs depicted in Fig. 1, the proposed architecture consists\nof four primary components, each playing a unique role in\ncoordinating and enhancing the automated software testing\nframework.\n1) Audio WebClient: A foundational web application designed to capture user inputs, either through voice\ncommands or text. Its primary role is to initiate the\ntesting workflow by sending an HTTP GET request to\nthe Software Testing Agent.\n2) Software Testing Agent: It serves as the system’s core\ncomponent, hosting the primary logic and coordinating\ninteractions between various components. The Software\nTesting Agent functions as an abstraction layer for\nsmaller subcomponents tasked with key operations such\nas generating test scripts, executing tests, and creating\nbug reports.\n3) Large Language Models (LLMs): LLMs are integral\nto the proposed automated testing framework. The Soft-"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p3_c1",
+   "page": 3,
+   "text": "Text Executor And\nReporting\nComponent\nLocal Development\nEnvironment\nHTTP GET Request\nAudio WebClient\nSoftware Testing Agent\nHTTP Response (PDF)\nLarge Language\nModels\nTest Generation\nComponent\nFig. 1. The high-level architecture of the proposed framework\nware Testing Agent leverages LLMs for various tasks,\nincluding extracting key entities from user commands to\nstreamline operations, generating customized unit tests\ntailored to specific requirements, and producing DOT\ngraphs to visualize the application’s call graph.\n4) The\nDevelopment\nEnvironment: It serves as the\nworkspace housing the project code to be tested. This\ncomponent facilitates automated testing by providing access to the target project, executing generated test cases,\nand displaying testing results and coverage metrics.\nB. Low Level Architecture Description\nThe low-level architecture, illustrated in Fig. 2, provides\na detailed overview of the entire workflow, highlighting the\nresponsibilities of each module and their interactions within\nthe system. The process is initiated by the Client, typically\nthrough a voice command. The user prompt is received by the\nTest Generator API, which represents the entry point for the"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p3_c2",
+   "page": 3,
+   "text": "within\nthe system. The process is initiated by the Client, typically\nthrough a voice command. The user prompt is received by the\nTest Generator API, which represents the entry point for the\ntesting framework. The prompt is forwarded to the integrated\nLLMs, where entities such as the project name, the specific\nsubfolder and the programming language of the project are\nextracted. Once the LLM identifies those entities, the FileLocator module is activated, which locates the specified project\nfolder and locates the files within it.\nFollowing that, the contents of these files are extracted\nand are sent as a prompt to the LLM, with the objective\nof generating unit tests and their accompanying rationale,\nusing Gemini in our case. Additionally, the LLM generates\na DOT graph string to help visualize a call graph of the\ncode base interactions. After receiving the generated test\nscripts, the test files are created within the project. Next, the\nPDF Report Generator is activated, which as a first step\norders the Test Executor to execute the newly created test\nfiles. Details results of the test runs, including code coverage\nmetrics are provided by the Test Executor. Upon receiving this"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p3_c3",
+   "page": 3,
+   "text": "a first step\norders the Test Executor to execute the newly created test\nfiles. Details results of the test runs, including code coverage\nmetrics are provided by the Test Executor. Upon receiving this\ninformation, the Report Generator creates a comprehensive\nPDF report including test results, the rationales, code coverage\nand the generated call graph. This report is then returned to\nthe user, finalizing the whole workflow.\nIV. CASE STUDY AND RESULTS\nTo evaluate the performance of this system, numerous\nexperiments were executed across four different applications.\nTwo of the projects were implemented in Python and the\nother two in Java. The smaller applications included a Python\napplication, labeled Experiment, offering basic calculator functionalities such as addition, multiplication, and Fibonacci\nsequence generation, and a Java application, StudentAverage,\ndesigned to calculate students’ average grades across courses.\nThe more complex projects were also split by language: a\nPython-based cinema management system facilitating movie\nrentals and a Java-based library management system with\nanalogous features. Prompts of various formats were used to\ninitiate the application’s execution."
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p3_c4",
+   "page": 3,
+   "text": "cinema management system facilitating movie\nrentals and a Java-based library management system with\nanalogous features. Prompts of various formats were used to\ninitiate the application’s execution. Examples include requests"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p4_c1",
+   "page": 4,
+   "text": "Client\nTest\nGenerator Api\nInitiate\nRetrieve Components\nReturn Components\nGenerate Tests\nLocate Folder\nReturn Folder Location\nTest Scripts\nGenerate Call Graph\nCall Graph String\nGenerate PDF Report\nExecute Tests\nResults & Coverage\nPDF Report\nPDF Report\nLLM\nFileLocator\nPDF Report\nGenerator\nTest Executor\nFig. 2. The low-level architecture of the proposed framework\nsuch as “Please create unit tests for the project Library under\nthe folder management, written in Java”, and ”Write Pythonbased tests for the cinema project, specifically for the models\nfolder.”\nA. Report description\nThe generated output of the system is a structured PDF report, presenting detailed insights regarding the testing process\nand results. It begins with listing the Test Rationale of each\nfile and its functions. For every function, it describes the basic\ntest cases and any applicable edge cases. This is followed by\nthe Test Results section, which lists all executed test cases.\nEach test case is marked as Passed (highlighted in green) or\nFailed (highlighted in red), with additional details provided for\nany failures. Next, the Coverage Table summarizes the testing\ncoverage, shoeing percentages, statements tested, and"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p4_c2",
+   "page": 4,
+   "text": "in green) or\nFailed (highlighted in red), with additional details provided for\nany failures. Next, the Coverage Table summarizes the testing\ncoverage, shoeing percentages, statements tested, and missed\nstatements for each test file, along with an overall summary.\nFinally, the report concludes with a Call Graph that visualizes\nthe code interactions. For future improvements, the call graph\ncould be enhanced with a heatmap overlay, highlighting areas\nmore prone to errors and requiring additional testing.\nFor example, in the cinema management project, the rationale for the ”test rent movie” function in the Library class\nincludes the following scenarios:\n• Basic case: “Tests renting an available movie to an\nexisting member.”\n• Edge cases: “Tests renting a non-existent movie, renting\na movie to a non-existent member, and renting an already\nrented movie.”\nIn contrast, a simpler example can be seen in the library\nmanagement project for the getTitle function in the Book class:\n• Basic case: “Tests retrieving the book title after object\ncreation.”\n• Edge cases: Not applicable.\nB. Performance Analysis\nThe system’s performance was assessed by logging detailed\ntiming information for each"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p4_c3",
+   "page": 4,
+   "text": "“Tests retrieving the book title after object\ncreation.”\n• Edge cases: Not applicable.\nB. Performance Analysis\nThe system’s performance was assessed by logging detailed\ntiming information for each execution, including the duration\nof operations such as component retrieval, unit test generation,\nand test execution. Additionally, test coverage and the overall\nexecution status were recorded and categorized as either successful—when all steps, including test generation, execution,\nand PDF report generation, were completed successfully—or\nfailed. Out of 20 executions on the Python projects, the system\ncompleted all runs without any failures. In contrast, 3 failures\nwere observed out of 24 executions for the Java projects. These\nfailures were primarily caused by ambiguous prompts, which\nhindered the accurate identification of necessary components,\nor by generated test scripts containing compilation errors,\nleading to failures during test execution.\nThe average total execution time for each run was approximately 83.5 seconds. The largest portion of this time, about\n62.8 seconds on average, was dedicated to test generation\nby the LLM, which included generating rationales. This was"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p4_c4",
+   "page": 4,
+   "text": "each run was approximately 83.5 seconds. The largest portion of this time, about\n62.8 seconds on average, was dedicated to test generation\nby the LLM, which included generating rationales. This was\nfollowed by folder location, taking an average of 9.7 seconds,\nDOT graph generation at 5.4 seconds, and test execution at\n3.2 seconds. Retrieving components required 1.3 seconds on\naverage, while both PDF report creation and writing test files\ntook less than a second each.\nWhen comparing the average total execution time by programming language, Java executions averaged 86.7 seconds,\nwhile Python executions averaged 80 seconds. Interestingly,"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p5_c1",
+   "page": 5,
+   "text": "Fig. 3. Average time for operations (in seconds)\nTABLE I\nPROJECT METRICS COMPARISON\nProject\nLanguage\nLoC\nTotal Time\nTests Gen.\nDot Graph\nEntity Retrieval\nTest Exec.\nPDF Report\nCoverage %\nLibrarySystem\nJava\n269\n119.06\n92.54\n7.57\n1.44\n5.39\n2.01\n94.67\nStudentManager\nJava\n114\n62.55\n39.79\n5.08\n1.36\n5.48\n0.75\n100.00\ncinema\nPython\n183\n110.13\n92.43\n5.83\n1.33\n0.79\n0.65\n88.30\nexperiment\nPython\n47\n49.78\n34.17\n3.44\n1.33\n0.96\n0.28\n98.60\nthe time taken for test generation by the LLM was nearly\nidentical for both languages, with Java averaging 62.4 seconds\nand Python 63.3 seconds. Most operations across the two\nprogramming languages showed similar average durations.\nHowever, a notable difference was observed in the test execution phase, where Java required an average of 5.44 seconds,\ncompared to only 0.87 seconds for Python. This discrepancy in\ntest execution time accounts for the gap in the overall average\nexecution times between the two languages, as other operation\ntimes remained consistent, as shown in Fig. 3.\nAs anticipated, the average time for test generation varied\nsignificantly across projects, with more complex projects requiring substantially more time. For example, LibrarySystem"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p5_c2",
+   "page": 5,
+   "text": "as shown in Fig. 3.\nAs anticipated, the average time for test generation varied\nsignificantly across projects, with more complex projects requiring substantially more time. For example, LibrarySystem\naveraged 92.54 seconds, Cinema 92.43 seconds, StudentManager 39.79 seconds, and Experiment 34.17 seconds. This\nvariation is due to the greater number of files and increased\nlogical complexity in the more complex projects. A summary\nof this analysis is presented in TABLE I.\nHowever, test execution times were relatively consistent\nacross projects of the same programming language, even\nthough varying in complexity. As noted earlier, Java projects\nhad higher execution times, with LibrarySystem averaging\n5.39 seconds and StudentManager 5.48 seconds. In contrast,\nPython projects showed much lower execution times, with\nCinema averaging 0.79 seconds and Experiment 0.96 seconds.\nThe overall test coverage across all projects was notably\nhigh, reflecting the effectiveness of the generated test cases.\nWhen grouped by project, the coverage percentages revealed\nsome variation. StudentManager achieved full coverage at\n100%, while Experiment followed closely with 98.6%. LibrarySystem exhibited"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p5_c3",
+   "page": 5,
+   "text": "cases.\nWhen grouped by project, the coverage percentages revealed\nsome variation. StudentManager achieved full coverage at\n100%, while Experiment followed closely with 98.6%. LibrarySystem exhibited slightly lower coverage at 94.67%,\nand Cinema recorded the lowest coverage at 88.3%. This is\nsummarized in TABLE I.\nWhen analyzing the results by programming language, Java\nprojects demonstrated slightly higher average coverage at\n97.71% compared to Python projects, which averaged 93.45%.\nThis difference highlights potential language-specific factors\ninfluencing coverage, such as testing frameworks or execution times. Despite this variation, both languages consistently\ndelivered high coverage, ensuring reliable testing across all\nprojects.\nTo evaluate the performance of an alternative LLM, such\nas ChatGPT, we tasked it with generating test cases for\nthe LibrarySystem project. The total generation time was\napproximately 3 minutes, which is twice as long as the average\ntime observed with Gemini. Despite the longer duration, the\ntest coverage achieved was impressively high at 98%. Notably,\nthe ChatGPT Web Application was used for this task instead\nof the API, and the additional rendering"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p5_c4",
+   "page": 5,
+   "text": "Despite the longer duration, the\ntest coverage achieved was impressively high at 98%. Notably,\nthe ChatGPT Web Application was used for this task instead\nof the API, and the additional rendering process may have\ncontributed to the increased generation time.\nV. CONCLUSION\nThis article highlights the significant potential of LLMpowered agents in automating various software testing ac-"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p6_c1",
+   "page": 6,
+   "text": "tivities, such as test generation, execution, and reporting.\nThe proposed framework achieved impressive success rates,\nwith no failures observed in Python applications and a high\nsuccess rate recorded for Java applications. Average execution\ntimes were 80 seconds for Python projects and 86.7 seconds\nfor Java projects. The system also demonstrated strong test\ncoverage, averaging 97.71% for Java projects and 93.45% for\nPython projects, showcasing its effectiveness in identifying\ncomprehensive testing scenarios.\nDespite its successes, the framework has notable areas for\nenhancement. Failures in Java executions, attributed to ambiguous prompts and compilation errors in generated scripts,\npoint to the need for enhanced natural language processing and\nimproved syntax accuracy. Moreover, the framework currently\nfocuses exclusively on unit testing, leaving integration and\nsystem-level testing unexplored. While the call graph visualization is helpful, it could be enhanced with a heatmap\noverlay to identify areas more prone to defects. Incorporating\nrequirement specification documents as prompts could further\nrefine the precision and relevance of the generated test cases.\nFuture work aims"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p6_c2",
+   "page": 6,
+   "text": "to identify areas more prone to defects. Incorporating\nrequirement specification documents as prompts could further\nrefine the precision and relevance of the generated test cases.\nFuture work aims to address these limitations by extending\nlanguage support and introducing additional test types. Despite\nthese challenges, this research lays a solid foundation for\nLLM-assisted automated testing, demonstrating the potential\nof LLMs to minimize human intervention, boost efficiency,\nand improve testing quality.\nREFERENCES\n[1] P. P. Kumaresen, M. Frasheri, and E. P. Enoiu, “Agent-Based Software\nTesting: A Definition and Systematic Mapping Study,” in 2020 IEEE\n20th International Conference on Software Quality, Reliability and\nSecurity Companion (QRS-C), Dec. 2020, pp. 24–31.\n[2] S. Paydar and M. Kahani, “An Agent-Based Framework for Automated\nTesting of Web-Based Systems,” JSEA, vol. 4, pp. 86–94, 2011.\n[3] C. Malz, N. Jazdi, and P. Gohner, “Prioritization of Test Cases Using Software Agents and Fuzzy Logic,” in 2012 IEEE Fifth International Conference on Software Testing, Verification and Validation, pp.\n483–486, 2012.\n[4] R. Santos, I. Santos, C. Magalhaes, and R. de Souza Santos, “Are"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p6_c3",
+   "page": 6,
+   "text": "and Fuzzy Logic,” in 2012 IEEE Fifth International Conference on Software Testing, Verification and Validation, pp.\n483–486, 2012.\n[4] R. Santos, I. Santos, C. Magalhaes, and R. de Souza Santos, “Are We\nTesting or Being Tested? Exploring the Practical Applications of Large\nLanguage Models in Software Testing,” in 2024 IEEE Conference on\nSoftware Testing, Verification and Validation (ICST), May 2024, pp.\n353–360.\n[5] M. Almutawa, Q. Ghabrah, and M. Canini, “Towards LLM-Assisted\nSystem Testing for Microservices,” in 2024 IEEE 44th International\nConference on Distributed Computing Systems Workshops (ICDCSW),\n2024, pp. 29–34.\n[6] K. B¨ackstr¨om, “Industrial Surveys on Software Testing Practices: A\nLiterature Review,” University of Helsinki, 2022.\n[7] M. S´anchez-Gord´on, L. Rijal, and R. Colomo-Palacios, “Beyond technical skills in software testing: Automated versus manual testing,” in\nIEEE/ACM 42nd International Conference on Software Engineering\nWorkshops, 2020, pp. 161–164.\n[8] O. Taipale, J. Kasurinen, K. Karhu, and K. Smolander, “Trade-off\nbetween automated and manual software testing,” International Journal\nof System Assurance Engineering and Management, vol. 2, pp. 114–125,"
+  },
+  {
+   "paper_id": "arxiv-2501-00217",
+   "chunk_id": "arxiv-2501-00217_p6_c4",
+   "page": 6,
+   "text": "Taipale, J. Kasurinen, K. Karhu, and K. Smolander, “Trade-off\nbetween automated and manual software testing,” International Journal\nof System Assurance Engineering and Management, vol. 2, pp. 114–125,\n2011.\n[9] M. A. Jamil, M. Arif, N. S. Awang Abubakar, and A. Ahmad, “Software\nTesting Techniques: A Literature Review,” in 2016 6th International\nConference on Information and Communication Technology for The\nMuslim World (ICT4M), 2016, pp. 177–182.\n[10] X. Hou et al., “Large Language Models for Software Engineering: A\nSystematic Literature Review,” 2024.\n[11] Q. Huo, H. Zhu, and S. Greenwood, “A multi-agent software engineering\nenvironment for testing Web-based applications,” in Proceedings 27th\nAnnual International Computer Software and Applications Conference.\nCOMPAC 2003, pp. 210–215, 2003.\n[12] J. Wang et al., “Software Testing With Large Language Models: Survey,\nLandscape, and Vision,” IEEE Transactions on Software Engineering,\nvol. 50, no. 4, pp. 911–936, 2024.\n[13] B. Parasumanna Gokulan and D. Srinivasan, “An Introduction to Multi-\nAgent Systems,” in Studies in Computational Intelligence, vol. 310, pp.\n1–27, 2010."
+  }
+ ]
+}

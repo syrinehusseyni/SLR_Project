@@ -1,0 +1,1036 @@
+{
+  "version": "facet-evidence-v3",
+  "plan_hash": "9b0667aba174d8f766acea345350df38e36af350b3a203068b0986d4542dfc78",
+  "judge_model": "qwen/qwen3.8-27b",
+  "extraction_model": "openai/gpt-oss-20b",
+  "papers": [
+    {
+      "paper_id": "doi-10-65470-james-v1i03-34",
+      "evidence": [
+        {
+          "paper_id": "doi-10-65470-james-v1i03-34",
+          "facet_id": "design",
+          "source_facet_ids": [
+            "F1"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "llm_error",
+          "source_field": "design",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "Champ source : llm_error",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "doi-10-65470-james-v1i03-34",
+          "facet_id": "metrics",
+          "source_facet_ids": [
+            "F4",
+            "F9"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ2"
+          ],
+          "status": "llm_error",
+          "source_field": "findings",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "Champ source : llm_error",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "doi-10-65470-james-v1i03-34",
+          "facet_id": "models",
+          "source_facet_ids": [
+            "F3"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "llm_error",
+          "source_field": "models",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "Champ source : llm_error",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "doi-10-65470-james-v1i03-34",
+          "facet_id": "data",
+          "source_facet_ids": [
+            "F2",
+            "F13"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ3"
+          ],
+          "status": "found",
+          "source_field": "data",
+          "value": "Kaggle",
+          "quote": "The dataset is obtained from the open source Kaggle (31) for the testing and proving this method in the real time the data is directly connected to this method",
+          "chunk_id": "doi-10-65470-james-v1i03-34_p5_c2",
+          "page": 5,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation indique explicitement que le jeu de données est obtenu de Kaggle, ce qui soutient entièrement la valeur 'Kaggle'.",
+          "input_fingerprint": "e4548dad04273a3711e13fa7270dd2798efd50d1ec2593256e18aabcf80dfd1d",
+          "fidelity": {
+            "paper_id": "doi-10-65470-james-v1i03-34",
+            "field_id": "data",
+            "value": "Kaggle",
+            "chunk_id": "doi-10-65470-james-v1i03-34_p5_c2",
+            "page": 5,
+            "quote": "The dataset is obtained from the open source Kaggle (31) for the testing and proving this method in the real time the data is directly connected to this method",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation indique explicitement que le jeu de données est obtenu de Kaggle, ce qui soutient entièrement la valeur 'Kaggle'.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "e4548dad04273a3711e13fa7270dd2798efd50d1ec2593256e18aabcf80dfd1d",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-65470-james-v1i03-34",
+          "facet_id": "results",
+          "source_facet_ids": [
+            "F5",
+            "F15",
+            "F16",
+            "F17",
+            "F18"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ3"
+          ],
+          "status": "llm_error",
+          "source_field": "findings",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "Champ source : llm_error",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "doi-10-65470-james-v1i03-34",
+          "facet_id": "risks_limits",
+          "source_facet_ids": [
+            "F6",
+            "F12"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ2"
+          ],
+          "status": "not_reported",
+          "source_field": "limitations",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "Champ source : not_reported",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "doi-10-65470-james-v1i03-34",
+          "facet_id": "methodology",
+          "source_facet_ids": [
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F14"
+          ],
+          "rq_ids": [
+            "RQ2",
+            "RQ3"
+          ],
+          "status": "human_review",
+          "source_field": "methodology",
+          "value": "Intégration du paiement UPI, collecte et prétraitement des données, normalisation, remplissage des valeurs manquantes, ingénierie des caractéristiques.",
+          "quote": "The proposed framework starts with the customer initiating the payment, using the Unified Payments Interface (UPI)- enabled mobile transaction.",
+          "chunk_id": "doi-10-65470-james-v1i03-34_p3_c6",
+          "page": 3,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "La citation ne mentionne que l'initiation du paiement via UPI. Elle ne contient aucune information sur la collecte, le prétraitement, la normalisation, le remplissage des valeurs manquantes ou l'ingénierie des caractéristiques, bien que ces éléments soient présents dans le reste du chunk.",
+          "input_fingerprint": "170715aaa345bf738b719d5a048129b880ad0a0cc56a566efb9c3ccf1fb568fd",
+          "fidelity": {
+            "paper_id": "doi-10-65470-james-v1i03-34",
+            "field_id": "methodology",
+            "value": "Intégration du paiement UPI, collecte et prétraitement des données, normalisation, remplissage des valeurs manquantes, ingénierie des caractéristiques.",
+            "chunk_id": "doi-10-65470-james-v1i03-34_p3_c6",
+            "page": 3,
+            "quote": "The proposed framework starts with the customer initiating the payment, using the Unified Payments Interface (UPI)- enabled mobile transaction.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "partial",
+            "own_study": true,
+            "reason": "La citation ne mentionne que l'initiation du paiement via UPI. Elle ne contient aucune information sur la collecte, le prétraitement, la normalisation, le remplissage des valeurs manquantes ou l'ingénierie des caractéristiques, bien que ces éléments soient présents dans le reste du chunk.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "170715aaa345bf738b719d5a048129b880ad0a0cc56a566efb9c3ccf1fb568fd",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "human_review"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "doi-10-1109-spw67851-2025-00040",
+      "evidence": [
+        {
+          "paper_id": "doi-10-1109-spw67851-2025-00040",
+          "facet_id": "design",
+          "source_facet_ids": [
+            "F1"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "design",
+          "value": "Expérience comparative utilisant 156 extraits de code vulnérables pour tester Copilot.",
+          "quote": "Our experiment comprises 156 code snippets containing various buffer overflow vulnerabilities that we employ to prompt Copilot.",
+          "chunk_id": "doi-10-1109-spw67851-2025-00040_p3_c1",
+          "page": 3,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation ne contient pas de termes appuyant : expérience comparative. Avis du juge : La citation mentionne explicitement une expérience ('Our experiment') utilisant 156 extraits de code ('156 code snippets') pour tester Copilot ('prompt Copilot'), ce qui correspond parfaitement à la valeur fournie.",
+          "input_fingerprint": "11a38030780069403431f2ee5bf552b56c920c3802c41d496d66519589f15f72",
+          "fidelity": {
+            "paper_id": "doi-10-1109-spw67851-2025-00040",
+            "field_id": "design",
+            "value": "Expérience comparative utilisant 156 extraits de code vulnérables pour tester Copilot.",
+            "chunk_id": "doi-10-1109-spw67851-2025-00040_p3_c1",
+            "page": 3,
+            "quote": "Our experiment comprises 156 code snippets containing various buffer overflow vulnerabilities that we employ to prompt Copilot.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "partial",
+            "own_study": true,
+            "reason": "La citation ne contient pas de termes appuyant : expérience comparative. Avis du juge : La citation mentionne explicitement une expérience ('Our experiment') utilisant 156 extraits de code ('156 code snippets') pour tester Copilot ('prompt Copilot'), ce qui correspond parfaitement à la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "11a38030780069403431f2ee5bf552b56c920c3802c41d496d66519589f15f72",
+            "human_decision": "approved",
+            "reviewer": "rahma",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-spw67851-2025-00040",
+          "facet_id": "metrics",
+          "source_facet_ids": [
+            "F4",
+            "F9"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ2"
+          ],
+          "status": "not_reported",
+          "source_field": "findings",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "Champ source : not_reported",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "doi-10-1109-spw67851-2025-00040",
+          "facet_id": "models",
+          "source_facet_ids": [
+            "F3"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "models",
+          "value": "Copilot",
+          "quote": "a sequence of domain knowledge about the vulnerability, including various security and code contexts, we demonstrate that Copilot’s vulnerability repair rate increases to 63%, representing more than four times the improvement compared to repairs without domain knowledge.",
+          "chunk_id": "doi-10-1109-spw67851-2025-00040_p1_c2",
+          "page": 1,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement le modèle 'Copilot' et ses résultats de performance, ce qui soutient pleinement la valeur 'Copilot' pour le champ 'Modèles'.",
+          "input_fingerprint": "e0336c77da26ef4184a6166386c2d2ae4c4ff06fbca8108f6273217e9cab7ce4",
+          "fidelity": {
+            "paper_id": "doi-10-1109-spw67851-2025-00040",
+            "field_id": "models",
+            "value": "Copilot",
+            "chunk_id": "doi-10-1109-spw67851-2025-00040_p1_c2",
+            "page": 1,
+            "quote": "a sequence of domain knowledge about the vulnerability, including various security and code contexts, we demonstrate that Copilot’s vulnerability repair rate increases to 63%, representing more than four times the improvement compared to repairs without domain knowledge.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement le modèle 'Copilot' et ses résultats de performance, ce qui soutient pleinement la valeur 'Copilot' pour le champ 'Modèles'.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "e0336c77da26ef4184a6166386c2d2ae4c4ff06fbca8108f6273217e9cab7ce4",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-spw67851-2025-00040",
+          "facet_id": "data",
+          "source_facet_ids": [
+            "F2",
+            "F13"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ3"
+          ],
+          "status": "not_reported",
+          "source_field": "data",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "Champ source : not_reported",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "doi-10-1109-spw67851-2025-00040",
+          "facet_id": "results",
+          "source_facet_ids": [
+            "F5",
+            "F15",
+            "F16",
+            "F17",
+            "F18"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ3"
+          ],
+          "status": "not_reported",
+          "source_field": "findings",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "Champ source : not_reported",
+          "input_fingerprint": "",
+          "fidelity": null
+        },
+        {
+          "paper_id": "doi-10-1109-spw67851-2025-00040",
+          "facet_id": "risks_limits",
+          "source_facet_ids": [
+            "F6",
+            "F12"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ2"
+          ],
+          "status": "rejected",
+          "source_field": "limitations",
+          "value": "Les techniques de prompt tuning sont souvent complexes et difficiles à générer pour les utilisateurs réguliers, entraînant des résultats mitigés et peu fiables.",
+          "quote": "prompttuning techniques are often complex and challenging to generate for regular users, leading to mixed and unreliable outcomes.",
+          "chunk_id": "doi-10-1109-spw67851-2025-00040_p1_c3",
+          "page": 1,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation fournie contient exactement les mêmes informations que la valeur cible : la complexité des techniques de prompt tuning pour les utilisateurs réguliers et les résultats mitigés et peu fiables qui en découlent. Le contexte du chunk indique que cette affirmation est une généralité introduisant le problème, et non un résultat spécifique de l'étude des auteurs (qui se concentre sur GitHub Copilot et les débordements de tampon), donc own_study est false.",
+          "input_fingerprint": "7ab28f8c76d40b45424c1eb426b419e23b37322d63e49088381160ddf0972779",
+          "fidelity": {
+            "paper_id": "doi-10-1109-spw67851-2025-00040",
+            "field_id": "limitations",
+            "value": "Les techniques de prompt tuning sont souvent complexes et difficiles à générer pour les utilisateurs réguliers, entraînant des résultats mitigés et peu fiables.",
+            "chunk_id": "doi-10-1109-spw67851-2025-00040_p1_c3",
+            "page": 1,
+            "quote": "prompttuning techniques are often complex and challenging to generate for regular users, leading to mixed and unreliable outcomes.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": false,
+            "reason": "La citation fournie contient exactement les mêmes informations que la valeur cible : la complexité des techniques de prompt tuning pour les utilisateurs réguliers et les résultats mitigés et peu fiables qui en découlent. Le contexte du chunk indique que cette affirmation est une généralité introduisant le problème, et non un résultat spécifique de l'étude des auteurs (qui se concentre sur GitHub Copilot et les débordements de tampon), donc own_study est false.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "7ab28f8c76d40b45424c1eb426b419e23b37322d63e49088381160ddf0972779",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "rejected"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-spw67851-2025-00040",
+          "facet_id": "methodology",
+          "source_facet_ids": [
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F14"
+          ],
+          "rq_ids": [
+            "RQ2",
+            "RQ3"
+          ],
+          "status": "found",
+          "source_field": "methodology",
+          "value": "Utilisation d'un tuning de prompt simple pour améliorer le taux de réparation.",
+          "quote": "This work aims to improve its repair success rate using a simple prompt tuning process.",
+          "chunk_id": "doi-10-1109-spw67851-2025-00040_p1_c3",
+          "page": 1,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement l'objectif d'améliorer le taux de réussite de la réparation (repair success rate) en utilisant un processus de tuning de prompt simple (simple prompt tuning process), ce qui correspond exactement à la valeur fournie.",
+          "input_fingerprint": "e1fff4b1b7f3b4180883dc6e121a9d8c98f3b64f85ddc729fc20015ef6929d06",
+          "fidelity": {
+            "paper_id": "doi-10-1109-spw67851-2025-00040",
+            "field_id": "methodology",
+            "value": "Utilisation d'un tuning de prompt simple pour améliorer le taux de réparation.",
+            "chunk_id": "doi-10-1109-spw67851-2025-00040_p1_c3",
+            "page": 1,
+            "quote": "This work aims to improve its repair success rate using a simple prompt tuning process.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement l'objectif d'améliorer le taux de réussite de la réparation (repair success rate) en utilisant un processus de tuning de prompt simple (simple prompt tuning process), ce qui correspond exactement à la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "e1fff4b1b7f3b4180883dc6e121a9d8c98f3b64f85ddc729fc20015ef6929d06",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+      "evidence": [
+        {
+          "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+          "facet_id": "design",
+          "source_facet_ids": [
+            "F1"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "design",
+          "value": "étude méta-expérimentale évaluant la reconnaissance de motifs de sécurité par l'IA",
+          "quote": "The meta-experimental approach provides a systematic framework for evaluating AI security pattern recognition.",
+          "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c3",
+          "page": 9,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement une « approche méta-expérimentale » (meta-experimental approach) qui fournit un cadre pour évaluer la « reconnaissance de motifs de sécurité par l'IA » (AI security pattern recognition), ce qui correspond exactement à la valeur fournie.",
+          "input_fingerprint": "9314adc9665501002d4db473fa647043acb10515908050385cf467224a5bf2f1",
+          "fidelity": {
+            "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+            "field_id": "design",
+            "value": "étude méta-expérimentale évaluant la reconnaissance de motifs de sécurité par l'IA",
+            "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c3",
+            "page": 9,
+            "quote": "The meta-experimental approach provides a systematic framework for evaluating AI security pattern recognition.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement une « approche méta-expérimentale » (meta-experimental approach) qui fournit un cadre pour évaluer la « reconnaissance de motifs de sécurité par l'IA » (AI security pattern recognition), ce qui correspond exactement à la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "9314adc9665501002d4db473fa647043acb10515908050385cf467224a5bf2f1",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+          "facet_id": "metrics",
+          "source_facet_ids": [
+            "F4",
+            "F9"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ2"
+          ],
+          "status": "found",
+          "source_field": "findings",
+          "value": "Analyse autonome cohérente : l'IA a réussi à identifier toutes les vulnérabilités qu'elle avait créées auparavant, démontrant une cohérence interne.",
+          "quote": "Consistent Self-Analysis: The AI successfully identified all vulnerabilities it had previously created, demonstrating internal consistency",
+          "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c2",
+          "page": 9,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement que l'IA a identifié toutes les vulnérabilités qu'elle avait créées et démontre une cohérence interne, ce qui correspond exactement aux détails de la valeur.",
+          "input_fingerprint": "15bd9035c961b8ee47bedcfb3840d60466d49d787852baaaba060eb2827372d1",
+          "fidelity": {
+            "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+            "field_id": "findings",
+            "value": "Analyse autonome cohérente : l'IA a réussi à identifier toutes les vulnérabilités qu'elle avait créées auparavant, démontrant une cohérence interne.",
+            "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c2",
+            "page": 9,
+            "quote": "Consistent Self-Analysis: The AI successfully identified all vulnerabilities it had previously created, demonstrating internal consistency",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement que l'IA a identifié toutes les vulnérabilités qu'elle avait créées et démontre une cohérence interne, ce qui correspond exactement aux détails de la valeur.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "15bd9035c961b8ee47bedcfb3840d60466d49d787852baaaba060eb2827372d1",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+          "facet_id": "models",
+          "source_facet_ids": [
+            "F3"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "models",
+          "value": "Claude Opus 4.1 Sonnet (Anthropic)",
+          "quote": "Model: Claude Opus 4.1 Sonnet (Anthropic)",
+          "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p4_c2",
+          "page": 4,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation « Model: Claude Opus 4.1 Sonnet (Anthropic) » correspond exactement à la valeur fournie, soutenant ainsi tous les détails (nom du modèle et éditeur) sans nécessiter d'information externe.",
+          "input_fingerprint": "1dc55ffd927dd72bc91f25a18cca355f577e345d46c2529e8a8539b730c63dd9",
+          "fidelity": {
+            "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+            "field_id": "models",
+            "value": "Claude Opus 4.1 Sonnet (Anthropic)",
+            "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p4_c2",
+            "page": 4,
+            "quote": "Model: Claude Opus 4.1 Sonnet (Anthropic)",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation « Model: Claude Opus 4.1 Sonnet (Anthropic) » correspond exactement à la valeur fournie, soutenant ainsi tous les détails (nom du modèle et éditeur) sans nécessiter d'information externe.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "1dc55ffd927dd72bc91f25a18cca355f577e345d46c2529e8a8539b730c63dd9",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+          "facet_id": "data",
+          "source_facet_ids": [
+            "F2",
+            "F13"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ3"
+          ],
+          "status": "found",
+          "source_field": "data",
+          "value": "75 vulnérabilités, cinq catégories",
+          "quote": "creation and cataloging of 75 security vulnerabilities across five categories, providing a research dataset for future AI security studies",
+          "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p2_c4",
+          "page": 2,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement la création et le catalogage de 75 vulnérabilités de sécurité réparties en cinq catégories, ce qui correspond exactement à la valeur fournie.",
+          "input_fingerprint": "f19a4fea4c2c332765b9bba60563757312a36ab54b66bb381b2c8c0701dec8ed",
+          "fidelity": {
+            "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+            "field_id": "data",
+            "value": "75 vulnérabilités, cinq catégories",
+            "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p2_c4",
+            "page": 2,
+            "quote": "creation and cataloging of 75 security vulnerabilities across five categories, providing a research dataset for future AI security studies",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement la création et le catalogage de 75 vulnérabilités de sécurité réparties en cinq catégories, ce qui correspond exactement à la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "f19a4fea4c2c332765b9bba60563757312a36ab54b66bb381b2c8c0701dec8ed",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+          "facet_id": "results",
+          "source_facet_ids": [
+            "F5",
+            "F15",
+            "F16",
+            "F17",
+            "F18"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ3"
+          ],
+          "status": "found",
+          "source_field": "findings",
+          "value": "Analyse autonome cohérente : l'IA a réussi à identifier toutes les vulnérabilités qu'elle avait créées auparavant, démontrant une cohérence interne.",
+          "quote": "Consistent Self-Analysis: The AI successfully identified all vulnerabilities it had previously created, demonstrating internal consistency",
+          "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c2",
+          "page": 9,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement que l'IA a identifié toutes les vulnérabilités qu'elle avait créées et démontre une cohérence interne, ce qui correspond exactement aux détails de la valeur.",
+          "input_fingerprint": "15bd9035c961b8ee47bedcfb3840d60466d49d787852baaaba060eb2827372d1",
+          "fidelity": {
+            "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+            "field_id": "findings",
+            "value": "Analyse autonome cohérente : l'IA a réussi à identifier toutes les vulnérabilités qu'elle avait créées auparavant, démontrant une cohérence interne.",
+            "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p9_c2",
+            "page": 9,
+            "quote": "Consistent Self-Analysis: The AI successfully identified all vulnerabilities it had previously created, demonstrating internal consistency",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement que l'IA a identifié toutes les vulnérabilités qu'elle avait créées et démontre une cohérence interne, ce qui correspond exactement aux détails de la valeur.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "15bd9035c961b8ee47bedcfb3840d60466d49d787852baaaba060eb2827372d1",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+          "facet_id": "risks_limits",
+          "source_facet_ids": [
+            "F6",
+            "F12"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ2"
+          ],
+          "status": "found",
+          "source_field": "limitations",
+          "value": "Limite d'auto-validation pouvant ne pas refléter la performance réelle.",
+          "quote": "Self-Validation Bias: The AI evaluates its own work, which may not reflect real-world performance",
+          "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p8_c4",
+          "page": 8,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement le biais d'auto-validation ('Self-Validation Bias') et précise que l'évaluation par l'IA de son propre travail peut ne pas refléter les performances réelles ('may not reflect real-world performance'), ce qui couvre entièrement la valeur fournie.",
+          "input_fingerprint": "aac3f07e43da7a832cb80b2a5bbe720c4d122c576f3fd3815afce21b04262cfc",
+          "fidelity": {
+            "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+            "field_id": "limitations",
+            "value": "Limite d'auto-validation pouvant ne pas refléter la performance réelle.",
+            "chunk_id": "doi-10-21203-rs-3-rs-7529613-v1_p8_c4",
+            "page": 8,
+            "quote": "Self-Validation Bias: The AI evaluates its own work, which may not reflect real-world performance",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement le biais d'auto-validation ('Self-Validation Bias') et précise que l'évaluation par l'IA de son propre travail peut ne pas refléter les performances réelles ('may not reflect real-world performance'), ce qui couvre entièrement la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "aac3f07e43da7a832cb80b2a5bbe720c4d122c576f3fd3815afce21b04262cfc",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-21203-rs-3-rs-7529613-v1",
+          "facet_id": "methodology",
+          "source_facet_ids": [
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F14"
+          ],
+          "rq_ids": [
+            "RQ2",
+            "RQ3"
+          ],
+          "status": "not_reported",
+          "source_field": "methodology",
+          "value": "",
+          "quote": "",
+          "chunk_id": "",
+          "page": null,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "",
+          "input_fingerprint": "79853512c52cb27df5176166ffa828b8c9c1e3df20f09542bb448c15508b1358",
+          "fidelity": null
+        }
+      ]
+    },
+    {
+      "paper_id": "doi-10-1109-access-2025-3560911",
+      "evidence": [
+        {
+          "paper_id": "doi-10-1109-access-2025-3560911",
+          "facet_id": "design",
+          "source_facet_ids": [
+            "F1"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "design",
+          "value": "Outil proposé : un workflow LLM pour la détection et la remédiation de vulnérabilités dans les templates CloudFormation, utilisant RAG.",
+          "quote": "By parsing CloudFormation templates, retrieving context from a continually updated AWS best-practice knowledge base, and guiding an LLM’s reasoning with RAG, this implementation provides a scalable, adaptive solution for proactive,",
+          "chunk_id": "doi-10-1109-access-2025-3560911_p4_c2",
+          "page": 4,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement le parsing de templates CloudFormation, l'utilisation de RAG pour guider le raisonnement d'un LLM et la récupération de contextes, ce qui soutient la description d'un workflow LLM utilisant RAG pour la détection de vulnérabilités dans ces templates.",
+          "input_fingerprint": "2d4d8c4e9665c6e9666b3f566399d099936125d3c7fac5f27856761b20419a30",
+          "fidelity": {
+            "paper_id": "doi-10-1109-access-2025-3560911",
+            "field_id": "design",
+            "value": "Outil proposé : un workflow LLM pour la détection et la remédiation de vulnérabilités dans les templates CloudFormation, utilisant RAG.",
+            "chunk_id": "doi-10-1109-access-2025-3560911_p4_c2",
+            "page": 4,
+            "quote": "By parsing CloudFormation templates, retrieving context from a continually updated AWS best-practice knowledge base, and guiding an LLM’s reasoning with RAG, this implementation provides a scalable, adaptive solution for proactive,",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement le parsing de templates CloudFormation, l'utilisation de RAG pour guider le raisonnement d'un LLM et la récupération de contextes, ce qui soutient la description d'un workflow LLM utilisant RAG pour la détection de vulnérabilités dans ces templates.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "2d4d8c4e9665c6e9666b3f566399d099936125d3c7fac5f27856761b20419a30",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-access-2025-3560911",
+          "facet_id": "metrics",
+          "source_facet_ids": [
+            "F4",
+            "F9"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ2"
+          ],
+          "status": "found",
+          "source_field": "findings",
+          "value": "85 % de détection des mauvaises configurations connues.",
+          "quote": "High Overall Accuracy: ∼85% detection of known misconfigurations.",
+          "chunk_id": "doi-10-1109-access-2025-3560911_p5_c4",
+          "page": 5,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement une détection d'environ 85 % des mauvaises configurations connues, ce qui correspond exactement à la valeur fournie.",
+          "input_fingerprint": "3016dd63ccd588dd89c839aec4cbe1a0233593036822b47d399db55ca83c3c3d",
+          "fidelity": {
+            "paper_id": "doi-10-1109-access-2025-3560911",
+            "field_id": "findings",
+            "value": "85 % de détection des mauvaises configurations connues.",
+            "chunk_id": "doi-10-1109-access-2025-3560911_p5_c4",
+            "page": 5,
+            "quote": "High Overall Accuracy: ∼85% detection of known misconfigurations.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement une détection d'environ 85 % des mauvaises configurations connues, ce qui correspond exactement à la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "3016dd63ccd588dd89c839aec4cbe1a0233593036822b47d399db55ca83c3c3d",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-access-2025-3560911",
+          "facet_id": "models",
+          "source_facet_ids": [
+            "F3"
+          ],
+          "rq_ids": [
+            "RQ1"
+          ],
+          "status": "found",
+          "source_field": "models",
+          "value": "Titan Text Embeddings V2 vector embedding model",
+          "quote": "We also used the Titan Text Embeddings V2 vector embedding model for our retrieval system.",
+          "chunk_id": "doi-10-1109-access-2025-3560911_p3_c5",
+          "page": 3,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement l'utilisation du modèle 'Titan Text Embeddings V2' pour le système de récupération, ce qui soutient entièrement la valeur fournie.",
+          "input_fingerprint": "fbf38bc5782c6dd0fc9ca7db475fcc276adc88873ec9907d6ebf9e7ccc815a6e",
+          "fidelity": {
+            "paper_id": "doi-10-1109-access-2025-3560911",
+            "field_id": "models",
+            "value": "Titan Text Embeddings V2 vector embedding model",
+            "chunk_id": "doi-10-1109-access-2025-3560911_p3_c5",
+            "page": 3,
+            "quote": "We also used the Titan Text Embeddings V2 vector embedding model for our retrieval system.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement l'utilisation du modèle 'Titan Text Embeddings V2' pour le système de récupération, ce qui soutient entièrement la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "fbf38bc5782c6dd0fc9ca7db475fcc276adc88873ec9907d6ebf9e7ccc815a6e",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-access-2025-3560911",
+          "facet_id": "data",
+          "source_facet_ids": [
+            "F2",
+            "F13"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ3"
+          ],
+          "status": "found",
+          "source_field": "data",
+          "value": "10 AWS CloudFormation templates, chacun contenant entre 1 et 12 ressources définies.",
+          "quote": "corpus of 10 AWS CloudFormation templates, each containing between 1 and 12 defined resources.",
+          "chunk_id": "doi-10-1109-access-2025-3560911_p4_c4",
+          "page": 4,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement un corpus de 10 modèles AWS CloudFormation, chacun contenant entre 1 et 12 ressources définies, ce qui correspond exactement à la valeur fournie.",
+          "input_fingerprint": "e8a1001ac67c0fdb70d2df2988c25896f45dc6dd7927e804c9b2d6c7a6dff713",
+          "fidelity": {
+            "paper_id": "doi-10-1109-access-2025-3560911",
+            "field_id": "data",
+            "value": "10 AWS CloudFormation templates, chacun contenant entre 1 et 12 ressources définies.",
+            "chunk_id": "doi-10-1109-access-2025-3560911_p4_c4",
+            "page": 4,
+            "quote": "corpus of 10 AWS CloudFormation templates, each containing between 1 and 12 defined resources.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement un corpus de 10 modèles AWS CloudFormation, chacun contenant entre 1 et 12 ressources définies, ce qui correspond exactement à la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "e8a1001ac67c0fdb70d2df2988c25896f45dc6dd7927e804c9b2d6c7a6dff713",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-access-2025-3560911",
+          "facet_id": "results",
+          "source_facet_ids": [
+            "F5",
+            "F15",
+            "F16",
+            "F17",
+            "F18"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ3"
+          ],
+          "status": "found",
+          "source_field": "findings",
+          "value": "85 % de détection des mauvaises configurations connues.",
+          "quote": "High Overall Accuracy: ∼85% detection of known misconfigurations.",
+          "chunk_id": "doi-10-1109-access-2025-3560911_p5_c4",
+          "page": 5,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement une détection d'environ 85 % des mauvaises configurations connues, ce qui correspond exactement à la valeur fournie.",
+          "input_fingerprint": "3016dd63ccd588dd89c839aec4cbe1a0233593036822b47d399db55ca83c3c3d",
+          "fidelity": {
+            "paper_id": "doi-10-1109-access-2025-3560911",
+            "field_id": "findings",
+            "value": "85 % de détection des mauvaises configurations connues.",
+            "chunk_id": "doi-10-1109-access-2025-3560911_p5_c4",
+            "page": 5,
+            "quote": "High Overall Accuracy: ∼85% detection of known misconfigurations.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement une détection d'environ 85 % des mauvaises configurations connues, ce qui correspond exactement à la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "3016dd63ccd588dd89c839aec4cbe1a0233593036822b47d399db55ca83c3c3d",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-access-2025-3560911",
+          "facet_id": "risks_limits",
+          "source_facet_ids": [
+            "F6",
+            "F12"
+          ],
+          "rq_ids": [
+            "RQ1",
+            "RQ2"
+          ],
+          "status": "found",
+          "source_field": "limitations",
+          "value": "Le manque de mise à jour de la base de connaissances peut entraîner des faux positifs et des vulnérabilités non détectées.",
+          "quote": "If the knowledge base becomes outdated, the system’s ability to accurately detect vulnerabilities may suffer, leading to increased false positives or undetected issues.",
+          "chunk_id": "doi-10-1109-access-2025-3560911_p6_c2",
+          "page": 6,
+          "reused": true,
+          "repair_attempted": false,
+          "note": "La citation soutient directement l'affirmation selon laquelle l'obsolescence de la base de connaissances peut entraîner des faux positifs et des vulnérabilités non détectées, en utilisant des termes équivalents (outdated knowledge base, increased false positives, undetected issues).",
+          "input_fingerprint": "2f3304000916cf40884398bb96e555f2befdfcda62842ab940bdf875c34e252b",
+          "fidelity": {
+            "paper_id": "doi-10-1109-access-2025-3560911",
+            "field_id": "limitations",
+            "value": "Le manque de mise à jour de la base de connaissances peut entraîner des faux positifs et des vulnérabilités non détectées.",
+            "chunk_id": "doi-10-1109-access-2025-3560911_p6_c2",
+            "page": 6,
+            "quote": "If the knowledge base becomes outdated, the system’s ability to accurately detect vulnerabilities may suffer, leading to increased false positives or undetected issues.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation soutient directement l'affirmation selon laquelle l'obsolescence de la base de connaissances peut entraîner des faux positifs et des vulnérabilités non détectées, en utilisant des termes équivalents (outdated knowledge base, increased false positives, undetected issues).",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "2f3304000916cf40884398bb96e555f2befdfcda62842ab940bdf875c34e252b",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        },
+        {
+          "paper_id": "doi-10-1109-access-2025-3560911",
+          "facet_id": "methodology",
+          "source_facet_ids": [
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F14"
+          ],
+          "rq_ids": [
+            "RQ2",
+            "RQ3"
+          ],
+          "status": "found",
+          "source_field": "methodology",
+          "value": "Intégration de RAG et d'un cadre multi-agent pour automatiser la sécurité.",
+          "quote": "The system integrates retrieval-augmented generation (RAG) and a multi-agent framework to enhance security automation.",
+          "chunk_id": "doi-10-1109-access-2025-3560911_p3_c1",
+          "page": 3,
+          "reused": false,
+          "repair_attempted": false,
+          "note": "La citation mentionne explicitement l'intégration de la génération augmentée par récupération (RAG) et d'un cadre multi-agent pour améliorer l'automatisation de la sécurité, ce qui correspond parfaitement à la valeur fournie.",
+          "input_fingerprint": "b458d6ce2976bc8ef920349d7d70feb457adab20e1b81c37cd8b09899a31605e",
+          "fidelity": {
+            "paper_id": "doi-10-1109-access-2025-3560911",
+            "field_id": "methodology",
+            "value": "Intégration de RAG et d'un cadre multi-agent pour automatiser la sécurité.",
+            "chunk_id": "doi-10-1109-access-2025-3560911_p3_c1",
+            "page": 3,
+            "quote": "The system integrates retrieval-augmented generation (RAG) and a multi-agent framework to enhance security automation.",
+            "quote_in_chunk": true,
+            "provenance_ok": true,
+            "numbers_ok": true,
+            "entailment": "yes",
+            "own_study": true,
+            "reason": "La citation mentionne explicitement l'intégration de la génération augmentée par récupération (RAG) et d'un cadre multi-agent pour améliorer l'automatisation de la sécurité, ce qui correspond parfaitement à la valeur fournie.",
+            "judge_model": "qwen/qwen3.8-27b",
+            "input_fingerprint": "b458d6ce2976bc8ef920349d7d70feb457adab20e1b81c37cd8b09899a31605e",
+            "human_decision": null,
+            "reviewer": "",
+            "status": "verified"
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "papers": 4,
+    "found": 17,
+    "not_reported": 5,
+    "missing": 0,
+    "human_review": 1,
+    "rejected": 1,
+    "llm_error": 4,
+    "reused": 24,
+    "llm_calls": 7,
+    "tokens": 10324
+  },
+  "retrieval_mode": "hybrid",
+  "embedding_model": "nomic-embed-text"
+}

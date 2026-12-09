@@ -1,0 +1,249 @@
+{
+  "version": "facet-plan-v2",
+  "protocol_sha256": "3a03c6a5c21a1f0f429caffd97bb4383ba5b570fdd48dad2b6fabd20a14ebf30",
+  "gate_id": "G1:facet_plan:3a03c6a5c21a",
+  "source_facets": [
+    {
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "original_label": "Type d'étude",
+      "original_description": "Nature de l'étude (expérimentale, benchmark, étude de cas)",
+      "category": "design"
+    },
+    {
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "original_label": "Jeu de données",
+      "original_description": "Ensemble de programmes utilisés (langage, taille)",
+      "category": "data"
+    },
+    {
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "original_label": "Modèle LLM",
+      "original_description": "Architecture, taille, données d'entraînement du modèle",
+      "category": "models"
+    },
+    {
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "original_label": "Métrique de couverture",
+      "original_description": "Mesure de couverture des cas limites (ex. couverture de branche)",
+      "category": "metrics"
+    },
+    {
+      "facet_id": "F5",
+      "rq_id": "RQ1",
+      "original_label": "Méthode de génération",
+      "original_description": "Approche de génération de tests (prompt, fine-tuning)",
+      "category": "models"
+    },
+    {
+      "facet_id": "F6",
+      "rq_id": "RQ1",
+      "original_label": "Résultats comparatifs",
+      "original_description": "Valeurs de couverture comparées entre LLM et tests humains",
+      "category": "results"
+    },
+    {
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "original_label": "Taxonomie des échecs",
+      "original_description": "Catégories de modes d'échec observés (validité, maintenabilité, couverture)",
+      "category": "risks_limits"
+    },
+    {
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "original_label": "Méthode d'évaluation de validité",
+      "original_description": "Procédure d'évaluation de la validité des tests (revue manuelle, métriques)",
+      "category": "methodology"
+    },
+    {
+      "facet_id": "F9",
+      "rq_id": "RQ2",
+      "original_label": "Métriques de maintenabilité",
+      "original_description": "Indicateurs de maintenabilité (complexité, lisibilité)",
+      "category": "metrics"
+    },
+    {
+      "facet_id": "F10",
+      "rq_id": "RQ2",
+      "original_label": "Métrique de couverture fonctionnelle",
+      "original_description": "Mesure de couverture fonctionnelle (ex. couverture de exigences)",
+      "category": "metrics"
+    },
+    {
+      "facet_id": "F11",
+      "rq_id": "RQ2",
+      "original_label": "Analyse des causes",
+      "original_description": "Analyse des causes des échecs (biais du modèle, prompt)",
+      "category": "risks_limits"
+    },
+    {
+      "facet_id": "F12",
+      "rq_id": "RQ2",
+      "original_label": "Stratégies d'atténuation",
+      "original_description": "Recommandations pour améliorer la qualité des tests",
+      "category": "methodology"
+    },
+    {
+      "facet_id": "F13",
+      "rq_id": "RQ3",
+      "original_label": "Adaptation d'architecture",
+      "original_description": "Modifications de l'architecture du LLM pour la génération de tests",
+      "category": "models"
+    },
+    {
+      "facet_id": "F14",
+      "rq_id": "RQ3",
+      "original_label": "Augmentation de données",
+      "original_description": "Inclusion d'exemples de tests unitaires dans le corpus d'entraînement",
+      "category": "data"
+    },
+    {
+      "facet_id": "F15",
+      "rq_id": "RQ3",
+      "original_label": "Stratégie de fine-tuning",
+      "original_description": "Fine-tuning supervisé sur des tâches de génération de tests",
+      "category": "models"
+    },
+    {
+      "facet_id": "F16",
+      "rq_id": "RQ3",
+      "original_label": "Signal de renforcement",
+      "original_description": "Utilisation de RL pour optimiser la qualité des tests",
+      "category": "models"
+    },
+    {
+      "facet_id": "F17",
+      "rq_id": "RQ3",
+      "original_label": "Protocole d'évaluation",
+      "original_description": "Métriques et procédures d'évaluation des améliorations",
+      "category": "metrics"
+    },
+    {
+      "facet_id": "F18",
+      "rq_id": "RQ3",
+      "original_label": "Considérations de déploiement",
+      "original_description": "Intégration dans les pipelines CI/CD",
+      "category": "methodology"
+    }
+  ],
+  "facets": [
+    {
+      "id": "design",
+      "label": "Type et dessin de l'étude",
+      "description": "Dessin de l'étude des auteurs : expérience, comparaison, benchmark ou autre approche.",
+      "query_en": "study design experimental comparative benchmark methodology evaluation LLM unit test generation large language model test generation AI-generated unit tests automated test generation LLM test synthesis test coverage",
+      "blocking": true,
+      "reuse_field": "design",
+      "source_facet_ids": [
+        "F1"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "metrics",
+      "label": "Métriques",
+      "description": "Mesures utilisées pour évaluer l'approche étudiée (précision, rappel, couverture, coût, fiabilité).",
+      "query_en": "evaluation metrics accuracy precision recall F1 coverage cost reliability LLM unit test generation large language model test generation AI-generated unit tests automated test generation LLM test synthesis test coverage",
+      "blocking": true,
+      "reuse_field": "findings",
+      "source_facet_ids": [
+        "F4",
+        "F9",
+        "F10",
+        "F17"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ2",
+        "RQ3"
+      ]
+    },
+    {
+      "id": "models",
+      "label": "Modèles et outils",
+      "description": "Modèles, méthodes et outils évalués ou utilisés, avec leur rôle.",
+      "query_en": "model system tool method approach LLM GPT fine-tuned zero-shot LLM unit test generation large language model test generation AI-generated unit tests automated test generation LLM test synthesis test coverage",
+      "blocking": true,
+      "reuse_field": "models",
+      "source_facet_ids": [
+        "F3",
+        "F5",
+        "F13",
+        "F15",
+        "F16"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ3"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Données",
+      "description": "Jeux de données, échantillons, tailles et domaines utilisés dans l'étude.",
+      "query_en": "dataset corpus sample size benchmark projects domain LLM unit test generation large language model test generation AI-generated unit tests automated test generation LLM test synthesis test coverage",
+      "blocking": true,
+      "reuse_field": "data",
+      "source_facet_ids": [
+        "F2",
+        "F14"
+      ],
+      "rq_ids": [
+        "RQ1",
+        "RQ3"
+      ]
+    },
+    {
+      "id": "results",
+      "label": "Résultats",
+      "description": "Résultats rapportés qui répondent à la question de recherche associée.",
+      "query_en": "results findings performance outcomes comparison improvement LLM unit test generation large language model test generation AI-generated unit tests automated test generation LLM test synthesis test coverage",
+      "blocking": true,
+      "reuse_field": "findings",
+      "source_facet_ids": [
+        "F6"
+      ],
+      "rq_ids": [
+        "RQ1"
+      ]
+    },
+    {
+      "id": "risks_limits",
+      "label": "Risques et limites",
+      "description": "Risques, biais, erreurs et limites rapportés par les auteurs.",
+      "query_en": "risks limitations bias errors hallucination reliability threats validity LLM unit test generation large language model test generation AI-generated unit tests automated test generation LLM test synthesis test coverage",
+      "blocking": true,
+      "reuse_field": "limitations",
+      "source_facet_ids": [
+        "F7",
+        "F11"
+      ],
+      "rq_ids": [
+        "RQ2"
+      ]
+    },
+    {
+      "id": "methodology",
+      "label": "Méthodologie et pratiques",
+      "description": "Méthodes d'intégration, workflow et recommandations de bonnes pratiques.",
+      "query_en": "methodology workflow integration implementation guidelines best practices LLM unit test generation large language model test generation AI-generated unit tests automated test generation LLM test synthesis test coverage",
+      "blocking": true,
+      "reuse_field": "",
+      "source_facet_ids": [
+        "F8",
+        "F12",
+        "F18"
+      ],
+      "rq_ids": [
+        "RQ2",
+        "RQ3"
+      ]
+    }
+  ]
+}

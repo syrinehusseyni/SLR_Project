@@ -1,0 +1,67 @@
+{
+  "topic": "t",
+  "prompt": "p",
+  "fingerprint": "f",
+  "min_confidence": 0.5,
+  "records": [
+    {
+      "paper_id": "paper-aaaa",
+      "title": "t",
+      "rule": {
+        "paper_id": "paper-aaaa",
+        "decision": "include",
+        "reasons": [
+          "r"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "rule",
+      "escalation": "",
+      "human_by": "",
+      "human_why": ""
+    },
+    {
+      "paper_id": "paper-bbbb",
+      "title": "t",
+      "rule": {
+        "paper_id": "paper-bbbb",
+        "decision": "include",
+        "reasons": [
+          "r"
+        ],
+        "concepts_matched": [],
+        "decisive": false
+      },
+      "llm_status": "not_run",
+      "llm": null,
+      "final": "include",
+      "origin": "rule",
+      "escalation": "",
+      "human_by": "",
+      "human_why": ""
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "included": 2,
+    "excluded": 0,
+    "pending": 0,
+    "by_origin": {
+      "rule": 2
+    },
+    "without_abstract": 0,
+    "llm_failures": 0,
+    "agreement": {
+      "n": 0,
+      "agreed": 0,
+      "observed": null,
+      "kappa": null,
+      "matrix": {},
+      "note": ""
+    }
+  }
+}

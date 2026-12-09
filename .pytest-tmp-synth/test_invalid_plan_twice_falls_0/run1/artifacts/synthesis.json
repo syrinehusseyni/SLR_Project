@@ -1,0 +1,489 @@
+{
+  "version": "synthesis-v1",
+  "planner_model": "m",
+  "writer_model": "m",
+  "plan_fingerprint": "8ea78860da58fff6e5488db23b80167bec41236e986762de4b202c636f74b7af",
+  "plan": {
+    "source": "fallback",
+    "sections": [
+      {
+        "rq_id": "RQ1",
+        "question": "Comment les LLM aident-ils le screening ?",
+        "themes": [
+          {
+            "title": "Cat design",
+            "facet_ids": [
+              "F1"
+            ]
+          },
+          {
+            "title": "Cat metrics",
+            "facet_ids": [
+              "F2"
+            ]
+          },
+          {
+            "title": "Cat models",
+            "facet_ids": [
+              "F3"
+            ]
+          },
+          {
+            "title": "Cat data",
+            "facet_ids": [
+              "F4"
+            ]
+          }
+        ]
+      },
+      {
+        "rq_id": "RQ2",
+        "question": "Quels risques et limites ?",
+        "themes": [
+          {
+            "title": "Cat parameters",
+            "facet_ids": [
+              "F5"
+            ]
+          },
+          {
+            "title": "Cat results",
+            "facet_ids": [
+              "F6"
+            ]
+          },
+          {
+            "title": "Cat risks_limits",
+            "facet_ids": [
+              "F7"
+            ]
+          },
+          {
+            "title": "Cat methodology",
+            "facet_ids": [
+              "F8"
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "essai 1 : la question RQ2 n'a pas de section",
+      "essai 1 : RQ1 : la facette F2, qui a des preuves, n'est dans aucun thème",
+      "essai 1 : RQ1 : la facette F3, qui a des preuves, n'est dans aucun thème",
+      "essai 1 : RQ1 : la facette F4, qui a des preuves, n'est dans aucun thème",
+      "essai 2 : la question RQ2 n'a pas de section",
+      "essai 2 : RQ1 : la facette F2, qui a des preuves, n'est dans aucun thème",
+      "essai 2 : RQ1 : la facette F3, qui a des preuves, n'est dans aucun thème",
+      "essai 2 : RQ1 : la facette F4, qui a des preuves, n'est dans aucun thème",
+      "plan de secours déterministe utilisé : un thème par catégorie de facettes"
+    ]
+  },
+  "prisma": {
+    "identified": 2,
+    "duplicates_removed": 0,
+    "unique": 2,
+    "screened": 2,
+    "excluded": 0,
+    "included": 2,
+    "screening_pending": 0,
+    "reports_sought": 2,
+    "reports_obtained": 2,
+    "reports_not_obtained": 0,
+    "texts_extracted": 2,
+    "extraction_failed": 0,
+    "quality_appraised": 0,
+    "quality_complete": 0,
+    "quality_waiting_review": 0,
+    "quality_incomplete": 0,
+    "warnings": []
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "paper_id": "paper-aaaa",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Facette 1",
+      "kind": "found",
+      "value": "Évaluation sur 120 articles",
+      "quote": "We screened 120 articles.",
+      "chunk_id": "paper-aaaa_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E2",
+      "paper_id": "paper-aaaa",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Facette 2",
+      "kind": "found",
+      "value": "Valeur 2",
+      "quote": "Quote 2.",
+      "chunk_id": "paper-aaaa_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E3",
+      "paper_id": "paper-aaaa",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Facette 3",
+      "kind": "found",
+      "value": "Valeur 3",
+      "quote": "Quote 3.",
+      "chunk_id": "paper-aaaa_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E4",
+      "paper_id": "paper-aaaa",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Facette 4",
+      "kind": "found",
+      "value": "Valeur 4",
+      "quote": "Quote 4.",
+      "chunk_id": "paper-aaaa_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E5",
+      "paper_id": "paper-aaaa",
+      "facet_id": "F5",
+      "rq_id": "RQ2",
+      "category": "parameters",
+      "label": "Facette 5",
+      "kind": "found",
+      "value": "Valeur 5",
+      "quote": "Quote 5.",
+      "chunk_id": "paper-aaaa_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E6",
+      "paper_id": "paper-aaaa",
+      "facet_id": "F6",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Facette 6",
+      "kind": "found",
+      "value": "Valeur 6, sensibilité 71 %",
+      "quote": "Sensitivity of 71%.",
+      "chunk_id": "paper-aaaa_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E7",
+      "paper_id": "paper-aaaa",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Facette 7",
+      "kind": "found",
+      "value": "Valeur 7",
+      "quote": "Quote 7.",
+      "chunk_id": "paper-aaaa_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E8",
+      "paper_id": "paper-aaaa",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "methodology",
+      "label": "Facette 8",
+      "kind": "found",
+      "value": "Valeur 8",
+      "quote": "Quote 8.",
+      "chunk_id": "paper-aaaa_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E9",
+      "paper_id": "paper-bbbb",
+      "facet_id": "F1",
+      "rq_id": "RQ1",
+      "category": "design",
+      "label": "Facette 1",
+      "kind": "found",
+      "value": "Évaluation sur 120 articles",
+      "quote": "We screened 120 articles.",
+      "chunk_id": "paper-bbbb_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E10",
+      "paper_id": "paper-bbbb",
+      "facet_id": "F2",
+      "rq_id": "RQ1",
+      "category": "metrics",
+      "label": "Facette 2",
+      "kind": "not_reported",
+      "value": "",
+      "quote": "",
+      "chunk_id": "",
+      "page": null
+    },
+    {
+      "evidence_id": "E11",
+      "paper_id": "paper-bbbb",
+      "facet_id": "F3",
+      "rq_id": "RQ1",
+      "category": "models",
+      "label": "Facette 3",
+      "kind": "found",
+      "value": "Valeur 3",
+      "quote": "Quote 3.",
+      "chunk_id": "paper-bbbb_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E12",
+      "paper_id": "paper-bbbb",
+      "facet_id": "F4",
+      "rq_id": "RQ1",
+      "category": "data",
+      "label": "Facette 4",
+      "kind": "found",
+      "value": "Valeur 4",
+      "quote": "Quote 4.",
+      "chunk_id": "paper-bbbb_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E13",
+      "paper_id": "paper-bbbb",
+      "facet_id": "F5",
+      "rq_id": "RQ2",
+      "category": "parameters",
+      "label": "Facette 5",
+      "kind": "found",
+      "value": "Valeur 5",
+      "quote": "Quote 5.",
+      "chunk_id": "paper-bbbb_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E14",
+      "paper_id": "paper-bbbb",
+      "facet_id": "F6",
+      "rq_id": "RQ2",
+      "category": "results",
+      "label": "Facette 6",
+      "kind": "found",
+      "value": "Valeur 6, sensibilité 71 %",
+      "quote": "Sensitivity of 71%.",
+      "chunk_id": "paper-bbbb_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E15",
+      "paper_id": "paper-bbbb",
+      "facet_id": "F7",
+      "rq_id": "RQ2",
+      "category": "risks_limits",
+      "label": "Facette 7",
+      "kind": "found",
+      "value": "Valeur 7",
+      "quote": "Quote 7.",
+      "chunk_id": "paper-bbbb_p2_c1",
+      "page": 2
+    },
+    {
+      "evidence_id": "E16",
+      "paper_id": "paper-bbbb",
+      "facet_id": "F8",
+      "rq_id": "RQ2",
+      "category": "methodology",
+      "label": "Facette 8",
+      "kind": "found",
+      "value": "Valeur 8",
+      "quote": "Quote 8.",
+      "chunk_id": "paper-bbbb_p2_c1",
+      "page": 2
+    }
+  ],
+  "themes": [
+    {
+      "rq_id": "RQ1",
+      "title": "Cat design",
+      "facet_ids": [
+        "F1"
+      ],
+      "status": "written",
+      "fingerprint": "832780fe2b4e6319d3711724ca7ed6dd353163904d8958c0b20645b2b21d1cfd",
+      "sentences": [
+        {
+          "text": "Description factuelle.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ1",
+      "title": "Cat metrics",
+      "facet_ids": [
+        "F2"
+      ],
+      "status": "written",
+      "fingerprint": "90ec3ebcbb63a47a65b711eabfb9ae30e88c106735b308103c49b7098f2ba2d7",
+      "sentences": [
+        {
+          "text": "Description factuelle.",
+          "evidence_ids": [
+            "E2"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ1",
+      "title": "Cat models",
+      "facet_ids": [
+        "F3"
+      ],
+      "status": "written",
+      "fingerprint": "9bf8825a8b03a1822e9bb2e89eb8c628d9ac52b17dc4577b6b1e0f7cfd913867",
+      "sentences": [
+        {
+          "text": "Description factuelle.",
+          "evidence_ids": [
+            "E3"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ1",
+      "title": "Cat data",
+      "facet_ids": [
+        "F4"
+      ],
+      "status": "written",
+      "fingerprint": "b418e0c9c9ed5b2ad50596e7576c389e7d6be6bfe17cbd604727043a54cb69c4",
+      "sentences": [
+        {
+          "text": "Description factuelle.",
+          "evidence_ids": [
+            "E4"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ2",
+      "title": "Cat parameters",
+      "facet_ids": [
+        "F5"
+      ],
+      "status": "written",
+      "fingerprint": "f0dc2cdffaa77c9843f52aecfd5d6234cf3a6952e429f4b4bfbdc6ee18c599b6",
+      "sentences": [
+        {
+          "text": "Description factuelle.",
+          "evidence_ids": [
+            "E5"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ2",
+      "title": "Cat results",
+      "facet_ids": [
+        "F6"
+      ],
+      "status": "written",
+      "fingerprint": "2a1863776ca7aed33961504e9e5b3d15761d8e173ff27ac70431266509de156e",
+      "sentences": [
+        {
+          "text": "Description factuelle.",
+          "evidence_ids": [
+            "E6"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ2",
+      "title": "Cat risks_limits",
+      "facet_ids": [
+        "F7"
+      ],
+      "status": "written",
+      "fingerprint": "261f6142c51ee73f8427b31a0c28005231ce60ebd56053e8655b1aa4cfdc0f49",
+      "sentences": [
+        {
+          "text": "Description factuelle.",
+          "evidence_ids": [
+            "E7"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "rq_id": "RQ2",
+      "title": "Cat methodology",
+      "facet_ids": [
+        "F8"
+      ],
+      "status": "written",
+      "fingerprint": "9e3def729ae0ccaeae091a9a1f60aa459f77a5f8e08024cb1c00b6219e18b22b",
+      "sentences": [
+        {
+          "text": "Description factuelle.",
+          "evidence_ids": [
+            "E8"
+          ],
+          "status": "verified",
+          "problems": []
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "cited_papers": [
+    "paper-aaaa"
+  ],
+  "review_item_id": "G6:synthesis:e400f07cdf89",
+  "summary": {
+    "themes": 8,
+    "written": 8,
+    "partial": 0,
+    "abstained": 0,
+    "llm_error": 0,
+    "sentences_verified": 8,
+    "sentences_rejected": 0,
+    "cited_papers": 1,
+    "llm_calls": 10,
+    "tokens": 0
+  }
+}

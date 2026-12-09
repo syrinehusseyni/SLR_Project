@@ -1,0 +1,944 @@
+{
+ "paper_id": "arxiv-2506-15227",
+ "source_sha256": "258fa31d125ac320fb5089dc170ff580f803937be974467058c8e16872dc295c",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 33,
+ "pages_read": 33,
+ "page_chars": [
+  4214,
+  3830,
+  2615,
+  3616,
+  3260,
+  2952,
+  3798,
+  2942,
+  3219,
+  4373,
+  5031,
+  4556,
+  3960,
+  4063,
+  2679,
+  4324,
+  3930,
+  4416,
+  2923,
+  4622,
+  4181,
+  4156,
+  3043,
+  4379,
+  3953,
+  5688,
+  5744,
+  5638,
+  5749,
+  5711,
+  5688,
+  5638,
+  4133
+ ],
+ "repeated_lines": [
+  "#:#",
+  "Quanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao",
+  "Large Language Models for Unit Testing: A Systematic Literature Review",
+  "#.#.#"
+ ],
+ "chunks": [
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p1_c1",
+   "page": 1,
+   "text": "arXiv:2506.15227v1 [cs.SE] 18 Jun 2025\n1\nLarge Language Models for Unit Testing: A Systematic\nLiterature Review\nQUANJUN ZHANG, School of Computer Science and Engineering, Nanjing University of Science and\nTechnology, China\nCHUNRONG FANG, SIQI GU, and YE SHANG, State Key Laboratory for Novel Software Technology,\nNanjing University, China\nZHENYU CHEN, State Key Laboratory for Novel Software Technology, Nanjing University, China\nLIANG XIAO, School of Computer Science and Engineering, Nanjing University of Science and Technology,\nChina\nUnit testing is a fundamental practice in modern software engineering, with the aim of ensuring the correctness,\nmaintainability, and reliability of individual software components. Very recently, with the advances in Large\nLanguage Models (LLMs), a rapidly growing body of research has leveraged LLMs to automate various unit\ntesting tasks, demonstrating remarkable performance and significantly reducing manual effort. However, due to\nongoing explorations in the LLM-based unit testing field, it is challenging for researchers to understand existing\nachievements, open challenges, and future opportunities. This paper presents the first systematic literature"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p1_c2",
+   "page": 1,
+   "text": "the LLM-based unit testing field, it is challenging for researchers to understand existing\nachievements, open challenges, and future opportunities. This paper presents the first systematic literature\nreview on the application of LLMs in unit testing until March 2025. We analyze 105 relevant papers from the\nperspectives of both unit testing and LLMs. We first categorize existing unit testing tasks that benefit from LLMs,\ne.g., test generation and oracle generation. We then discuss several critical aspects of integrating LLMs into unit\ntesting research, including model usage, adaptation strategies, and hybrid approaches. We further summarize\nkey challenges that remain unresolved and outline promising directions to guide future research in this area.\nOverall, our paper provides a systematic overview of the research landscape to the unit testing community,\nhelping researchers gain a comprehensive understanding of achievements and promote future research. Our\nartifacts are publicly available at the GitHub repository: https://github.com/iSEngLab/AwesomeLLM4UT.\nCCS Concepts: • Software and its engineering →Software testing and debugging.\nAdditional Key Words and Phrases: Large Language"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p1_c3",
+   "page": 1,
+   "text": "at the GitHub repository: https://github.com/iSEngLab/AwesomeLLM4UT.\nCCS Concepts: • Software and its engineering →Software testing and debugging.\nAdditional Key Words and Phrases: Large Language Model, Automated Program Repair, LLM4APR\n1\nINTRODUCTION\nUnit Testing (UT) aims to validate the correctness of individual components within a software\nsystem, and plays a crucial role in the software development and testing lifecycle [26, 27]. Nowadays,\nas modern software continues to evolve and support various critical industries, unit testing has\nbecome a standardized and even mandatory practice, forming the cornerstone of software quality\nand reliability [58]. However, conducting unit testing manually is often time-consuming and laborintensive for developers and testing professionals. For example, prior work [16] has shown that\ndevelopers typically spend more than 15% of their time writing unit tests. To alleviate this burden,\nresearchers have devoted considerable efforts to automating the unit testing process, such as test\ncase and assertion generation [7, 25]. Thus, unit testing has long been an active research topic,\nextensively studied over the past decades and continuously"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p1_c4",
+   "page": 1,
+   "text": "the unit testing process, such as test\ncase and assertion generation [7, 25]. Thus, unit testing has long been an active research topic,\nextensively studied over the past decades and continuously attracting interest from both academia\nand industry [16, 82, 104, 123].\nRecently, Large Language Models (LLMs) have been increasingly applied in Software Engineering (SE), fundamentally reshaping the research paradigm in the field [40, 104, 128]. Built on the\nTransformer architecture, these models are typically pre-trained on large-scale unlabeled corpora\nAuthors’ addresses: Quanjun Zhang, quanjunzhang@njust.edu.cn, School of Computer Science and Engineering, Nanjing\nUniversity of Science and Technology, Nanjing, China, 210094; Chunrong Fang, fangchunrong@nju.edu.cn; Siqi Gu,\nsiqi.gu@smail.nju.edu.cn; Ye Shang, yeshang@smail.nju.edu.cn, State Key Laboratory for Novel Software Technology,\nNanjing University, Nanjing, China, 210093; Zhenyu Chen, zychen@nju.edu.cn, State Key Laboratory for Novel Software\nTechnology, Nanjing University, Nanjing, China, 210093; Liang Xiao, xiaoliang@mail.njust.edu.cn, School of Computer\nScience and Engineering, Nanjing University of Science and Technology,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p1_c5",
+   "page": 1,
+   "text": "Software\nTechnology, Nanjing University, Nanjing, China, 210093; Liang Xiao, xiaoliang@mail.njust.edu.cn, School of Computer\nScience and Engineering, Nanjing University of Science and Technology, Nanjing, China, 210094."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p2_c1",
+   "page": 2,
+   "text": "1:2\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\nto acquire generic language knowledge [101]. Benefiting from their advanced model architecture,\nvast parameters and extensive training datasets, LLMs have demonstrated remarkable progress\nin various software development and testing tasks, including code generation [52, 105, 107] and\nprogram repair [127, 129, 130]. In the domain of unit testing, the community has witnessed an\nexplosion of studies equipped with LLMs [80, 86, 96, 109, 134], demonstrating notable advantages\nand indicating a promising future for further research.\nHowever, due to the inherent complexity of unit testing and the rapid evolution of LLMs,\nintegrating LLMs into unit testing workflows is a considerably complex undertaking, making it\ndifficult for interested researchers to understand existing work. For example, existing LLM-based\nunit testing studies span a wide range of research perspectives (e.g., empirical [96, 114], technical [30,\n109] studies), testing scenarios (e.g., test generation [85, 135] and oracle generation [21, 134]), and\nmodel usage paradigms (e.g., fine-tuning [86, 131] and prompting engineering [64, 65]). Despite"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p2_c2",
+   "page": 2,
+   "text": "109] studies), testing scenarios (e.g., test generation [85, 135] and oracle generation [21, 134]), and\nmodel usage paradigms (e.g., fine-tuning [86, 131] and prompting engineering [64, 65]). Despite the\nburgeoning interest and ongoing explorations in the field, the literature currently lacks a detailed\nand systematic review of the applications of LLMs in unit testing. This gap makes it challenging\nfor researchers to understand the relationship between LLMs and their use in unit testing, and\nconduct follow-up research.\nThis Work. To bridge this gap, we present the first systematic literature review on the deployment\nof rapidly emerging LLM-based unit testing studies. Based on this, the community can gain a\ncomprehensive understanding of existing LLM-based unit testing techniques, offering insights into\ntheir strengths, weaknesses, and research trends. We collect 105 relevant papers and conduct a\ncomprehensive analysis from both unit testing and LLMs perspectives. From our analysis, we reveal\ncrucial challenges and outline future research opportunities in the field. Overall, our work serves\nas a valuable resource for researchers and practitioners interested in navigating and"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p2_c3",
+   "page": 2,
+   "text": "we reveal\ncrucial challenges and outline future research opportunities in the field. Overall, our work serves\nas a valuable resource for researchers and practitioners interested in navigating and advancing this\nrapidly developing area.\nContributions. To sum up, this work makes the following contributions:\n• Survey Methodology. We conduct the first systematic literature review of 105 high-quality\nAPR papers from 2020 to 2025 that utilize recent LLMs to tackle unit testing challenges.\n• Trend Analysis. We perform a detailed analysis of selected studies in terms of publication\ntrends and distribution of publication venues.\n• UT Perspective. We conduct a comprehensive analysis from the perspective of unit testing\nto understand the distribution of unit testing tasks with LLMs and provide an in-depth\ndiscussion about how these tasks are solved with LLMs.\n• LLMs Perspective. We conduct a comprehensive analysis from the perspective of LLMs to\nuncover the commonly-used LLMs, the types of prompt engineering, the input of the LLMs,\nas well as the accompanying techniques with these LLMs.\n• Challenges and Opportunities. We highlight some crucial challenges of applying LLMs in\nthe unit testing"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p2_c4",
+   "page": 2,
+   "text": "engineering, the input of the LLMs,\nas well as the accompanying techniques with these LLMs.\n• Challenges and Opportunities. We highlight some crucial challenges of applying LLMs in\nthe unit testing field and pinpoint promising directions for future research.\nPaper Organization. Figure 1 summarizes the structure of this survey. The remainder of this\npaper is organized as follows. Section 2 introduces some basic concepts about unit testing and\nLLMs. Section 3 illustrates the survey methodology. Section 4 and Section 5 conduct the analysis\nfrom the perspectives of unit testing and LLMs, respectively. Section 6 discusses key challenges\nand research guidelines. Section 7 draws the conclusions.\n2\nBACKGROUND\nIn this section, we introduce the core concepts relevant to this work, including LLMs, unit testing,\nand related surveys."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p3_c1",
+   "page": 3,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:3\nLLM-based Unit Testing\n§1 Introduction\n§2 Background and Related Work\n§2.1 Large Language Models\n§2.2 Unit Testing\n§2.3 Related Surveys\n§3 Survey Methodology\n§3.1 Search Strategy\n§3.2 Manual Search and Search Items\n§3.3 Automatic Search and Study Selection\n§3.4 Snowballing Search\n§3.5 Statistics of Collected Papers\n§4 Unit Testing Perspective\n§4.1 Taxonomy Analysis\n§4.2 Unit Test Case Generation\n§4.4 Unit Test Case Evolution\n§4.5 Unit Test Completion\n§4.7 Test-to-Code Traceability Link\n§4.8 Test Minimization\n§4.9 Test Readability\n§5 LLMs Perspective\n§5.1 Adoption and Distribution of LLMs\n§5.2 Utilization Strategies of LLMs\n§5.3 Enhancing LLMs via Traditional Techniques\n§6 Challenges and Opportunities\n§6.1 Challenges\n§6.2 Opportunities\n§7 Conclusion\nFig. 1. Structure of this paper.\n2.1\nLarge Language Models\nLLMs refer to a class of large-scale Transformer-based models that are pre-trained on massive\ntextual corpora to understand and generate human-like text [12]. To fully leverage the vast amount\nof unlabeled data, LLMs are typically trained using self-supervised learning objectives, such as\nmasked language"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p3_c2",
+   "page": 3,
+   "text": "to understand and generate human-like text [12]. To fully leverage the vast amount\nof unlabeled data, LLMs are typically trained using self-supervised learning objectives, such as\nmasked language modeling [23], masked span prediction [108], and causal language modeling [67].\nLLMs are primarily built on the Transformer [101] architecture, which consists of an encoder\nfor input representation and a decoder for output generation. Based on architecture design, LLMs\ncan be categorized into three types: (1) encoder-only models (e.g., BERT [20] and CodeBERT [23]),\ndesigned for understanding tasks; (2) encoder-decoder models (e.g., T5 [79] and CodeT5 [108]),\ndesigned for translation tasks; and (3) decoder-only models (e.g., LLaMA [98] and CodeLLaMA[81]),\ndesigned for generation tasks. In addition, based on their accessibility, LLMs can be categorized\ninto black-box models (e.g., GPT-4 [68]), which are proprietary and closed-source, and open-source\nmodels (e.g., CodeLlama [81]), which provide public access to their architecture and weights. While\ncommercial LLMs continue to dominate the top of the leaderboards, an increasing number of opensource models, such as CodeLlama [81] and"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p3_c3",
+   "page": 3,
+   "text": "provide public access to their architecture and weights. While\ncommercial LLMs continue to dominate the top of the leaderboards, an increasing number of opensource models, such as CodeLlama [81] and DeepSeek-R1 [18], are emerging and demonstrating\nstrong performance across a variety of tasks. Owing to their advanced training mechanisms, model\narchitectures and extensive training datasets, LLMs demonstrate impressive capabilities across a\nwide range of SE tasks [104, 128]. In this work, we systematically investigate how LLMs have been\napplied to address the long-standing challenges of automating unit testing tasks."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p4_c1",
+   "page": 4,
+   "text": "1:4\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\n//focal method:\ntoCollection() { return new\norg.apache.commons.functor.generator.util.CollectionTransformer<E,\njava.util.Collection<E>>( new java.util.ArrayList<E>());\n//test prefix\ntestSingleStepDescending() { org.apache.commons.functor.range.FloatRange\nrange = org.apache.commons.functor.range.Ranges.floatRange(2.0F,\nBoundType.CLOSED, (-2.0F), BoundType.OPEN, (-1.0F));\njava.util.List<java.lang.Float> expected = java.util.Arrays.asList(2.0F,\n1.0F, 0.0F, (-1.0F)); java.util.Collection<java.lang.Float> elements =\norg.apache.commons.functor.generator.loop.IteratorToGeneratorAdapter.ada\npt(range).toCollection();\n//test oracle\norg.junit.Assert.assertEquals(expected, elements);\nFig. 2. Example of a unit test case\n2.2\nUnit Testing\nSoftware testing plays a crucial role in SE by evaluating and ensuring the correctness, reliability, and\nperformance of software systems [104]. Existing testing practices include unit testing, integration\ntesting, system testing, and acceptance testing, each targeting different stages and levels in the\nvalidation process of software systems. Among them, unit testing is particularly"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p4_c2",
+   "page": 4,
+   "text": "testing, integration\ntesting, system testing, and acceptance testing, each targeting different stages and levels in the\nvalidation process of software systems. Among them, unit testing is particularly important, as it\nserves as the foundation for detecting bugs at an early stage of development, thereby facilitating\nsubsequent software development activities [58]. With its long-established history, unit testing has\ngarnered significant attention from both academia and industry, becoming an accepted and even\nmandatory practice in modern software engineering.\nThe primary objective of unit testing is to validate individual components or units of a program\nby isolating them and executing unit test cases. This practice helps ensure that each component\nfunctions as expected before being integrated with other components of the system. As illustrated\nin Figure 2, given a focal method (i.e., the unit under test), its unit test typically consists of two\ncomponents: (1) a test prefix, i.e., a sequence of statements that manipulate the unit under test\nto a specific state, and (2) a test oracle, i.e., an assertion that defines the expected behavior or\ncondition to be satisfied in that state. In"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p4_c3",
+   "page": 4,
+   "text": "of statements that manipulate the unit under test\nto a specific state, and (2) a test oracle, i.e., an assertion that defines the expected behavior or\ncondition to be satisfied in that state. In the literature, numerous approaches have been proposed\nto generate unit test cases automatically, including symbolic execution testing [11, 15], random\ntesting [61, 73], and search-based testing [6, 25]. In addition, unit testing encompasses a variety\nof sub-tasks depending on the perspective, such as oracle generation [134] and test repair [116],\neach addressing specific challenges and scenarios. These tasks represent distinct aspects of unit\ntesting across various levels of granularity and practical contexts, offering a comprehensive view\nof unit testing. Given the complexity and significance of unit testing, this work focuses on how\nLLMs have been leveraged to support and automate various unit testing tasks.\n2.3\nRelated Surveys\nThere exist several surveys or literature reviews on the general application of LLMs in the broader\narea of software engineering [22, 40, 104, 128, 136]. Different from these studies targeting the\nwhole software engineering/testing workflow, this work focuses"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p4_c4",
+   "page": 4,
+   "text": "application of LLMs in the broader\narea of software engineering [22, 40, 104, 128, 136]. Different from these studies targeting the\nwhole software engineering/testing workflow, this work focuses specifically on the achievements\nof LLMs in the domain of unit testing, which remains relatively underexplored. Moreover, unit\ntesting and its related tasks have been widely surveyed in the past [16, 82, 123]. However, these\nstudies primarily focus on traditional unit testing techniques and were conducted prior to 2014,\nbefore the emergence of modern LLMs. Thus, they do not overlap with our research, as the first"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p5_c1",
+   "page": 5,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:5\nTable 1. Comparison of related surveys and our work\nSurveys\nYear\nModels\nScope\nSTR\nTime frame\n# Papers\nWatson et al. [110]\n2022\nDL\nSoftware Engineering\nY\n2009-2019\n128\nWang et al. [106]\n2022\nML/DL\nSoftware Engineering\nY\n2009-2020\n1428\nYang et al. [115]\n2022\nDL\nSoftware Engineering\nY\n2015-2020\n142\nWang et al. [104]\n2023\nLLMs\nSoftware Testing\nY\n2019-2023\n102\nFan et al. [22]\n2023\nLLMs\nSoftware Engineering\n✗\n-\n-\nZheng et al. [136]\n2023\nLLMs\nSoftware Engineering\nY\n2022-2024\n123\nHou et al. [40]\n2023\nLLMs\nSoftware Engineering\nY\n2017-2023\n395\nZhang et al. [128]\n2024\nLLMs\nSoftware Engineering\nY\n2017-2024\n1009\nRuneson et al. [82]\n2006\n-\nUnit Testing\n✗\n-\n-\nZakaria et al.[123]\n2008\n-\nUnit Testing\n✓\n2007-2009\n27\nDake et al. [16]\n2014\n-\nUnit Testing\n✗\n-\n-\nOur Work\n2025\nLLMs\nUnit Testing\n✓\n2020-2025\n105\nLLM-based unit testing work emerged in 2020. Table 1 presents a detailed comparison between\nour survey and existing literature, highlighting the novelty and scope of our work. In summary, to\nthe best of our knowledge, this is the first systematic literature review specifically focusing on the\napplications of LLMs for unit"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p5_c2",
+   "page": 5,
+   "text": "highlighting the novelty and scope of our work. In summary, to\nthe best of our knowledge, this is the first systematic literature review specifically focusing on the\napplications of LLMs for unit testing.\n3\nSURVEY METHODOLOGY\nIn this section, we describe our methodology for conducting this systematic literature review,\nincluding the search strategy, paper collection process, and paper trend analysis.\n3.1\nSearch Strategy\nFollowing prior SE surveys [106, 126], we adopt a three-stage “Quasi-Gold Standard” (QGS) strategy [124] to collect relevant research papers systematically. This strategy combines manual and\nautomated search processes to construct a set of known relevant studies, which is a common\npractice to refine search queries and improve retrieval accuracy.\nWe first conduct a manual search to identify a seed set of relevant papers and derive a search\nstring, as detailed in Section 3.2. We then utilize the search string to perform an automated search\nand employ a series of relatively strict filtering steps to extract the most relevant studies, as detailed\nin Section 3.3. We finally use a snowballing search to further complement the search results by\nmanually inspecting"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p5_c3",
+   "page": 5,
+   "text": "relatively strict filtering steps to extract the most relevant studies, as detailed\nin Section 3.3. We finally use a snowballing search to further complement the search results by\nmanually inspecting references and citations, as detailed in Section 3.4. Given the large volume of\nrelevant papers, this strategy allows us to capture the most pertinent papers while maintaining\nhigher efficiency and rigor than a purely manual process. process. Particularly, we undertake the\nfollowing three phases to search for and identify relevant studies.\n3.2\nManual Search and Search Items\nTo construct the search items, we conduct a manual search from four top-tier SE conferences (ICSE,\nESEC/FSE, ASE, ISSTA) and two journals (TOSEM and TSE), as listed in Table 2. The first two\nauthors independently search these venues and propose an initial set of candidate papers involving\nboth unit testing and LLMs. All authors then collaboratively review this collection to finalize the\nseed set of relevant publications. Then, we analyze the titles, abstracts, and keywords of these\npapers to identify search items, and conduct brainstorming to refine our search items, such as\nsynonym substitution. Finally, this"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p5_c4",
+   "page": 5,
+   "text": "Then, we analyze the titles, abstracts, and keywords of these\npapers to identify search items, and conduct brainstorming to refine our search items, such as\nsynonym substitution. Finally, this iterative process formulates the set of search items, listed as\nfollows."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p6_c1",
+   "page": 6,
+   "text": "1:6\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\nTable 2. Publication venues for manual search\nAcronym\nVenues\nICSE\nInternational Conference on Software Engineering\nESEC/FSE\nJoint European Software Engineering Conference and Symposium on Foundations of Software Engineering\nASE\nInternational Conference on Automated Software Engineering\nISSTA\nInternational Symposium on Software Testing and Analysis\nTOSEM\nTransactions on Software Engineering Methodology\nTSE\nTransactions on Software Engineering\n• Search items related to unit testing: “unit testing” OR “(unit) test cases” OR “(unit) test\ngeneration” OR “(unit) test repair” OR “(unit) test evolution” OR “regression testing” OR “test\nrefactoring” OR “test oracle” OR “test reduction” OR “test selection” OR “test readability”\n• Search items related to LLMs: “Large Language Model(s)” OR “LLM(s)” OR “Pre-trained”\nOR “Pretraining” OR “PLM(s)” OR “(Code)BERT” OR “(Code)T5” OR “(Code)GPT” OR\n“Codex” OR “ChatGPT” OR “(Code)Llama” OR “GPT-*” OR “DeepSeek(*)” OR “Mistral”\n3.3\nAutomatic Search and Study Selection\nTo perform the automated search, we utilize the above search items to collect relevant papers\nacross four"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p6_c2",
+   "page": 6,
+   "text": "OR “GPT-*” OR “DeepSeek(*)” OR “Mistral”\n3.3\nAutomatic Search and Study Selection\nTo perform the automated search, we utilize the above search items to collect relevant papers\nacross four widely used databases, i.e., Google Scholar repository, ACM Digital Library, and IEEE\nExplorer Digital Library, at the end of January 2025. We restrict our search to articles published\nfrom 2017 onward, as the Transformer architecture [101], which serves as the foundation for LLMs,\nwas introduced that year.\n3.3.1\nInclusion and Exclusion Criteria. We define a set of inclusion and exclusion criteria to filter\nout papers that do not align with the scope of this survey.\nInclusion criteria. We define the following criteria for including papers:\n• I1: The paper proposes a technique, tool, or framework to address unit testing tasks using\nLLMs.\n• I2: The paper conducts an empirical study to evaluate LLMs in the context of unit testing.\n• I3: The paper focuses on specific unit testing tasks (e.g., assertion generation) where LLMs\nare employed.\nExclusion criteria. We define the following criteria for excluding papers:\n• C1: The paper does not involve any unit testing tasks, e.g., unit test generation.\n•"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p6_c3",
+   "page": 6,
+   "text": "generation) where LLMs\nare employed.\nExclusion criteria. We define the following criteria for excluding papers:\n• C1: The paper does not involve any unit testing tasks, e.g., unit test generation.\n• C2: The paper does not utilize any LLMs, e.g., only using traditional recurrent neural\nnetworks.\n• C3: The paper only mentions LLMs in future work rather than integrating LLMs in the\napproach.\n• C4: The paper is a previously published conference paper extended to a journal by the same\nauthors.\n• C5: The paper is not an original research study, such as literature reviews, surveys, tool\ndemonstrations, or editorials.\n• C6: The paper is a duplicate publication where the preprint and the published version have\ndifferent titles.\n• C7: The paper is published in a workshop or a doctoral symposium.\n• C8: The paper is a grey publication, e.g., a technical report or thesis.\n• C9: The paper is inaccessible in full text or not written in English."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p7_c1",
+   "page": 7,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:7\nDuring this process, the first two authors carefully review each paper to determine its eligibility\nbased on the inclusion and exclusion criteria. In cases where their decisions differ, the paper is\nreferred to the third author for a final decision. For example, following exclusion criterion C4,\nthere exists one study that extends a previously published conference paper [63] to a journal\nversion [62] by the same authors. In such cases, we retained only the extended journal version.\nBesides, following exclusion criterion C6, we identify four papers whose published versions have\ndifferent titles compared to their preprints. In such cases, to avoid duplication, we retain only the\npublished versions. After this step, we retained a total of 153 papers.\n3.3.2\nQuality Assessment. To further maximize the inclusion of high-quality papers, we design\nten quality assessment questions to evaluate the relevance and rigor of included papers. For each\npaper, its quality is evaluated by a three-tier scoring system: criteria are rated as “yes” (1 point),\n”partial” (0.5 points), or “no” (0 points). If a paper accumulates a"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p7_c2",
+   "page": 7,
+   "text": "of included papers. For each\npaper, its quality is evaluated by a three-tier scoring system: criteria are rated as “yes” (1 point),\n”partial” (0.5 points), or “no” (0 points). If a paper accumulates a total score below the threshold of 8\npoints, it will be excluded from further analysis, which reduces the number of papers to 99. The\ndesigned quality assessment criteria (QAC) are listed as follows.\n• QA1. Is the paper primarily focused on LLMs, rather than using them only as baselines?\n• QA2. Is the paper’s impact on the unit testing community explicitly stated?\n• QA3. Are the research goals and key contributions explicitly defined?\n• QA4. Has the paper been published in a reputable venue?\n• QA5. Does the paper provide open-source artifacts for reproducibility, such as datasets,\ncode, or benchmarks?\n• QA6. Is the implementation of the proposed technique described with sufficient clarity and\ndetail?\n• QA7 Are the experimental settings thoroughly explained, such as including hyperparameters\nand computing environments?\n• QA8 Are the utilized LLMs explicitly described, along with a clear explanation of how they\nare applied in the study?\n• QA9. Are the evaluation metrics and results"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p7_c3",
+   "page": 7,
+   "text": "and computing environments?\n• QA8 Are the utilized LLMs explicitly described, along with a clear explanation of how they\nare applied in the study?\n• QA9. Are the evaluation metrics and results clearly aligned with research goals?\n• QA10. Are both the contributions and limitations of the paper critically discussed?\n3.4\nSnowballing Search\nTo ensure the completeness of our study, we adopt a snowballing search approach [110] to manually\nincorporate papers that are previously overlooked yet remain pertinent to our study. Specifically,\nwe examine all references (i.e., backward snowballing) or citations (i.e., forward snowballing)\nof collected papers to assess their quality and relevance to our survey. The manual inspection\ncontinues until no new relevant papers are identified, ultimately leading to the inclusion of an\nadditional 6 papers in our survey. This rigorous procedure helps ensure that our final corpus is\ncomprehensive and provides a solid foundation for the subsequent analysis of LLM-based unit\ntesting techniques. Finally, we obtain 105 papers that are related to our work.\n3.5\nStatistics of Collected Papers\nFigure 4 lists the number of relevant papers published across different"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p7_c4",
+   "page": 7,
+   "text": "unit\ntesting techniques. Finally, we obtain 105 papers that are related to our work.\n3.5\nStatistics of Collected Papers\nFigure 4 lists the number of relevant papers published across different publication venues. We\nfind that 60% of the papers are published in peer-reviewed venues, with ICSE (11%) and TSE (8%)\nbeing the most popular conference and journal, respectively. Following them are ASE (7%), FSE\n(7%), and ISSTA (5%), all of which are recognized as top-tier software engineering venues. This\ntrend indicates researchers are increasingly prioritizing the dissemination of their work through\nhigh-quality, peer-reviewed venues, which in turn drives innovation and further advances in the\nfield. Meanwhile, around 40% of these papers, which are hosted on arXiv, have not undergone peer"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p8_c1",
+   "page": 8,
+   "text": "1:8\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\n1\n3\n17\n90\n105\n0\n20\n40\n60\n80\n100\n120\n2021\n2022\n2023\n2024\n2025\nFig. 3. Distribution of papers across years\narXiv 40%\nICSE 11%\nTSE 8%\nASE 7%\nFSE 7%\nISSTA 5%\nICST 3%\nIST 2%\nInternetware 2%\nSAST 1%\nTOSEM 1%\nISSRE 1%\nEASE 1%\nSANER 1%\nICLR 1%\nOthers 10%\nFig. 4. Distribution of papers across venues\nreview. One possible reason for this phenomenon is the sudden surge of related studies emerging\nwithin a brief period. Given the inconsistent quality of these non-peer-reviewed papers, we carry\nout a rigorous assessment process to ensure only high-caliber works are selected for this study.\nFigure 3 further illustrates the publication trend of LLM-based unit testing. We find that the\nnumber of relevant papers appears to be rising at an almost exponential pace. While only one paper\nwas published in 2021 and two in 2022, the number increased to 14 in 2023 and surged to 73 in 2024,\nwith 15 already appearing by March 2025. Since our data collection ends in March 2025, the figure\nmay not reflect the full trend for the year, and the final count is expected to increase further. These\nobservations suggest that the"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p8_c2",
+   "page": 8,
+   "text": "2025. Since our data collection ends in March 2025, the figure\nmay not reflect the full trend for the year, and the final count is expected to increase further. These\nobservations suggest that the application of LLMs to unit testing has gained substantial momentum\nsince 2021 and will likely continue to be an active and growing area of research.\n4\nANALYSIS FROM UNIT TESTING PERSPECTIVE\nIn this section, we present a comprehensive analysis from the perspective of unit testing and\norganize the collected studies according to different testing scenarios.\n4.1\nTaxonomy Analysis\nFigure 5 illustrates the distribution of unit testing tasks to which LLMs are applied. It can be\nobserved that test generation dominates the research landscape, constituting approximately 60%\nof the total research volume. This phenomenon is reasonable, as test case generation has long\nbeen a central component in the unit testing pipeline and continues to attract substantial attention\nfrom both academia and industry. In addition, oracle generation represents the most popular task\nin LLM-based unit testing research, accounting for about 14% of the research proportion. This\nreflects the persistent challenges in"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p8_c3",
+   "page": 8,
+   "text": "In addition, oracle generation represents the most popular task\nin LLM-based unit testing research, accounting for about 14% of the research proportion. This\nreflects the persistent challenges in automating this task and the growing interest in leveraging\nLLMs to address it. Moreover, several other tasks have received moderate attention. For example,\nbug reproduction is explored in 5 studies (4.3%), while test evolution and test smell detection each\nappear in 4 studies (3.4%). Tasks such as test completion, test readability, and test minimization\nare addressed in 1–3 papers each, suggesting they are emerging but less mature application areas\nfor LLMs. Notably, we observe that some studies investigate underexplored aspects of unit testing,\nincluding test-to-code traceability, test refactoring, and test validation, each appearing in only a\nsingle study. This indicates a growing research interest in broadening the scope of unit testing tasks"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p9_c1",
+   "page": 9,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:9\n1 (0.9%)\n1 (0.9%)\n1 (0.9%)\n1 (0.9%)\n3 (2.6%)\n3 (2.6%)\n4 (3.5%)\n4 (3.5%)\n5 (4.4%)\n11 (9.6%)\n12 (10.5%)\n69 (60.5%)\n0\n10\n20\n30\n40\n50\n60\n70\nTest Refactoring\nTest Validation\nTest Minimization\nTest-to-Code Traceability\nTest Completion\nTest Readability\nTest Evolution\nTest Smell\nBug Reproduction\nOracle Generation\nAssertion Generation\nTest Generation\nFig. 5. Distribution of unit testing tasks with LLMs\nsupported by LLMs thanks to LLMs’ general knowledge gleaned from vast amounts of training\ndata. Overall, this trend highlights both the areas where LLMs have already shown strong potential\nand the opportunities for further exploration in more specialized or complex unit testing scenarios.\n4.2\nUnit Test Case Generation\nUnit test generation typically takes a focal method (i.e., the method under test) as input and produces\na complete unit test comprising two key components: a test prefix and an assertion. The test prefix\nsets up the required execution context, while the assertion verifies whether the focal method\nbehaves as expected. In the literature, to reduce manual efforts in writing unit tests, researchers\nhave"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p9_c2",
+   "page": 9,
+   "text": "sets up the required execution context, while the assertion verifies whether the focal method\nbehaves as expected. In the literature, to reduce manual efforts in writing unit tests, researchers\nhave proposed various automated unit test generation approaches, including symbolic execution\ntesting [11, 15], random testing [61, 73], and search-based testing [6, 25] strategies. Traditional\napproaches (e.g., EvoSuite [25]) are generally designed to maximize code coverage but often struggle\nto produce meaningful and human-readable test cases, primarily due to their limited understanding\nof the semantics of focal methods. Therefore, recent research has turned to leveraging LLMs for\ntest generation with the aim of producing more practical unit test cases from multiple dimensions,\nincluding correctness, coverage, and fault detection capability. Existing LLM-based test generation\ntechniques can be broadly categorized into three distinct groups, discussed as follows.\n4.2.1\nTraining LLMs for Test Generation. These techniques typically utilize supervised learning\nto train LLMs, thereby adapting them to the downstream task of unit test case generation. This\nis an intuitive yet effective strategy"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p9_c3",
+   "page": 9,
+   "text": "Generation. These techniques typically utilize supervised learning\nto train LLMs, thereby adapting them to the downstream task of unit test case generation. This\nis an intuitive yet effective strategy to enable LLMs to refine their pre-trained knowledge and\nweight parameters through limited-scale, domain-specific datasets. In the unit testing domain, the\npre-training and fine-tuning paradigm has been extensively adopted during the early stages of\nLLM development, particularly for medium-scale models such as T5 and CodeT5, which contain\nhundreds of millions of parameters. The widespread adoption of this paradigm can be primarily\nattributed to the limited generalization capabilities of early-stage LLMs, which require task-specific\ntraining to achieve optimal performance in specialized domains like test case generation [2, 3, 99].\nAs early as 2020, Tufano et al. [99] introduced AthenaTest, the first LLM-based unit test generation\napproach, which formulates the task as a sequence-to-sequence learning problem. AthenaTest\nfollows a two-stage training procedure: (1) denoising pre-training on a large, unsupervised Java\ncorpus and (2) supervised fine-tuning for a downstream translation"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p9_c4",
+   "page": 9,
+   "text": "learning problem. AthenaTest\nfollows a two-stage training procedure: (1) denoising pre-training on a large, unsupervised Java\ncorpus and (2) supervised fine-tuning for a downstream translation task of generating unit test"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p10_c1",
+   "page": 10,
+   "text": "1:10\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\ncases. To address the limitation of assertion knowledge in AthenaTest, A3Test [2] enhances BART\nwith an assertion-aware self-supervision objective, i.e., predicting the masked tokens of a given\nfocal method and its corresponding assert statements.\nBeyond the standard pre-training and fine-tuning pipeline, researchers have explored various\nstrategies to improve the performance of training LLMs in test case generation, including reinforcement learning [91], domain adaptation [88] and data augmentation [36]. For example, Shin et\nal. [88] investigate the advantages of domain adaptation for fine-tuning LLMs in the context of\nautomated test case generation. However, most of these works rely on general-purpose, off-theshelf LLMs that are typically trained on natural language and code corpora, without incorporating\ntest-specific knowledge. To address this gap, Rao et al. [80] propose CAT-LM, a GPT-style LLM\nwith 2.7 billion parameters specifically trained to learn the mapping between methods under test\nand their corresponding test cases, making it more suitable for the test generation task. Similarly,\nHe et"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p10_c2",
+   "page": 10,
+   "text": "2.7 billion parameters specifically trained to learn the mapping between methods under test\nand their corresponding test cases, making it more suitable for the test generation task. Similarly,\nHe et al. [34] construct a large-scale dataset, UniTSyn, containing 2.7 million method-test function\npairs across five programming languages, and propose UniTester, a specialized test generation LLM\ntrained via continual fine-tuning of SantaCoder with an autoregressive objective.\n4.2.2\nPrompting LLMs for Test Case Generation. These techniques typically construct prompts\nwith diverse sources of project information to directly invoke LLMs for test case generation\nwithout requiring any additional training. In the unit testing community, prompt engineering has\nrapidly gained traction with the emergence of LLMs with billions of parameters, as their advanced\ncapabilities make them well-suited for performing human-like interactions and generating highquality test cases.\nMost prompt-based test generation techniques primarily follow a generation-and-refinement\nparadigm, where initial test cases are first generated based on prompts and then iteratively refined\nusing dynamic execution feedback (e.g.,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p10_c3",
+   "page": 10,
+   "text": "techniques primarily follow a generation-and-refinement\nparadigm, where initial test cases are first generated based on prompts and then iteratively refined\nusing dynamic execution feedback (e.g., code coverage and failure information) to enhance their\nquality [13, 30, 65, 77, 83, 85, 109, 121]. For example, TestART [30] queries LLMs to generate an\ninitial set of test cases, then uses a compiler to collect runtime information. This information is\nthen fed into a coverage-guided testing framework and a template-based repair strategy to optimize\nthe test cases iteratively. In addition, to design more effective prompts, researchers adopt a wide\nrange of strategies to incorporate LLMs with valuable contextual information, including mutation\ntesting [17], method slicing [109], demonstration retrieval [135], defect detection [119] and program\nanalysis [113]. For example, Dakhel et al. [17] utilize mutation testing to augment the original\nprompt, enabling LLMs to generate tests capable of killing surviving mutants. Given a focal method,\nYang et al. [113] retrieve the most similar method within the same project and incorporate it, along\nwith its corresponding test cases, into the prompt"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p10_c4",
+   "page": 10,
+   "text": "killing surviving mutants. Given a focal method,\nYang et al. [113] retrieve the most similar method within the same project and incorporate it, along\nwith its corresponding test cases, into the prompt to guide LLMs in generating test cases with\nproject-specific exemplars.\nHowever, most of the aforementioned work has primarily focused on standard benchmarks such\nas Defects4J [45] and mainstream programming languages such as Java. Recently, the research\ncommunity has shifted its focus toward emerging frontier domains that present unique and diverse technical challenges. These studies include repository-level test case generation [59, 118],\nmulti-language test case generation [76], high-performance computing software [47], industrial\ndeployment [5, 84], Rust [14], programming problems [4], data-serialization libraries [137], game\ndevelopment [74], vulnerability exploitation [28], and bug reproduction [46]. Overall, these advancements demonstrate the growing versatility of prompt-based LLMs in adapting to diverse\ntesting contexts, without the need for extensive retraining.\n4.2.3\nEmpirical Study. In addition to the aforementioned technical advancements, researchers\nhave conducted"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p10_c5",
+   "page": 10,
+   "text": "LLMs in adapting to diverse\ntesting contexts, without the need for extensive retraining.\n4.2.3\nEmpirical Study. In addition to the aforementioned technical advancements, researchers\nhave conducted extensive empirical studies to investigate the capabilities of LLMs in generating\nunit test cases. These studies systematically explore the actual performance of LLMs across various"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p11_c1",
+   "page": 11,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:11\nTable 3. Collected studies using LLMs for test oracle automation\nYear\nTitle\nOracle Type\nRef\n2020\nOn Learning Meaningful Assert Statements for Unit Test Cases\nAssertion Oracle\n[111]\n2022\nTOGA: A Neural Method for Test Oracle Generation\nWhole Oracle\n[21]\n2022\nGenerating Accurate Assert Statements for Unit Test Cases using Pretrained Transformers\nAssertion Oracle\n[100]\n2023\nChatAssert: LLM-based Test Oracle Generation with External Tools Assistance\nWhole Oracle\n[33]\n2023\nRetrieval-Based Prompt Selection for Code-Related Few-Shot Learning\nAssertion Oracle\n[64]\n2023\nUsing Transfer Learning for Code-Related Tasks\nAssertion Oracle\n[62]\n2023\nNeural-Based Test Oracle Generation: A Large-scale Evaluation and Lessons Learned\nWhole Oracle\n[38]\n2024\nExploring Automated Assertion Generation via Large Language Models\nAssertion Oracle\n[134]\n2024\nAssertionBench: A Benchmark to Evaluate Large-Language Models for Assertion Generation\nAssertion Oracle\n[78]\n2024\nChat-like Asserts Prediction with the Support of Large Language Model\nAssertion Oracle\n[102]\n2024\nDoc2Oracle: Investigating the Impact of Javadoc Comments on Test"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p11_c2",
+   "page": 11,
+   "text": "Generation\nAssertion Oracle\n[78]\n2024\nChat-like Asserts Prediction with the Support of Large Language Model\nAssertion Oracle\n[102]\n2024\nDoc2Oracle: Investigating the Impact of Javadoc Comments on Test Oracle Generation\nWhole Oracle\n[39]\n2024\nDo LLMs generate test oracles that capture the actual or the expected program behaviour?\nWhole Oracle\n[49]\n2024\nTransducer Tuning: Efficient Model Adaptation for Software Tasks Using Code Property Graphs\nAssertion Oracle\n[122]\n2024\nDeep Multiple Assertions Generation\nAssertion Oracle\n[103]\n2024\nAssertify: Utilizing Large Language Models to Generate Assertions for Production Code\nAssertion Oracle\n[97]\n2025\nA Large-scale Empirical Study on Fine-tuning Large Language Models for Unit Testing\nAssertion Oracle\n[86]\n2024\nTowards More Realistic Evaluation for Neural Test Oracle Generation\nWhole Oracle\n[58]\n2024\nAssessing Evaluation Metrics for Neural Test Oracle Generation\nWhole Oracle\n[89]\n2024\nAn Empirical Study on Focal Methods in Deep-Learning-Based Approaches for Assertion Generation\nAssertion Oracle\n[35]\n2025\nTOGLL: Correct and Strong Test Oracle Generation with LLMs\nWhole Oracle\n[37]\n2025\nAugmenTest: Enhancing Tests with LLM-Driven Oracles"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p11_c3",
+   "page": 11,
+   "text": "Approaches for Assertion Generation\nAssertion Oracle\n[35]\n2025\nTOGLL: Correct and Strong Test Oracle Generation with LLMs\nWhole Oracle\n[37]\n2025\nAugmenTest: Enhancing Tests with LLM-Driven Oracles\nWhole Oracle\n[48]\n2025\nDeCon: Detecting Incorrect Assertions via Postconditions Generated by a Large Language Model\nAssertion Oracle\n[120]\n2025\nexLong: Generating Exceptional Behavior Tests with Large Language Models\nExceptional Oracle\n[125]\n2025\nImproving Retrieval-Augmented Deep Assertion Generation via Joint Training\nAssertion Oracle\n[131]\n2025\nImproving Deep Assertion Generation via Fine-Tuning Retrieval-Augmented Pre-trained Language Models\nAssertion Oracle\n[132]\naspects, including fine-tuning [86, 92], prompt engineering [53, 72, 114], integration or comparison\nwith traditional techniques [1, 9, 44, 96, 112], source code characteristics [42], context [90], quality\nassessment [94], retrieval-augmented generation [87], ChatGPT-specific evaluations [31, 117, 121]\nand benchmarking [8, 43, 133]. For example, Shang et al. [86] conduct a large-scale empirical\nstudy to explore the potential of fine-tuning LLMs for unit testing, involving three tasks, five\nbenchmarks, eight evaluation"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p11_c4",
+   "page": 11,
+   "text": "43, 133]. For example, Shang et al. [86] conduct a large-scale empirical\nstudy to explore the potential of fine-tuning LLMs for unit testing, involving three tasks, five\nbenchmarks, eight evaluation metrics, and 37 advanced LLMs across various architectures and\nsizes. Tang et al. [96] perform a systematic comparison of unit test cases generated by ChatGPT\nand EvoSuite based on several critical factors, including correctness, readability, code coverage,\nand bug detection capability. Yang et al. [114] empirically investigate the capabilities of five LLMs\nwith various prompting settings. These empirical studies provide critical insights into the strengths\nand limitations of LLM-based test generation and inform future technical design and evaluation.\n4.3\nUnit Test Oracle Generation\nA test oracle formally defines the expected behavior of a software unit under test for a given test\nprefix, serving as a critical component in unit testing. Unlike test case generation, which focuses on\nproducing inputs and exploring execution paths, generating reliable test oracles poses a non-trivial\ntechnical challenge, as it requires capturing the intended design specification rather than merely"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p11_c5",
+   "page": 11,
+   "text": "producing inputs and exploring execution paths, generating reliable test oracles poses a non-trivial\ntechnical challenge, as it requires capturing the intended design specification rather than merely\nreflecting the implemented behavior. This process demands a deep understanding of functional\nrequirements, edge cases, and expected outcomes [39]. With the advent of LLMs, researchers\nhave begun exploring their potential to automate oracle generation through both fine-tuning and\nprompting strategies. Table 3 summarizes existing LLM-based test oracle generation studies, which\ncan be categorized into three key directions: whole oracle generation, assertion oracle generation,\nand exceptional oracle generation. We discuss these representative studies in detail below.\n4.3.1\nWhole Oracle Generation. In 2022, Dinella et al. [21] introduce TOGA, a transformer-based\napproach to infer both exceptional and assertion test oracles based on the context of the focal\nmethod. TOGA is the first LLM-powered test oracle generation study by fine-tuning CodeBERT"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p12_c1",
+   "page": 12,
+   "text": "1:12\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\nto (1) determine whether a test prefix raises an exception and (2) rank a set of candidate assertions. Furthermore, Liu et al. [58] identify three inappropriate settings in TOGA, i.e., generating\ntest prefixes from correct program versions, evaluating with an unrealistic metric, and lacking\na straightforward baseline. They then re-evaluate TOGA in a more realistic setting by reducing\nduplicates and noise during evaluation and introducing an additional ranking step to prioritize\nfailed test cases. Similarly, Hossain et al. [38] conduct a series of replication studies to expand the\nunderstanding of TOGA’s applicability, generalizability, precision, and fault detection capability\nacross 25 real-world Java systems, 223.5K test cases, and 51K injected faults.\nUnlike early-stage TOGA, which fine-tunes CodeBERT as a component for oracle classifier and\nranker, recent research explores fine-tuning or prompting LLMs as core backbones to generate\noracles in an end-to-end manner. For example, Hayet et al. [33] introduce CHATASSERT, a feedbackdriven oracle generation technique that utilizes prompt engineering to"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p12_c2",
+   "page": 12,
+   "text": "as core backbones to generate\noracles in an end-to-end manner. For example, Hayet et al. [33] introduce CHATASSERT, a feedbackdriven oracle generation technique that utilizes prompt engineering to iteratively generate and\nrefine oracles by incorporating dynamic and static information. Khandaker et al. [48] propose\nAugmenTest to generate oracles for EvoSuite-generated test prefixes by prompting LLMs to infer\nthe intended behavior of a focal method from documentation and developer comments.\nIn addition to the above novel techniques, researchers have conducted numerous empirical\nstudies to explore the capabilities of LLMs in generating oracles. For example, Hossain et al. [37]\npresent a comprehensive study by fine-tuning seven code LLMs using six distinct prompts on\na large dataset consisting of 110 Java projects. Hossain et al. [39] further conduct an empirical\nstudy to investigate the impact of Javadoc comments on test oracle generation by fine-tuning\nten LLMs with three different prompts. Konstantinou et al. [50] empirically investigate whether\nLLMs can identify the actual and expected program behavior. Besides, Shin et al [89] undertake\nan empirical study to reassess the"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p12_c3",
+   "page": 12,
+   "text": "prompts. Konstantinou et al. [50] empirically investigate whether\nLLMs can identify the actual and expected program behavior. Besides, Shin et al [89] undertake\nan empirical study to reassess the performance of prior oracle generation techniques (e.g., TOGA)\nand ChatGPT based on both static generation metrics (e.g., BLEU and CodeBLEU) and dynamic\ntest adequacy metrics (e.g., line coverage and mutation score). Their findings indicate a lack of\nstatistically significant correlation between static and dynamic metrics, suggesting that existing\nstatic generation metrics do not reliably capture the quality of the generated oracles, and dynamic\ntest adequacy metrics should serve as the principal evaluation criteria in this field.\n4.3.2\nAssertion Oracle Generation. In addition to the aforementioned whole test oracle generation\nwork, researchers have conducted specialized explorations on assertion generation, including\nfine-tuning [62, 63, 100, 100, 122] and prompt engineering [64, 102]. As a seminal work in this\ndomain, Tufano et al. [100] frame assertion generation as a sequence-to-sequence task by finetuning LLMs on the ATLAS dataset, where each input pair consists of a test prefix and"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p12_c4",
+   "page": 12,
+   "text": "seminal work in this\ndomain, Tufano et al. [100] frame assertion generation as a sequence-to-sequence task by finetuning LLMs on the ATLAS dataset, where each input pair consists of a test prefix and its focal\nmethod (i.e., the method under test), and the output is an assertion. This work positions assertion\ngeneration as a downstream task for evaluating LLMs in the context of software engineering,\nlaying the groundwork for its adoption in subsequent LLM research [62, 63, 122]. He et al. [35]\nconduct an empirical study on the impact of the focal method identification strategy in ATLAS\nand reveal its limitations in assuming the last method call before assertions as the focal method.\nThey then introduce ATLAS+, a revised dataset where focal methods are identified using various\ntest-to-code traceability techniques, offering a more realistic and practical evaluation framework.\nUnlike the above work relying on training, Nashid et al. [64] utilize few-shot learning to query\nCodex to generate assertion statements given focal methods and test prefixes. Wang et al. [102]\nintroduce CLAP, which prompts LLMs to generate assertions based on chain-of-thought reasoning\nand iteratively refines"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p12_c5",
+   "page": 12,
+   "text": "assertion statements given focal methods and test prefixes. Wang et al. [102]\nintroduce CLAP, which prompts LLMs to generate assertions based on chain-of-thought reasoning\nand iteratively refines its predictions through interactions with both LLMs and a Python interpreter.\nRecently, Zhang et al. [134] conduct the first comprehensive study on fine-tuning various LLMs\nfor automated assertion generation across two benchmarks, five LLMs, and two metrics. Their\nfindings underscore the potential of LLM-based assertion generation to substantially alleviate the"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p13_c1",
+   "page": 13,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:13\nmanual workload of unit testing experts in real-world software development, thereby inspiring\nfurther research in this domain. Building on this, Zhang et al. [132] introduce RetriGen, a retrievalaugmented automated assertion generation approach, which incorporates a novel hybrid assertion\nretriever to refine the assertion retrieval process by leveraging both lexical and semantic similarity\nto identify the most relevant assertions from external codebases. Moreover, Zhang et al. [131]\npropose AG-RAG, which optimizes both the retriever and generator within an end-to-end pipeline\nusing a joint training strategy, enabling them to enhance their performance through collaborative\nlearning mutually.\n4.3.3\nExceptional Oracle Generation. Compared to the extensive research on assertion oracle generation, there has been only one study dedicated specifically to exception oracle generation. Zhang\net al. [125] introduce exLong, an LLM-based framework for automatically generating exceptional\nbehavior test cases, i.e., checking whether the method under test throws an exception or not. Built\non CodeLlama, exLong integrates"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p13_c2",
+   "page": 13,
+   "text": "an LLM-based framework for automatically generating exceptional\nbehavior test cases, i.e., checking whether the method under test throws an exception or not. Built\non CodeLlama, exLong integrates program analysis to extract execution traces leading to throw\nstatements, guard conditions, and relevant non-exceptional test cases.\n4.4\nUnit Test Case Evolution\nDuring software evolution, source code needs to be continuously changed to satisfy new requirements or fix reported bugs. To maintain software quality, it is essential to co-evolve the\ncorresponding unit test cases alongside the changed source code. However, this co-evolution process can pose significant challenges for developers, particularly given the constraints of limited\nregression testing resources and frequent releases of updated project versions. To address this,\nHu et al. [41] propose CEPROT, which fine-tunes CodeT5 to update outdated test cases based on\nsource code modifications. Given a source code change and an associated test case, CEPROT first\ndetermines whether the test case is obsolete and requires updating; if deemed obsolete, it generates\na new version of the test case accordingly. Building on CEPROT, Liu et al."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p13_c3",
+   "page": 13,
+   "text": "test case, CEPROT first\ndetermines whether the test case is obsolete and requires updating; if deemed obsolete, it generates\na new version of the test case accordingly. Building on CEPROT, Liu et al. [56] develop SYNTER, a\nprompt-based approach that queries GPT-4 using contextual information to generate updated test\ncases. Given an obsolete test case to repair, SYNTER constructs three types of test-repair-oriented\ncontexts via static analysis, and ranks them to select the most relevant one for guiding the repair\nprocess. In addition, Yaraghi et al. [116] introduce TARGET, a fine-tuning-based approach that\nadapts CodeT5+ to more realistic and executable test repair scenarios. TARGET frames test repair as\na language translation task via a two-step pipeline: collecting essential contextual information that\ncharacterizes the test breakage, and utilizing the information to construct input-output training\npairs for finetuning LLMs. Overall, these studies highlight the emerging role of LLMs in automating\ntest evolution, paving the way for more robust and adaptive regression testing in evolving software\nsystems.\n4.5\nUnit Test Completion\nTest completion attempts to automatically generate"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p13_c4",
+   "page": 13,
+   "text": "in automating\ntest evolution, paving the way for more robust and adaptive regression testing in evolving software\nsystems.\n4.5\nUnit Test Completion\nTest completion attempts to automatically generate the next statement within an incomplete unit\ntest case. This task takes as input the focal method under test, the test method signature, and the\npreceding statements within the incomplete test body, and produces the subsequent statement to be\nappended. TECO [66] represents the first LLM-based test completion approach that leverages static\nanalysis to extract code semantics and fine-tune CodeT5 to predict subsequent test statements.\nFurthermore, CAT-LM [80] advances the field by pre-training on both source code and test cases,\nfollowed by supervised fine-tuning, demonstrating superior performance over TECO. This line\nof work suggests that LLMs can effectively assist in interactive test development workflows by\nincrementally completing unit test cases."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p14_c1",
+   "page": 14,
+   "text": "1:14\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\n4.6\nTest Smell\nTest smells refer to potential issues in unit test cases that may degrade test quality, such as brittleness,\nslow execution, or lack of clarity. Similar to code smells in production code, test smells suggest that\na unit test may not be well-structured, robust, or efficient. Motivated by recent advances in LLMs,\nLucas et al. [60] conduct an empirical study to assess the capability of LLMs in detecting test smells,\ndemonstrating their potential to automate this process and improve testing efficiency. Furthermore,\nGao et al. [29] propose UTRefactor, an LLM-based test refactoring approach to eliminate test smells\nand improve the quality of unit test cases. UTRefactor extracts relevant contextual information from\nthe test code, incorporates external knowledge, and guides LLMs through a chain-of-thought process\nto simulate manual refactoring with improved accuracy and consistency. These studies suggest\nthat LLMs can serve as valuable assistants in detecting and mitigating test smells, contributing to\nmore maintainable and robust unit test cases.\n4.7\nTest-to-Code Traceability Link"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p14_c2",
+   "page": 14,
+   "text": "studies suggest\nthat LLMs can serve as valuable assistants in detecting and mitigating test smells, contributing to\nmore maintainable and robust unit test cases.\n4.7\nTest-to-Code Traceability Link\nTest-to-code traceability involves establishing explicit links between unit tests and the corresponding software units they are intended to validate. This practice is essential in unit testing, as it\nprovides visibility into how tests align with production code, thereby facilitating test coverage\nanalysis, debugging, and test maintenance. To this end, Sun et al. [93] introduce TestLinker, a\nhybrid approach that combines heuristic rules with LLMs to establish test-to-code traceability\nlinks at the method level. Specifically, TestLinker fine-tunes CodeT5 to learn the inherent semantic\ncorrelation between unit tests and focal methods, and then utilizes mapping rules to accurately to\naccurately align predicted function names with corresponding production method declarations.\nDespite its importance, this area remains under-explored, calling for further research on LLM-based\ntechniques for test-to-code traceability to enable more maintainable and traceable unit test cases.\n4.8\nTest"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p14_c3",
+   "page": 14,
+   "text": "its importance, this area remains under-explored, calling for further research on LLM-based\ntechniques for test-to-code traceability to enable more maintainable and traceable unit test cases.\n4.8\nTest Minimization\nAs software evolves, unit test cases tend to grow when software evolves, making it impractical to\nexecute all test cases with the allocated testing budgets, especially for large software systems. Test\nminimization attempts to improve the efficiency of unit testing by removing redundant test cases,\nthus reducing execution time and resource consumption while maintaining the adequacy criteria\nof the test suite, such as code coverage and fault detection capability. To this end, Pan et al. [75]\npropose LTM, a scalable and black-box test minimization approach based on LLMs and similarity\nanalysis. LTM utilizes LLMs to extract test case embeddings and two measures to compute their\nsimilarity via two metrics, i.e., Cosine Similarity and Euclidean Distance. Based on the similarity,\nLTM applies a genetic algorithm to optimize the test minimization search space, which identifies\nthe most effective subset of the original test cases within a given testing budget. However, research\non"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p14_c4",
+   "page": 14,
+   "text": "applies a genetic algorithm to optimize the test minimization search space, which identifies\nthe most effective subset of the original test cases within a given testing budget. However, research\non LLM-based test minimization remains limited, suggesting the need for further exploration in\nbroader regression testing scenarios such as test case prioritization and selection.\n4.9\nTest Readability\nTraditional automated unit test generation techniques, particularly search-based tools (e.g., Evo-\nSuite), are capable of producing test cases with high code coverage. While these tools alleviate the\nburden of writing unit tests manually, the generated test cases often suffer from poor readability,\nmaking them difficult for developers to understand, interpret, or maintain. Thus, improving the\nreadability of automatically generated test cases has therefore emerged as an important research\ndirection. To address this, Delijouyi et al. [19] introduce UTGen, which integrates LLMs into the\nsearch-based test generation process, thus combining the strengths of both paradigms to generate"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p15_c1",
+   "page": 15,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:15\n41\n23 23\n12\n9\n9\n8\n7\n7\n7\n6\n6\n5\n5\n4\n4\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n1\n1\n1\n1\n1\n1\n1\n1\n1\n0\n5\n10\n15\n20\n25\n30\n35\n40\n45\nGPT-3.5\nGPT-4\nCodeLlama\nGPT-4o\nCodeX\nLlama3\nDeepSeek-Coder\nCodeT5\nLlama3.1\nStarCoder\nCodeBERT\nCodeGen\nMistral\nCodeGPT\nGraphCodeBERT\nPhi\nPLBART\nLlama2\nUniXcoder\nCodeT5+\nMaxtral-8x7b\nBART\nCodeParrot\nPolyCoder\nClaude\nCodestral\nCodeGen2\nCodeQwen\nStarCoder2\nCodeGemma\nGemini\nQwen2\nGPT-NeoX\nCodeFuse\nDeepSeekV2.5\ndavinci\nGranite\nSantaCoder\nGemma\nT5\nInCoder\nFig. 6. Distribution of LLMs utilized in collected papers\neffective and understandable test cases. UTGen utilizes LLMs to provide contextually relevant test\ndata, insert informative comments, and suggest suitable variable names via prompt engineering.\nSimilarly, Biagiola et al. [10] employ LLMs to improve the readability of test cases produced by\nEvoSuite, specifically focusing on renaming variables and test methods, while preserving functional\ncorrectness and coverage. In addition, Zhou et al. [138] introduce C3, a readability measurement\ntool that leverages LLMs to extract context-aware readability requirements from source code,\naiming to assess"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p15_c2",
+   "page": 15,
+   "text": "and coverage. In addition, Zhou et al. [138] introduce C3, a readability measurement\ntool that leverages LLMs to extract context-aware readability requirements from source code,\naiming to assess and improve the readability of test inputs, especially for primitive and string\ntypes. Specifically, C3 captures the expected input context from the tested code and checks the\nconsistency of test inputs, and its integration into EvoSuite enables the generation of more readable\ntest inputs by guiding the test generation with these extracted contexts. These studies demonstrate\nthe potential of LLMs in bridging the gap between traditional unit test generation techniques and\nhuman-oriented test comprehension.\nSummary of Findings\nFrom the perspective of unit testing, our systematic analysis reveals the following key findings: (1)\nLLMs have been applied across a wide range of unit testing tasks, demonstrating strong potential\nin both fundamental and emerging scenarios; (2) despite this breadth, research efforts remain\nheavily concentrated on a few primary tasks, with test case generation and oracle generation\nbeing the most studied, accounting for 20% and 19% of the collected papers,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p15_c3",
+   "page": 15,
+   "text": "research efforts remain\nheavily concentrated on a few primary tasks, with test case generation and oracle generation\nbeing the most studied, accounting for 20% and 19% of the collected papers, respectively; (3)\nalthough emerging tasks such as test evolution, test smell detection, and test readability are\ngaining attention due to LLMs’ general-purpose reasoning capabilities, they remain relatively\nunderexplored.\n5\nANALYSIS FROM LLM PERSPECTIVE\nIn this section, we perform an analysis of collected papers from the viewpoint of LLMs, specifically\nfocusing on the distribution of LLMs used, their utilization strategies, and traditional techniques\nemployed in conjunction with LLMs."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p16_c1",
+   "page": 16,
+   "text": "1:16\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\n5.1\nAdoption and Distribution of LLMs\nFigure 6 presents the distribution of LLMs adopted across the collected studies. The results reveal a\nclear preference for a few dominant models, particularly those accessible via commercial platforms,\nwhile open-source alternatives are gaining traction for their flexibility and adaptability.\nAmong all models, GPT-3.5 [69], released by OpenAI in November 2022, is the most commonly\nused LLM in the context of unit testing. It is trained using a combination of supervised learning\nand reinforcement learning from human feedback, which enables it to generate fluent, humanlike responses. Primarily featured in OpenAI’s ChatGPT platform, its release has significantly\nadvanced research on LLMs in unit testing, thus contributing to its top ranking in our collected\nstudies. Following GPT-3.5, GPT-4 [68] is the second most commonly used LLM in our collected\nstudies. Released in March 2023, GPT-4 features a much larger parameter count and superior\nperformance across a wide range of tasks than GPT-3.5. The third-ranked LLM is CodeLlama [81],\nwhich is an open-sourced model"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p16_c2",
+   "page": 16,
+   "text": "in March 2023, GPT-4 features a much larger parameter count and superior\nperformance across a wide range of tasks than GPT-3.5. The third-ranked LLM is CodeLlama [81],\nwhich is an open-sourced model developed by Meta. Due to its open-source nature, researchers\ncan not only perform prompt learning, similar to the GPT series models mentioned above, but also\nconduct additional training to meet domain-specific requirements. For example, Shang et al. [86]\nfine-tune CodeLlama to support three key unit testing tasks, i.e., test generation, test evolution,\nand assertion generation. In addition, GPT-4o [70], the successor to GPT-4, ranks fourth overall\nand has already been adopted by 12 studies since its release in May 2024. Compared with GPT-4,\nGPT-4o provides notable improvements in response speed, computational efficiency, and longcontext reasoning, motivating some studies to explore the potential of CoT in unit testing. Other\nless frequently used LLMs include a range of open-source models such as DeepSeek-Coder [32],\nCodeT5 [108], CodeBERT [23], and StarCoder [54]. These open-source models offer flexibility for\ncustomization and experimentation, particularly in scenarios that require"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p16_c3",
+   "page": 16,
+   "text": "such as DeepSeek-Coder [32],\nCodeT5 [108], CodeBERT [23], and StarCoder [54]. These open-source models offer flexibility for\ncustomization and experimentation, particularly in scenarios that require fine-tuning or integration\nwith task-specific workflows.\n5.2\nUtilization Strategies of LLMs\nLLMs are typically pre-trained on large-scale corpora to acquire general-purpose knowledge. Thus,\na fundamental research challenge arises when integrating off-the-shelf LLMs with unit testing: how\nto effectively adapt general-propose LLMs to the specialized tasks of unit testing. In this section, we\nsystematically categorize and analyze existing strategies for adapting LLMs to unit testing tasks.\n5.2.1\nTaxonomy Analysis. Figure 7 illustrates a hierarchical taxonomy of LLM utilization strategies\nin unit testing research, annotated with the number of studies adopting each approach. These\nadaptation strategies can be broadly grouped into two main categories: model training and prompt\nengineering, each comprising several specific techniques that vary in complexity, resource demands,\nand levels of task alignment. Overall, our analysis reveals that prompt engineering dominates the\nlandscape with 96"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p16_c4",
+   "page": 16,
+   "text": "comprising several specific techniques that vary in complexity, resource demands,\nand levels of task alignment. Overall, our analysis reveals that prompt engineering dominates the\nlandscape with 96 studies, reflecting a growing trend toward leveraging LLMs without additional\ntraining. Zero-shot prompting (63 studies) and few-shot prompting (17 studies) are the most\nwidely adopted strategies, while more advanced prompting techniques such as chain-of-thought\n(12), tree-of-thought (2), and guided tree-of-thought (2) highlight the growing sophistication of\nprompt engineering. On the training side, full-parameter fine-tuning remains a significant strategy,\nwith 35 studies adapting model weights for unit testing tasks, indicating continued interest in\ntailoring model weights for specific unit testing objectives. Although pre-training (2 studies) and\nreinforcement learning (2 studies) are less commonly used, they demonstrate potential for more\ntargeted or optimization-aware adaptation. Parameter-efficient fine-tuning (PEFT), while still\nemerging (4 studies), represents a practical direction toward efficient adaptation with minimal cost.\nIn the following, we delve into each strategy in"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p16_c5",
+   "page": 16,
+   "text": "fine-tuning (PEFT), while still\nemerging (4 studies), represents a practical direction toward efficient adaptation with minimal cost.\nIn the following, we delve into each strategy in detail, discussing their technical characteristics,\nrepresentative approaches, and observed trends in LLM-based unit testing research."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p17_c1",
+   "page": 17,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:17\nLLM Utilization Strategies\nModel Training (43)\nPre-training\n(2)\nFull-Parameter\nFine-Tuning (35)\nParameter-Efficient\nFine-tuning (4)\nPrompting Engineering (96)\nFew-Shot\nPrompting (17)\nZero-Shot\nPrompting (63)\nChain-of-Thought\nPrompting (12)\nTree-of-Thought\n(2)\nGuided\nTree-of-Thought (2)\nReinforcement\nLearning (2)\nFig. 7. Taxonomy of model utilization strategies in LLM-based unit testing research\n5.2.2\nModel Training. To support task-specific adaptation of LLMs in unit testing, various training\nstrategies have been proposed and evaluated across the literature. These strategies differ in terms\nof training objectives, resource requirements, and expected performance gains. We categorize and\nsummarize the main approaches into four types: (1) pre-training models on code-specific data,\n(2) full-parameter fine-tuning, (3) parameter-efficient fine-tuning (PEFT), and (4) reinforcement\nlearning. Each of these strategies represents a distinct point in the trade-off space between model\ngeneralization, adaptation cost, and task effectiveness.\nModel Pre-training. In the early stage, inspired by the success of LLMs in"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p17_c2",
+   "page": 17,
+   "text": "represents a distinct point in the trade-off space between model\ngeneralization, adaptation cost, and task effectiveness.\nModel Pre-training. In the early stage, inspired by the success of LLMs in natural language,\nresearchers attempt to adapt them to programming languages. A straightforward approach is to\ntrain code-related LLMs with similar model architectures and training strategies but using code\ndatasets rather than natural language datasets. For example, to explore the potential of transfer\nlearning in code-related tasks, Mastropaolo et al. [63] pre-train a T5 model with 1.5M Java methods\nand fine-tune it to generate assertion statements based on given focal methods and test prefixs.\nFurthermore, Rao et al. [80] introduce CAT-LM, a 2.7B-parameter GPT-style LLM pre-trained on\naligned focal methods and test cases, making it well-suited for accurate whole-test generation.\nFull-Parameter Fine-tuning. These techniques utilize supervised learning to train LLMs,\nthereby adapting them to the downstream test case generation task. This is an intuitive and\neffective way to allow LLMs to refine their pre-trained knowledge representations and weight\nparameters through limited-scale,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p17_c3",
+   "page": 17,
+   "text": "to the downstream test case generation task. This is an intuitive and\neffective way to allow LLMs to refine their pre-trained knowledge representations and weight\nparameters through limited-scale, domain-specific datasets. In the UT community, the training\nparadigm is extensively adopted during the early stages of LLMs with millions of parameters, such\nas T5 and CodeT5. The prevalent implementation of this paradigm can be primarily attributed to\nthe limited generalization capabilities of early-stage LLMs, which require task-specific training\nto achieve optimal performance in specialized domains like test case generation and assertion\ngeneration [2, 3, 99]. We observe that out of 30 studies, LLMs are fine-tuned using full parameter\nfine-tuning techniques to adapt to downstream unit testing tasks. For example, AthenaTest [99]\nis the first attempt at fine-tuning LLMs for test generation, inspiring a multitude of subsequent\nstudies [2, 88]. Similar fine-tuning-based studies on other tasks include test evolution [41, 116],\nassertion generation [35], and test completion [66]. Besides, Zhang et al. [134] empirically explore\nthe potential of fine-tuning LLMs in generating assertions, and"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p17_c4",
+   "page": 17,
+   "text": "include test evolution [41, 116],\nassertion generation [35], and test completion [66]. Besides, Zhang et al. [134] empirically explore\nthe potential of fine-tuning LLMs in generating assertions, and Shang et al. [86] conduct an empirical\nstudy on fine-tuning LLMs to support three unit tasks, i.e., test generation, test evolution, and\nassertion generation.\nParameter-Efficient Fine-tuning (PEFT). However, it is quite computationally expensive and\nresource-intensive to fine-tune LLMs, particularly for models with billions of parameters, which\nusually demand substantial GPU resources. To this end, researchers introduce several parameterefficient fine-tuning strategies in the domain of unit testing, including low-rank adaptation [8, 39,\n125], (IA)3 [92] and prompt tuning [92]. These studies aim to adapt LLMs with minimal weight\nupdates, substantially reducing training costs. For example, Storhaug et al. [92] conduct the first"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p18_c1",
+   "page": 18,
+   "text": "1:18\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\nempirical study to extensively investigate the effectiveness of PEFT strategies, including LoRA,\n(IA)3, and prompt tuning, for LLM-based unit test generation. The results demonstrate that PEFT\ntechniques, particularly LoRA, achieve comparable performance to full-parameter fine-tuning\nwhile significantly reducing computational costs, making task-specific adaptation of LLMs more\nfeasible. Such approaches make LLM-based unit testing more accessible and practical, particularly\nfor academic or industrial settings with limited GPU resources.\nReinforcement Learning (RL). In addition to improving fine-tuning efficiency through PEFT,\nsome researchers also employ reinforcement learning to enhance the effectiveness of LLM-based\nunit testing research [91, 95]. For example, Steenhoek et al. [91] design a lightweight static analysisbased reward mode to analyze the quality of LLM-generated test cases. They then utilize the reward\nmode to guide the reinforcement learning process, optimizing LLMs to generate unit tests that\nmaximize expected reward across five code quality metrics. In addition, Takerngsaksiri et al."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p18_c2",
+   "page": 18,
+   "text": "the reward\nmode to guide the reinforcement learning process, optimizing LLMs to generate unit tests that\nmaximize expected reward across five code quality metrics. In addition, Takerngsaksiri et al. [95]\npropose PyTester, an RL-based test generation approach for Python in test-driven development\nsettings. PyTester is optimized with proximal policy optimization with a reward function that\nincorporates three feedback signals: syntax correctness, test executability, and code coverage.\n5.2.3\nPrompt Engineering. In addition to model training, prompt engineering has become a widely\nadopted strategy to guide LLM behavior for unit testing tasks. These strategies range from simple zero-shot prompts to structured, multi-agent reasoning frameworks. We categorize existing\nprompting strategies in the context of unit testing as follows.\nFew-shot Prompting. Few-shot prompting provides LLMs with several input-output pairs\n(i.e., demonstrations) before prompting them to generate a response for new, unseen queries. For\nexample, in assertion generation, Nashid et al. [64] retrieve similar focal methods along with their\ncorresponding assertions based on embedding-based or frequency-based similarity,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p18_c3",
+   "page": 18,
+   "text": "queries. For\nexample, in assertion generation, Nashid et al. [64] retrieve similar focal methods along with their\ncorresponding assertions based on embedding-based or frequency-based similarity, using them\nas in-context examples for Codex. In addition, for test generation, to provide high-quality and\ndiverse examples, Ni et al. [65] cluster all candidate examples based on semantic similarity and\nselect one representative from each cluster. The final prompt is then constructed with five examples,\nwhich are ordered by three different strategies: random, ascending, and descending order of cosine\nsimilarity with the target focal method.\nZero-shot Prompting. Zero-shot prompting directly queries LLMs to handle unseen tasks\nwithout providing any explicit examples. This prompt strategy entirely relies on LLMs’ pre-existing\nknowledge and reasoning capabilities, thus requiring a powerful foundation model (such as Chat-\nGPT) for effective interaction. For example, Gu et al. [30] prompt ChatGPT to generate test cases\nby defining its role as a unit test case generator. The prompt also specifies the testing requirements\nfor JDK 1.8 and JUnit 4, as well as a quality requirement to ensure branch"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p18_c4",
+   "page": 18,
+   "text": "to generate test cases\nby defining its role as a unit test case generator. The prompt also specifies the testing requirements\nfor JDK 1.8 and JUnit 4, as well as a quality requirement to ensure branch coverage in the given\nfocal method. In oracle generation, Konstantinou et al. [49] design a prompt that begins with a\nrole-playing introduction and a task explanation, concluding with a sentence that specifies the\ndesired format of the LLM’s response.\nChain-of-thought (CoT). CoT prompting attempts to improve LLMs’ reasoning by decomposing\ncomplex problems into a sequence of intermediate reasoning steps. For example, Yang et al. [113]\nutilize CoT reasoning to structure the test generation process into two crucial stages: (1) providing\nLLMs with context information about the focal method to summarize its functionality, thus gaining\na deep understanding of the method semantics; (2) guiding LLMs to iteratively generate divergent\ntest cases that maximize branch coverage by incorporating counter-examples, thus allowing LLMs\nto reason step by step. Similarly, Wang et al. [109] instruct LLMs via a step-by-step CoT reasoning\nprocess, where LLMs sequentially decompose focal methods, generate"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p18_c5",
+   "page": 18,
+   "text": "thus allowing LLMs\nto reason step by step. Similarly, Wang et al. [109] instruct LLMs via a step-by-step CoT reasoning\nprocess, where LLMs sequentially decompose focal methods, generate test cases, and iteratively\nrefine errors, leading to more effective and higher-coverage unit test generation. For example,\nduring the method decomposition, LLMs first summarize the focal method’s functionality, then"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p19_c1",
+   "page": 19,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:19\n3\n3\n5\n7\n18\n20\n0\n5\n10\n15\n20\n25\nMutation Testing\nDifferential Testing\nInformation Retrieval\nSBST Tools\nProgram Analysis\nProgram Repair\nFig. 8. Distribution of integrated traditional techniques in LLM-based unit testing research\nrecite the meaning and usage of all invoked non-local variables and methods, and finally break\ndown the method into step-based meaningful slices.\nTree-of-Thought (ToT). This is an advanced reasoning technique that enhances the problemsolving capabilities of LLMs by structuring reasoning as a tree-based process. Unlike CoT, which\nfollows a linear step-by-step reasoning chain, ToT enables LLMs to iteratively explore and evaluate\nmultiple reasoning paths, discarding suboptimal ones and converging on a more robust solution. For\nexample, in the context of unit test generation, Ouédraogo et al. [71] employ ToT by simulating a\ncollaborative process among three virtual software testing experts, where each expert independently\nproposes test cases, exchanges them with the group for evaluation, and refines them iteratively\nbased on collaborative insights. This approach enhances test case quality"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p19_c2",
+   "page": 19,
+   "text": "each expert independently\nproposes test cases, exchanges them with the group for evaluation, and refines them iteratively\nbased on collaborative insights. This approach enhances test case quality by leveraging multiple\nreasoning pathways, ensuring coverage of typical use cases, edge cases, and exception-handling\nscenarios before merging the finalized test suite.\nGuided Tree-of-Thoughts (GToT). GToT is an enhanced version of ToT that incorporates structured, step-by-step guidance mechanisms to steer the reasoning process toward more systematic\nand optimal solutions. For example, Ou’edraogo et al. [71] extend ToT by explicitly instructing LLMs\nto follow a structured framework, including method extraction, functional test generation, edge\ncase identification, and iterative refinement. In this setting, three virtual experts not only propose\nand refine test cases but also systematically analyze method signatures and exception-handling\nscenarios before merging their insights into a complete JUnit 4 test suite. Besides, by enforcing a\nwell-defined reasoning structure, GToT improves test coverage, enhances code correctness, and\nminimizes test smells compared to the standard ToT approach."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p19_c3",
+   "page": 19,
+   "text": "JUnit 4 test suite. Besides, by enforcing a\nwell-defined reasoning structure, GToT improves test coverage, enhances code correctness, and\nminimizes test smells compared to the standard ToT approach.\n5.3\nEnhancing LLMs via Traditional Techniques\nAlthough LLMs have demonstrated remarkable capabilities in various unit testing tasks, the complexity of unit testing poses unique challenges that often exceed the standalone capabilities of\nLLMs. To bridge this gap, recent studies have explored hybrid approaches that integrate LLMs with\ntraditional software engineering techniques, aiming to harness the strengths of both paradigms.\n5.3.1\nTaxonomy Analysis. Figure 8 presents a taxonomy of traditional techniques integrated with\nLLMs in the context of unit testing, annotated with the number of studies adopting each method.\nThese studies fall into six major categories based on the supporting techniques employed: program"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p20_c1",
+   "page": 20,
+   "text": "1:20\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\nrepair (20 studies), program analysis (18 studies), SBST tools (7 studies), information retrieval (5\nstudies), mutation testing (3 studies), differential testing (3 studies). Among them, program repair\nand program analysis are the most frequently adopted techniques, indicating a strong emphasis on\nimproving the correctness and contextual relevance of LLM-generated test cases. Program repair\ntechniques are primarily used to fix compilation and runtime errors in generated test code, while\nprogram analysis enhances prompt relevance by extracting meaningful structural or semantic\ninformation. Other techniques, such as information retrieval and SBST tools, offer complementary\nsupport by providing dynamic context or guiding search-based exploration. Mutation and differential testing, though less frequently employed, play important roles in improving the fault-detection\ncapabilities of generated tests. In the following, we examine each category in detail, discussing\nits technical motivation, representative approaches, and the observed impact on LLM-based unit\ntesting research.\nLLMs with Program Analysis. To"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p20_c2",
+   "page": 20,
+   "text": "we examine each category in detail, discussing\nits technical motivation, representative approaches, and the observed impact on LLM-based unit\ntesting research.\nLLMs with Program Analysis. To facilitate LLMs’ comprehension of the unit under test, an\nintuitive strategy is to provide them with all relevant information as prompts to the greatest extent\npossible. However, this strategy inevitably introduces irrelevant noise in lengthy prompts and\nhampers LLMs’ ability to extract essential semantic information due to the lost-in-the-middle\nphenomenon. To this end, researchers utilize program analysis techniques to represent the unit\nunder test and its context information more effectively, thus increasing LLMs’ ability to comprehend\nsource code accurately. For example, in the context of test generation, TELPA [113] performs\nbackward and forward program analysis to feed LLMs with a limited number of relevant invocation\nmethods rather than the whole focal class. Chen et al. [13] conduct program slicing to extract\nrepresentative API usage and perform dependency analysis to build object construction graphs,\nwhich can provide guidance for LLM to generate meaningful test cases. Wang et al."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p20_c3",
+   "page": 20,
+   "text": "slicing to extract\nrepresentative API usage and perform dependency analysis to build object construction graphs,\nwhich can provide guidance for LLM to generate meaningful test cases. Wang et al. [109] parse the\nfocal method via static analysis to extract context information for LLMs to understand the usage\nand structure of the focal method. In test evolution, Yaraghi et al. [116] utilize static analysis via\nthe Spoon library to construct method-level and class-level call graphs of the focal class, enabling\nthe identification and prioritization of relevant repair contexts for LLMs. In assertion generation,\nWang et al. [103] use Tree-sitter to convert the focal method into a data flow graph, which is then\nconcatenated with the source code sequence as input for GraphCodeBERT.\nLLMs with Information Retrieval. LLMs are typically trained on vast datasets, retaining\nlearned knowledge in the form of parameters up to a fixed cutoff point. While fine-tuning provides\na viable mechanism for incremental knowledge integration, frequently updating LLMs with the\nlatest data is often impractical due to the vast number of model parameters. As a result, when\ngenerating test cases, LLMs may struggle"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p20_c4",
+   "page": 20,
+   "text": "knowledge integration, frequently updating LLMs with the\nlatest data is often impractical due to the vast number of model parameters. As a result, when\ngenerating test cases, LLMs may struggle with outdated knowledge and a lack of project-specific\ncontext. In particular, LLMs may lack awareness of new knowledge (such as updated libraries or\nframeworks) after their last training date and fail to incorporate critical project-level information\n(such as method invocation of the unit under test), which reduces the quality of generated test cases\nand leads to hallucinations. To address this challenge, researchers leverage information retrieval\ntechniques to dynamically provide LLMs with relevant, up-to-date context information through\nprompts. For example, Nashid et al. [64] construct prompts for assertion generation by retrieving\ndemonstrations similar to the test prefix based on embedding or frequency analysis.\nLLMs with Program Repair. Although LLMs have achieved impressive performance on unit\ntesting, generating syntactically correct test code remains challenging, often resulting in compilation\nand runtime errors. To address this, researchers have developed various strategies to"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p20_c5",
+   "page": 20,
+   "text": "on unit\ntesting, generating syntactically correct test code remains challenging, often resulting in compilation\nand runtime errors. To address this, researchers have developed various strategies to identify and\nrepair errors in generated test cases automatically. Broadly, these program repair techniques fall into\ntwo categories: dynamic feedback-based repair [66] and static pattern-based repair [2]. For example,\nYuan et al. [121] adopt a validate-and-repair paradigm, iteratively refining buggy test cases by\nre-prompting ChatGPT with compilation error messages. In contrast, inspired by the advancements"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p21_c1",
+   "page": 21,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:21\nof traditional templates program repair [130], Gu et al. [30] design five expert-informed repair\ntemplates to fix common compilation errors (such as syntax, import, and scope errors) as well as\nruntime errors in generated test cases.\nLLMs with Mutation Testing. Most LLM-based unit testing approaches have demonstrated\npromising performance in maximizing code coverage. However, while code coverage is widely\nregarded as a useful metric, its correlation with actual bug detection capability remains weak. Thus,\nresearchers employ mutation testing to simulate real bugs to optimize the bug detection ability\nof test cases generated by LLMs. For example, MuTAP [17] prompts LLMs to generate initial test\ncases via zero-shot and few-shot learning. MuTAP then applies mutation testing to assess how well\nthe generated test cases detect faults (i.e., kill mutants). If any mutants survive, MuTAP iteratively\naugments the initial prompt with surviving mutants to re-prompt LLMs to generate improved test\ncases until all mutants are detected or no further improvements can be made. Similarly, ACH [24]\nattempts to construct"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p21_c2",
+   "page": 21,
+   "text": "initial prompt with surviving mutants to re-prompt LLMs to generate improved test\ncases until all mutants are detected or no further improvements can be made. Similarly, ACH [24]\nattempts to construct mutants that represent faults that are both relevant to the issue at hand and\nundetected by existing test cases. These mutants are then used as prompts for LLMs to generate\nnew test cases capable of detecting them.\nLLMs with Differential Testing. Differential testing attempts to detect inconsistencies or bugs\nby running multiple implementations of a program with the same inputs and comparing their\noutputs. Given a program under test, Li et al. [55] prompt ChatGPT to infer the program’s intention\nand ask ChatGPT to generate multiple compilable programs that share the same intention as the\noriginal. They then apply differential testing between the program under test and the ChatGPTgenerated programs, using the inferred intention to identify failure-inducing test cases. Similarly,\nLiu et al. [57] first utilize LLMs to generate multiple program variants and test inputs. They then\nexecute test inputs on both the program under test and its variants to construct the test oracle.\nZhong et"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p21_c3",
+   "page": 21,
+   "text": "al. [57] first utilize LLMs to generate multiple program variants and test inputs. They then\nexecute test inputs on both the program under test and its variants to construct the test oracle.\nZhong et al. [137] prompt LLMs to generate high-quality unit test cases for JSON library and adopt\ndifferential testing to detect potential bugs by comparing the results from fastjson and fastjson2.\nLLMs with SBST Tools. Another line of work combines LLMs with traditional search-based\nsoftware testing (SBST) tools to leverage their respective strengths. For example, TELPA [113]\nutilizes the traditional search-based tool Pynguin to generate initial test cases for easily reachable\nbranches, which are then utilized to construct prompts for LLMs, allowing them to address harder-tocover branches further. Similarly, when Pynguin fails to increase test coverage within a given testing\nbudget, CODAMOSA [51] invokes LLMs to generate new seed tests, which are used to resume\nthe generation process of Pynguin. CoverUp [77] further extends CodaMosa by incorporating\nfeedback-driven refinements based on coverage information to improve test case quality iteratively.\nSummary of Findings\nFrom the perspective of"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p21_c4",
+   "page": 21,
+   "text": "CoverUp [77] further extends CodaMosa by incorporating\nfeedback-driven refinements based on coverage information to improve test case quality iteratively.\nSummary of Findings\nFrom the perspective of LLMs, our analysis reveals the following key findings: (1) the research\nlandscape on LLMs for unit testing is dominated by a few commercial models, with GPT-3.5 and\nGPT-4 being the most widely utilized, while open-source alternatives such as CodeLlama are\ngaining attention for flexible adaptation; (2) prompt engineering is the most popular adaptation\nstrategy, particularly zero-shot and few-shot prompting, although other advanced reasoning\napproaches, such as chain-of-thought and tree-of-thought, are emerging but remain relatively\nunderutilized; (3) while full-parameter fine-tuning remains popular, there is increasing interest\nin more cost-effective alternatives, including parameter-efficient fine-tuning (e.g., LoRA) and\nreinforcement learning; (4) a growing number of hybrid studies that integrate LLMs with\ntraditional techniques, such as program analysis, mutation testing, and SBST tools, highlight a\ntrend toward improving LLMs with long-standing software engineering practices."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p22_c1",
+   "page": 22,
+   "text": "1:22\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\n6\nCHALLENGES AND OPPORTUNITIES\nIn this section, we discuss key challenges and highlight potential research directions across both\ntechnical and practical dimensions.\n6.1\nChallenges\nDespite the promising progress in applying LLMs to unit testing, our survey reveals several\npersistent challenges that hinder their broader adoption and effectiveness. These challenges span\nfrom technical limitations in modeling complex software units to broader concerns around dataset\nquality, bug detection reliability, and model deployability. We summarize the key challenges\nobserved in the literature as follows.\n6.1.1\nChallenges in Testing Complex Units Under Test. Unit testing aims to validate the functionality\nof individual software units in isolation. However, in real-world software systems, these units rarely\noperate independently, and they often rely on complex interactions with other functions, classes, or\nmodules. This interconnected nature of modern codebases introduces significant challenges for LLMbased unit testing, particularly in understanding and reasoning over the broader execution context.\nOur analysis"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p22_c2",
+   "page": 22,
+   "text": "This interconnected nature of modern codebases introduces significant challenges for LLMbased unit testing, particularly in understanding and reasoning over the broader execution context.\nOur analysis reveals three development stages in how contextual information is incorporated into\nLLMs for unit testing. From our collected papers, we observe that early studies typically feed\nthe focal method into LLMs, prompting them to generate corresponding test cases in the form\nof machine translation. However, this strategy lacks critical contextual details, such as variable\ndeclarations and invoked methods, which are often necessary to produce valid and meaningful\ntest cases. Later, with the advent of larger models featuring expanded input windows, researchers\nincorporate the entire focal class as additional context to capture inter-class dependencies. Although\nthis strategy enriches the available information, it also introduces excessive input size and noise,\nmaking it difficult for LLMs to identify and focus on relevant elements. Moreover, even this\nexpanded input fails to capture cross-file or cross-module dependencies that are common in largescale projects. Recently, some efforts have"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p22_c3",
+   "page": 22,
+   "text": "identify and focus on relevant elements. Moreover, even this\nexpanded input fails to capture cross-file or cross-module dependencies that are common in largescale projects. Recently, some efforts have sought to mitigate these issues by leveraging program\nanalysis techniques to extract semantically related methods, function call relationships, and usage\ncontexts of the unit under test. While this strategy improves the relevance of provided information,\nstriking a balance between sufficient context and manageable input size remains an open challenge,\nespecially in repository-level unit testing scenarios. Future research may explore more advanced\nstatic and dynamic analysis techniques (e.g., dataflow analysis) to better identify and structure\nrelevant context. Besides, program reduction techniques, such as dead code elimination, can be\nemployed to remove source code that is irrelevant to the behavior of the unit under test, thereby\nreducing complexity while preserving the essential functionality.\n6.1.2\nChallenges in Detecting Real-world Software Bugs. A fundamental purpose of unit testing is\nto detect individual component bugs at the early stage of software development, thereby"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p22_c4",
+   "page": 22,
+   "text": "functionality.\n6.1.2\nChallenges in Detecting Real-world Software Bugs. A fundamental purpose of unit testing is\nto detect individual component bugs at the early stage of software development, thereby improving\nsoftware reliability. However, current evaluation metrics for unit testing primarily emphasize\ngeneration accuracy, code coverage, and defect detection capabilities, often overlooking its impact\non bug detection. As illustrated in Figure 9, we summarize the distribution of evaluation metrics\nadopted in test generation studies based on our collected papers. It can be observed that the vast\nmajority of studies evaluate the quality of generated test cases using code coverage (38 papers),\npass rate (27 papers), and compilation rates (21 papers). There are only eight papers to identify\nwhether the generated test cases can uncover real-world bugs.\nAfter a careful analysis, we conclude that the challenges of existing unit testing tools in detecting\nreal-world bugs are threefold. First, the primary reason why current studies lack sufficient focus on\nbug detection is the limitation of the dataset. For example, existing studies typically utilize projects"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p23_c1",
+   "page": 23,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:23\n2\n2\n2\n3\n8\n9\n9\n14\n21\n27\n38\n0\n5\n10\n15\n20\n25\n30\n35\n40\nBLEU\nCodeBLEU\nCyclomatic Complexity\nSyntactic Accuracy\nBug Detection\nCorrect Rate\nMutation Score\nSyntax Rate\nCompile Rate\nPass Rate\nCode Coverage\nFig. 9. Distribution of evaluation metrics in our collected test generation papers\nfrom GitHub as evaluation datasets, which usually fail to include real-world bugs. These datasets\nguide researchers to evaluate the correctness of test cases (such as syntactic correctness) rather than\nbug detection capabilities. To address this, six papers employ mutation testing to simulate bugs for\nevaluation. To address this gap, we call for the development of more comprehensive and realistic\ndatasets tailored for evaluating LLM-driven unit testing approaches. Second, oracle generation has\nlong remained a persistent challenge in various software testing activities, including unit testing.\nFor example, Yang et al. [114] report that GPT-4 generates valid unit test cases for only 15.74%\nof bugs (65/413), and among them, only 40% (39/65) are correctly detected, resulting in a final\ndetection rate of 9.44% (39/413). Similarly, Zhang"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p23_c2",
+   "page": 23,
+   "text": "GPT-4 generates valid unit test cases for only 15.74%\nof bugs (65/413), and among them, only 40% (39/65) are correctly detected, resulting in a final\ndetection rate of 9.44% (39/413). Similarly, Zhang et al. [134] demonstrate that assertions generated\nby CodeT5 are able to detect only 15 bugs for 835 bugs from Defects4J-v2.0. The third challenge\narises from the complexities inherent in real-world bug detection scenarios. Although some studies\n(e.g., Yang et al. [114]) attempt to evaluate bug detection, their assessment scenarios lack realism.\nFor example, they typically generate test cases on the fixed program and run them on the buggy\nprogram. However, in practice, developers expect unit testing tools to uncover bugs in the buggy\nprogram and its fixed version is not available at that time. Besides, test cases generated by LLMs on\nthe fixed program version may implicitly contain some information related to the patch of the bug,\nwhich should be unknown during bug finding and results in information leakage issues. Therefore,\nto be consistent with the real-world usage scenario, test cases should be generated on the buggy\nprogram version instead of the bug-fixed program version. A"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p23_c3",
+   "page": 23,
+   "text": "in information leakage issues. Therefore,\nto be consistent with the real-world usage scenario, test cases should be generated on the buggy\nprogram version instead of the bug-fixed program version. A crucial challenge lies in the issue of\nfalse positives, i.e., determining whether a failing test case is caused by its assertion error or by\nan actual bug in the program. These false positives hinder the practical application of unit testing\ntechniques in real-world scenarios.\n6.1.3\nChallenges in Developing Unit Testing-driven LLMs. As illustrated in Figure 6, GPT-series\nmodels are the most widely adopted in the domain of unit testing. However, the proprietary and\nblack-box nature of these commercial models poses several challenges for real-world deployment,\nincluding concerns related to deployment environments and potential privacy breaches. For example, due to concerns regarding data privacy, when designing LLM-based unit testing tools, most\norganizations tend to avoid using commercial LLMs in production workflows. Instead, they often"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p24_c1",
+   "page": 24,
+   "text": "1:24\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\nprefer open-source alternatives that can be fine-tuned with domain-specific data in controlled\nenvironments. However, the computational cost of fine-tuning large-scale models remains prohibitive for most companies, leading them to rely on medium-sized models. However, these models\noften fail to match the performance of their commercial counterparts, as observed in our collected\nstudies. Among existing LLMs, CAT-LM [80] stands out as the only model specifically designed for\ntest case generation in relation to the method under test. However, it still relies on traditional NLP\npre-training objectives and has a relatively smaller parameter scale compared to other models.\nThese observations point to an urgent need for the development of unit testing-oriented LLMs.\nTherefore, we advocate for the development of more unit test-oriented LLMs. However, developing\nsuch LLMs presents inherent challenges due to the unique characteristics of unit testing. First,\nwhile software repositories host abundant production code, the number of high-quality, labeled\nunit test cases remains limited, posing a significant"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p24_c2",
+   "page": 24,
+   "text": "the unique characteristics of unit testing. First,\nwhile software repositories host abundant production code, the number of high-quality, labeled\nunit test cases remains limited, posing a significant barrier to large-scale pre-training. Second,\ndesigning pre-training objectives tailored specifically to unit testing, such as coverage maximization\nand assertion inference, requires further research and innovation to ensure models can generalize\neffectively in real-world testing scenarios.\n6.2\nOpportunities\n6.2.1\nOpportunities in Developing End-to-End Testing-and-Debugging Framework. While unit testing\nprimarily aims to detect software bugs at the early stage of development, and program debugging\nfocuses on automatically analyzing and fixing such bugs, the two tasks are inherently connected\nand mutually reinforcing. In particular, high-quality unit test cases not only expose defects, but also\nsupport key debugging activities such as root cause analysis, fault localization, patch generation,\nand patch validation. Despite this close relationship, prior work has largely treated unit testing and\nprogram debugging as separate research areas, limiting opportunities for integrated solutions"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p24_c3",
+   "page": 24,
+   "text": "and patch validation. Despite this close relationship, prior work has largely treated unit testing and\nprogram debugging as separate research areas, limiting opportunities for integrated solutions and\ncross-domain enhancement.\nIn the future, with LLMs serving as the backbone, their powerful understanding and reasoning\ncapabilities of LLMs present an opportunity to bridge this gap, enabling the integration of a fully\nautomated framework for unit testing and program debugging. In such a framework, LLMs could\nfirst be used to automatically generate test cases and meaningful oracles to uncover potential defects\nin real-world programs. Upon identifying faults, program debugging components could be triggered\nto perform tasks such as root cause analysis, fault localization, and patch generation. These patches\ncan then be validated against test cases and reintegrated into the unit testing process, forming a\nself-reinforcing feedback loop that continuously enhances both testing and debugging effectiveness.\nThis direction attempts to unify two well-known research domains that are often developed in\nisolation into an interactive pipeline thereby benefiting the whole software development"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p24_c4",
+   "page": 24,
+   "text": "effectiveness.\nThis direction attempts to unify two well-known research domains that are often developed in\nisolation into an interactive pipeline thereby benefiting the whole software development lifecycle.\nMore importantly, such integration not only broadens the application scope of these two research\nareas but also boosts the capabilities of recent LLMs in advancing software quality assurance.\n6.2.2\nOpportunities in Exploring More Unit Testing Tasks. As discussed in Section 2.2, a majority of\ncollected papers are concentrated on a limited number of unit testing scenarios, particularly test\ncase generation and oracle generation. However, several important unit testing scenarios remain\nlargely underexplored in the context of LLMs. For example, there is only one paper on the use of\nLLMs in test minimization, and still no research on test prioritization and test selection. These tasks\ntypically differ from more widely studied ones, posing unique challenges when integrated with\nLLMs. For example, test case prioritization requires analyzing and ranking tens of thousands of test\ncases based on various features to determine an optimal execution order. Unlike the well-explored\ntest"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p24_c5",
+   "page": 24,
+   "text": "For example, test case prioritization requires analyzing and ranking tens of thousands of test\ncases based on various features to determine an optimal execution order. Unlike the well-explored\ntest generation task, where LLMs address it as a machine translation task by mapping a focal\nmethod to its corresponding test code, test prioritization feeds an entire test suite into LLMs, which"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p25_c1",
+   "page": 25,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:25\nfar exceeds the context window limitations of LLMs. To address this issue, a promising direction is\nto combine LLMs with traditional unit testing techniques. Specifically, it is promising to leverage\nLLMs’ code semantic understanding capabilities by encoding test cases into vector representations,\nwhich are then combined with similarity-based test prioritization algorithms.\n6.2.3\nOpportunities in Integrating Multi-modal Context Information. From our collected papers, in\nthe early stage of LLM-based unit testing research [2, 99], LLMs are typically provided with the\nfocal method under test and tasked with directly generating the corresponding test case. Later, due\nto the dependencies among various units, studies attempt to adopt traditional techniques, such\nas program analysis and information retrieval, to enrich prompts with more relevant contextual\ninformation, such as invoked functions and variable definitions. However, most existing studies\nremain largely focused on providing accurate code-level context, often overlooking other valuable\ninput types, such as documentation, API references, and bug"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p25_c2",
+   "page": 25,
+   "text": "However, most existing studies\nremain largely focused on providing accurate code-level context, often overlooking other valuable\ninput types, such as documentation, API references, and bug reports. Given the advanced natural\nlanguage understanding capabilities of LLMs, there is great potential to extract semantic intent\nand behavioral expectations from these textual sources, which may not be explicitly reflected in\nthe code. Moreover, for certain types of software, such as Android applications, the multimodal\ncapabilities of LLMs can be further explored to process diverse inputs, such as graphical user\ninterfaces (GUIs), to support richer and more effective unit testing. We believe that the integration\nof source code and other multi-model contexts (such as textual and visual information) represents\na promising direction for improving the completeness and accuracy of LLM-driven unit testing\nresearch.\n7\nCONCLUSION\nUnit testing is a crucial and even mandatory practice in modern software engineering, facilitating\nsoftware development and maintenance. Recently, Large Language Models (LLMs) have brought\ntransformative capabilities to the unit testing domain, yielding impressive progress"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p25_c3",
+   "page": 25,
+   "text": "engineering, facilitating\nsoftware development and maintenance. Recently, Large Language Models (LLMs) have brought\ntransformative capabilities to the unit testing domain, yielding impressive progress and indicating\nsubstantial potential in follow-up research. In this paper, we conduct the first systematic literature\nreview of LLM-based unit testing, covering publications from 2020 to March 2025. We analyze\n105 relevant studies from two complementary perspectives: the unit testing dimension, which\nincludes tasks such as test generation, oracle generation, and test evolution; and the LLM dimension,\nwhich examines model usage, adaptation strategies, and integration with traditional techniques.\nWe also reveal that despite promising progress, challenges remain in areas such as testing complex\nunits, detecting real-world bugs, and developing test-oriented LLMs. To guide future research, we\nhighlight several research opportunities, including building end-to-end testing-and-repair pipelines,\nexpanding support for underexplored tasks, and leveraging multimodal context information. Overall,\nthis survey will serve as a comprehensive reference for researchers and practitioners, and help"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p25_c4",
+   "page": 25,
+   "text": "expanding support for underexplored tasks, and leveraging multimodal context information. Overall,\nthis survey will serve as a comprehensive reference for researchers and practitioners, and help\nadvance the development of LLM-based unit testing research.\nACKNOWLEDGMENTS\nThis work is supported partially by the National Natural Science Foundation of China (61932012,\n62141215, 62372228) and Frontier Technologies R&D Program of Jiangsu (BF2024070).\nREFERENCES\n[1] Azat Abdullin, Pouria Derakhshanfar, and Annibale Panichella. 2025. Test Wars: A Comparative Study of SBST,\nSymbolic Execution, and LLM-Based Approaches to Unit Test Generation. CoRR abs/2501.10200 (2025).\nhttps:\n//doi.org/10.48550/ARXIV.2501.10200 arXiv:2501.10200\n[2] Saranya Alagarsamy, Chakkrit Tantithamthavorn, and Aldeida Aleti. 2024. A3Test: Assertion-Augmented Automated\nTest case generation. Inf. Softw. Technol. 176 (2024), 107565. https://doi.org/10.1016/J.INFSOF.2024.107565"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p26_c1",
+   "page": 26,
+   "text": "1:26\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\n[3] Saranya Alagarsamy, Chakkrit Tantithamthavorn, Chetan Arora, and Aldeida Aleti. 2024. Enhancing Large Language\nModels for Text-to-Testcase Generation. CoRR abs/2402.11910 (2024). https://doi.org/10.48550/ARXIV.2402.11910\narXiv:2402.11910\n[4] Umar Alkafaween, Ibrahim Albluwi, and Paul Denny. 2025. Automating Autograding: Large Language Models as\nTest Suite Generators for Introductory Programming. Journal of Computer Assisted Learning 41, 1 (2025), e13100.\nhttps://doi.org/10.1111/jcal.13100\n[5] Nadia Alshahwan, Jubin Chheda, Anastasia Finogenova, Beliz Gokkaya, Mark Harman, Inna Harper, Alexandru\nMarginean, Shubho Sengupta, and Eddy Wang. 2024. Automated Unit Test Improvement using Large Language\nModels at Meta. In Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software\nEngineering, FSE 2024, Porto de Galinhas, Brazil, July 15-19, 2024, Marcelo d’Amorim (Ed.). ACM, 185–196. https:\n//doi.org/10.1145/3663529.3663839\n[6] Luciano Baresi and Matteo Miraz. 2010. TestFul: Automatic Unit-Test Generation for Java Classes. In Proceedings\nof the 32nd ACM/IEEE"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p26_c2",
+   "page": 26,
+   "text": "(Ed.). ACM, 185–196. https:\n//doi.org/10.1145/3663529.3663839\n[6] Luciano Baresi and Matteo Miraz. 2010. TestFul: Automatic Unit-Test Generation for Java Classes. In Proceedings\nof the 32nd ACM/IEEE International Conference on Software Engineering - Volume 2, ICSE 2010, Cape Town, South\nAfrica, 1-8 May 2010, Jeff Kramer, Judith Bishop, Premkumar T. Devanbu, and Sebastián Uchitel (Eds.). ACM, 281–284.\nhttps://doi.org/10.1145/1810295.1810353\n[7] Earl T. Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz, and Shin Yoo. 2015. The Oracle Problem in Software\nTesting: A Survey. IEEE Trans. Software Eng. 41, 5 (2015), 507–525. https://doi.org/10.1109/TSE.2014.2372785\n[8] Vaishnavi Bhargava, Rajat Ghosh, and Debojyoti Dutta. 2024. CPP-UT-Bench: Can LLMs Write Complex Unit Tests\nin C++? CoRR abs/2412.02735 (2024). https://doi.org/10.48550/ARXIV.2412.02735 arXiv:2412.02735\n[9] Shreya Bhatia, Tarushi Gandhi, Dhruv Kumar, and Pankaj Jalote. 2024. Unit Test Generation using Generative AI : A\nComparative Performance Analysis of Autogeneration Tools. In LLM4CODE@ICSE. 54–61. https://doi.org/10.1145/\n3643795.3648396\n[10] Matteo Biagiola, Gianluca Ghislotti, and Paolo Tonella. 2024. Improving the"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p26_c3",
+   "page": 26,
+   "text": "Performance Analysis of Autogeneration Tools. In LLM4CODE@ICSE. 54–61. https://doi.org/10.1145/\n3643795.3648396\n[10] Matteo Biagiola, Gianluca Ghislotti, and Paolo Tonella. 2024. Improving the Readability of Automatically Generated\nTests using Large Language Models. CoRR abs/2412.18843 (2024).\nhttps://doi.org/10.48550/ARXIV.2412.18843\narXiv:2412.18843\n[11] Cristian Cadar, Patrice Godefroid, Sarfraz Khurshid, Corina S. Pasareanu, Koushik Sen, Nikolai Tillmann, and Willem\nVisser. 2011. Symbolic Execution for Software Testing in Practice: Preliminary Sssessment. In Proceedings of the 33rd\nInternational Conference on Software Engineering, ICSE 2011, Waikiki, Honolulu , HI, USA, May 21-28, 2011, Richard N.\nTaylor, Harald C. Gall, and Nenad Medvidovic (Eds.). ACM, 1066–1071. https://doi.org/10.1145/1985793.1985995\n[12] Yupeng Chang, Xu Wang, Jindong Wang, Yuan Wu, Linyi Yang, Kaijie Zhu, Hao Chen, Xiaoyuan Yi, Cunxiang Wang,\nYidong Wang, Wei Ye, Yue Zhang, Yi Chang, Philip S. Yu, Qiang Yang, and Xing Xie. 2024. A Survey on Evaluation of\nLarge Language Models. ACM Trans. Intell. Syst. Technol. 15, 3 (2024), 39:1–39:45. https://doi.org/10.1145/3641289\n[13] Yinghao Chen, Zehao Hu, Chen"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p26_c4",
+   "page": 26,
+   "text": "Yang, and Xing Xie. 2024. A Survey on Evaluation of\nLarge Language Models. ACM Trans. Intell. Syst. Technol. 15, 3 (2024), 39:1–39:45. https://doi.org/10.1145/3641289\n[13] Yinghao Chen, Zehao Hu, Chen Zhi, Junxiao Han, Shuiguang Deng, and Jianwei Yin. 2024. ChatUniTest: A Framework\nfor LLM-Based Test Generation. In Companion Proceedings of the 32nd ACM International Conference on the Foundations\nof Software Engineering, FSE 2024, Porto de Galinhas, Brazil, July 15-19, 2024, Marcelo d’Amorim (Ed.). ACM, 572–576.\nhttps://doi.org/10.1145/3663529.3663801\n[14] Xiang Cheng, Fan Sang, Yizhuo Zhai, Xiaokuan Zhang, and Taesoo Kim. 2025. RUG: Turbo LLM for Rust Unit Test\nGeneration. In 2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE). IEEE Computer Society,\nLos Alamitos, CA, USA, 634–634. https://doi.org/10.1109/ICSE55347.2025.00097\n[15] Vitaly Chipounov, Volodymyr Kuznetsov, and George Candea. 2011. S2E: A Platform for In-Vivo Multi-Path Software\nAnalysis. In Proceedings of the 16th International Conference on Architectural Support for Programming Languages and\nOperating Systems, ASPLOS 2011, Newport Beach, CA, USA, March 5-11, 2011, Rajiv Gupta and Todd C. Mowry"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p26_c5",
+   "page": 26,
+   "text": "of the 16th International Conference on Architectural Support for Programming Languages and\nOperating Systems, ASPLOS 2011, Newport Beach, CA, USA, March 5-11, 2011, Rajiv Gupta and Todd C. Mowry (Eds.).\nACM, 265–278. https://doi.org/10.1145/1950365.1950396\n[16] Ermira Daka and Gordon Fraser. 2014. A Survey on Unit Testing Practices and Problems. In 25th IEEE International\nSymposium on Software Reliability Engineering, ISSRE 2014, Naples, Italy, November 3-6, 2014. IEEE Computer Society,\n201–211. https://doi.org/10.1109/ISSRE.2014.11\n[17] Arghavan Moradi Dakhel, Amin Nikanjam, Vahid Majdinasab, Foutse Khomh, and Michel C. Desmarais. 2024.\nEffective Test Generation using Pre-trained Large Language Models and Mutation Testing. Inf. Softw. Technol. 171\n(2024), 107468. https://doi.org/10.1016/J.INFSOF.2024.107468\n[18] DeepSeek-AI, Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shirong\nMa, Peiyi Wang, Xiao Bi, Xiaokang Zhang, Xingkai Yu, Yu Wu, Z. F. Wu, Zhibin Gou, Zhihong Shao, Zhuoshu Li,\nZiyi Gao, Aixin Liu, Bing Xue, Bingxuan Wang, Bochao Wu, Bei Feng, Chengda Lu, Chenggang Zhao, Chengqi\nDeng, Chenyu Zhang, Chong Ruan, Damai Dai, Deli Chen,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p26_c6",
+   "page": 26,
+   "text": "Wu, Zhibin Gou, Zhihong Shao, Zhuoshu Li,\nZiyi Gao, Aixin Liu, Bing Xue, Bingxuan Wang, Bochao Wu, Bei Feng, Chengda Lu, Chenggang Zhao, Chengqi\nDeng, Chenyu Zhang, Chong Ruan, Damai Dai, Deli Chen, Dongjie Ji, Erhang Li, Fangyun Lin, Fucong Dai, Fuli Luo,\nGuangbo Hao, Guanting Chen, Guowei Li, H. Zhang, Han Bao, Hanwei Xu, Haocheng Wang, Honghui Ding, Huajian\nXin, Huazuo Gao, Hui Qu, Hui Li, Jianzhong Guo, Jiashi Li, Jiawei Wang, Jingchang Chen, Jingyang Yuan, Junjie Qiu,\nJunlong Li, J. L. Cai, Jiaqi Ni, Jian Liang, Jin Chen, Kai Dong, Kai Hu, Kaige Gao, Kang Guan, Kexin Huang, Kuai Yu,\nLean Wang, Lecong Zhang, Liang Zhao, Litong Wang, Liyue Zhang, Lei Xu, Leyi Xia, Mingchuan Zhang, Minghua"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p27_c1",
+   "page": 27,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:27\nZhang, Minghui Tang, Meng Li, Miaojun Wang, Mingming Li, Ning Tian, Panpan Huang, Peng Zhang, Qiancheng\nWang, Qinyu Chen, Qiushi Du, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan, Runji Wang, R. J. Chen, R. L. Jin, Ruyi Chen,\nShanghao Lu, Shangyan Zhou, Shanhuang Chen, Shengfeng Ye, Shiyu Wang, Shuiping Yu, Shunfeng Zhou, Shuting\nPan, and S. S. Li. 2025. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. CoRR\nabs/2501.12948 (2025). https://doi.org/10.48550/ARXIV.2501.12948 arXiv:2501.12948\n[19] Amirhossein Deljouyi, Roham Koohestani, Maliheh Izadi, and Andy Zaidman. 2024. Leveraging Large Language\nModels for Enhancing the Understandability of Generated Unit Tests. CoRR abs/2408.11710 (2024). https://doi.org/10.\n48550/ARXIV.2408.11710 arXiv:2408.11710\n[20] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of Deep Bidirectional\nTransformers for Language Understanding. In Proceedings of the 2019 Conference of the North American Chapter of the\nAssociation for Computational Linguistics: Human Language Technologies, NAACL-HLT 2019, Minneapolis, MN,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p27_c2",
+   "page": 27,
+   "text": "Understanding. In Proceedings of the 2019 Conference of the North American Chapter of the\nAssociation for Computational Linguistics: Human Language Technologies, NAACL-HLT 2019, Minneapolis, MN, USA,\nJune 2-7, 2019, Volume 1 (Long and Short Papers), Jill Burstein, Christy Doran, and Thamar Solorio (Eds.). Association\nfor Computational Linguistics, 4171–4186. https://doi.org/10.18653/V1/N19-1423\n[21] Elizabeth Dinella, Gabriel Ryan, Todd Mytkowicz, and Shuvendu K. Lahiri. 2022. TOGA: A Neural Method for Test\nOracle Generation. In 44th IEEE/ACM 44th International Conference on Software Engineering, ICSE 2022, Pittsburgh, PA,\nUSA, May 25-27, 2022. ACM, 2130–2141. https://doi.org/10.1145/3510003.3510141\n[22] Angela Fan, Beliz Gokkaya, Mark Harman, Mitya Lyubarskiy, Shubho Sengupta, Shin Yoo, and Jie M. Zhang. 2023.\nLarge Language Models for Software Engineering: Survey and Open Problems. In IEEE/ACM International Conference\non Software Engineering: Future of Software Engineering, ICSE-FoSE 2023, Melbourne, Australia, May 14-20, 2023. IEEE,\n31–53. https://doi.org/10.1109/ICSE-FOSE59343.2023.00008\n[23] Zhangyin Feng, Daya Guo, Duyu Tang, Nan Duan, Xiaocheng Feng, Ming Gong, Linjun Shou,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p27_c3",
+   "page": 27,
+   "text": "2023, Melbourne, Australia, May 14-20, 2023. IEEE,\n31–53. https://doi.org/10.1109/ICSE-FOSE59343.2023.00008\n[23] Zhangyin Feng, Daya Guo, Duyu Tang, Nan Duan, Xiaocheng Feng, Ming Gong, Linjun Shou, Bing Qin, Ting Liu,\nDaxin Jiang, and Ming Zhou. 2020. CodeBERT: A Pre-Trained Model for Programming and Natural Languages. In\nFindings of the Association for Computational Linguistics: EMNLP 2020, Online Event, 16-20 November 2020 (Findings\nof ACL, Vol. EMNLP 2020), Trevor Cohn, Yulan He, and Yang Liu (Eds.). Association for Computational Linguistics,\n1536–1547. https://doi.org/10.18653/V1/2020.FINDINGS-EMNLP.139\n[24] Christopher Foster, Abhishek Gulati, Mark Harman, Inna Harper, Ke Mao, Jillian Ritchey, Hervé Robert, and Shubho\nSengupta. 2025. Mutation-Guided LLM-based Test Generation at Meta. arXiv preprint arXiv:2501.12862 (2025).\n[25] Gordon Fraser and Andrea Arcuri. 2011. EvoSuite: Automatic Test Suite Generation for Object-Oriented Software. In\nSIGSOFT/FSE’11 19th ACM SIGSOFT Symposium on the Foundations of Software Engineering (FSE-19) and ESEC’11:\n13th European Software Engineering Conference (ESEC-13), Szeged, Hungary, September 5-9, 2011, Tibor Gyimóthy and\nAndreas Zeller"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p27_c4",
+   "page": 27,
+   "text": "on the Foundations of Software Engineering (FSE-19) and ESEC’11:\n13th European Software Engineering Conference (ESEC-13), Szeged, Hungary, September 5-9, 2011, Tibor Gyimóthy and\nAndreas Zeller (Eds.). ACM, 416–419. https://doi.org/10.1145/2025113.2025179\n[26] Gordon Fraser and Andrea Arcuri. 2013. Whole Test Suite Generation. IEEE Trans. Software Eng. 39, 2 (2013), 276–291.\nhttps://doi.org/10.1109/TSE.2012.14\n[27] Gordon Fraser and Andreas Zeller. 2012. Mutation-Driven Generation of Unit Tests and Oracles. IEEE Trans. Software\nEng. 38, 2 (2012), 278–292. https://doi.org/10.1109/TSE.2011.93\n[28] Yi Gao, Xing Hu, Zirui Chen, Xiaohu Yang, and Xin Xia. 2024. Unit Test Generation for Vulnerability Exploitation in\nJava Third-Party Libraries. CoRR abs/2409.16701 (2024). https://doi.org/10.48550/ARXIV.2409.16701 arXiv:2409.16701\n[29] Yi Gao, Xing Hu, Xiaohu Yang, and Xin Xia. 2024. Context-Enhanced LLM-Based Framework for Automatic Test\nRefactoring. CoRR abs/2409.16739 (2024). https://doi.org/10.48550/ARXIV.2409.16739 arXiv:2409.16739\n[30] Siqi Gu, Chunrong Fang, Quanjun Zhang, Fangyuan Tian, Jianyi Zhou, and Zhenyu Chen. 2024. TestART: Improving\nLLM-based Unit Test via Co-evolution of"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p27_c5",
+   "page": 27,
+   "text": "arXiv:2409.16739\n[30] Siqi Gu, Chunrong Fang, Quanjun Zhang, Fangyuan Tian, Jianyi Zhou, and Zhenyu Chen. 2024. TestART: Improving\nLLM-based Unit Test via Co-evolution of Automated Generation and Repair Iteration. CoRR abs/2408.03095 (2024).\nhttps://doi.org/10.48550/ARXIV.2408.03095 arXiv:2408.03095\n[31] Vitor Guilherme and Auri Vincenzi. 2023. An Initial Investigation of ChatGPT Unit Test Generation Capability.\nIn 8th Brazilian Symposium on Systematic and Automated Software Testing, SAST 2023, Campo Grande, MS, Brazil,\nSeptember 25-29, 2023, Awdren L. Fontão, Débora M. B. Paiva, Hudson Borges, Maria Istela Cagnin, Patrícia Gomes\nFernandes, Vanessa Borges, Silvana M. Melo, Vinicius H. S. Durelli, and Edna Dias Canedo (Eds.). ACM, 15–24.\nhttps://doi.org/10.1145/3624032.3624035\n[32] Daya Guo, Qihao Zhu, Dejian Yang, Zhenda Xie, Kai Dong, Wentao Zhang, Guanting Chen, Xiao Bi, Y. Wu, Y. K.\nLi, Fuli Luo, Yingfei Xiong, and Wenfeng Liang. 2024. DeepSeek-Coder: When the Large Language Model Meets\nProgramming - The Rise of Code Intelligence. CoRR abs/2401.14196 (2024). https://doi.org/10.48550/ARXIV.2401.14196\narXiv:2401.14196\n[33] Ishrak Hayet, Adam Scott, and Marcelo d’Amorim. 2025."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p27_c6",
+   "page": 27,
+   "text": "Meets\nProgramming - The Rise of Code Intelligence. CoRR abs/2401.14196 (2024). https://doi.org/10.48550/ARXIV.2401.14196\narXiv:2401.14196\n[33] Ishrak Hayet, Adam Scott, and Marcelo d’Amorim. 2025. ChatAssert: LLM-Based Test Oracle Generation With\nExternal Tools Assistance. IEEE Transactions on Software Engineering 51, 1 (2025), 305–319. https://doi.org/10.1109/\nTSE.2024.3519159\n[34] Yifeng He, Jiabo Huang, Yuyang Rong, Yiwen Guo, Ethan Wang, and Hao Chen. 2024. UniTSyn: A Large-Scale\nDataset Capable of Enhancing the Prowess of Large Language Models for Program Testing. In Proceedings of the\n33rd ACM SIGSOFT International Symposium on Software Testing and Analysis, ISSTA 2024, Vienna, Austria, September"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p28_c1",
+   "page": 28,
+   "text": "1:28\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\n16-20, 2024, Maria Christakis and Michael Pradel (Eds.). ACM, 1061–1072. https://doi.org/10.1145/3650212.3680342\n[35] Yibo He, Jiaming Huang, Hao Yu, and Tao Xie. 2024. An Empirical Study on Focal Methods in Deep-Learning-Based\nApproaches for Assertion Generation. Proc. ACM Softw. Eng. 1, FSE (2024), 1750–1771. https://doi.org/10.1145/3660785\n[36] Yifeng He, Jicheng Wang, Yuyang Rong, and Hao Chen. 2024. Data Augmentation by Fuzzing for Neural Test\nGeneration. CoRR abs/2406.08665 (2024). arXiv:2406.08665 [cs.SE] https://arxiv.org/abs/2406.08665\n[37] Soneya Binta Hossain and Matthew B. Dwyer. 2024. TOGLL: Correct and Strong Test Oracle Generation with LLMs.\nCoRR abs/2405.03786 (2024). https://doi.org/10.48550/ARXIV.2405.03786 arXiv:2405.03786\n[38] Soneya Binta Hossain, Antonio Filieri, Matthew B. Dwyer, Sebastian G. Elbaum, and Willem Visser. 2023. Neural-\nBased Test Oracle Generation: A Large-Scale Evaluation and Lessons Learned. In Proceedings of the 31st ACM Joint\nEuropean Software Engineering Conference and Symposium on the Foundations of Software Engineering, ESEC/FSE 2023,\nSan Francisco, CA,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p28_c2",
+   "page": 28,
+   "text": "and Lessons Learned. In Proceedings of the 31st ACM Joint\nEuropean Software Engineering Conference and Symposium on the Foundations of Software Engineering, ESEC/FSE 2023,\nSan Francisco, CA, USA, December 3-9, 2023, Satish Chandra, Kelly Blincoe, and Paolo Tonella (Eds.). ACM, 120–132.\nhttps://doi.org/10.1145/3611643.3616265\n[39] Soneya Binta Hossain, Raygan Taylor, and Matthew B. Dwyer. 2024. Doc2Oracle: Investigating the Impact of Javadoc\nComments on Test Oracle Generation. CoRR abs/2412.09360 (2024). https://doi.org/10.48550/ARXIV.2412.09360\narXiv:2412.09360\n[40] Xinyi Hou, Yanjie Zhao, Yue Liu, Zhou Yang, Kailong Wang, Li Li, Xiapu Luo, David Lo, John Grundy, and Haoyu\nWang. 2024. Large Language Models for Software Engineering: A Systematic Literature Review. ACM Trans. Softw.\nEng. Methodol. 33, 8 (2024), 220:1–220:79. https://doi.org/10.1145/3695988\n[41] Xing Hu, Zhuang Liu, Xin Xia, Zhongxin Liu, Tongtong Xu, and Xiaohu Yang. 2023. Identify and Update Test Cases\nWhen Production Code Changes: A Transformer-Based Approach. In 38th IEEE/ACM International Conference on\nAutomated Software Engineering, ASE 2023, Luxembourg, September 11-15, 2023. IEEE, 1111–1122."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p28_c3",
+   "page": 28,
+   "text": "When Production Code Changes: A Transformer-Based Approach. In 38th IEEE/ACM International Conference on\nAutomated Software Engineering, ASE 2023, Luxembourg, September 11-15, 2023. IEEE, 1111–1122. https://doi.org/10.\n1109/ASE56229.2023.00165\n[42] Dong Huang, Jie M. Zhang, Mingzhe Du, Mark Harman, and Heming Cui. 2024. Rethinking the Influence of\nSource Code on Test Case Generation. CoRR abs/2409.09464 (2024). https://doi.org/10.48550/ARXIV.2409.09464\narXiv:2409.09464\n[43] Kush Jain, Gabriel Synnaeve, and Baptiste Rozière. 2024. TestGenEval: A Real World Unit Test Generation and Test\nCompletion Benchmark. CoRR abs/2410.00752 (2024). https://doi.org/10.48550/ARXIV.2410.00752 arXiv:2410.00752\n[44] Zongze Jiang, Ming Wen, Jialun Cao, Xuanhua Shi, and Hai Jin. 2024. Towards Understanding the Effectiveness\nof Large Language Models on Directed Test Input Generation. In Proceedings of the 39th IEEE/ACM International\nConference on Automated Software Engineering, ASE 2024, Sacramento, CA, USA, October 27 - November 1, 2024,\nVladimir Filkov, Baishakhi Ray, and Minghui Zhou (Eds.). ACM, 1408–1420. https://doi.org/10.1145/3691620.3695513\n[45] René Just, Darioush Jalali, and Michael D. Ernst."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p28_c4",
+   "page": 28,
+   "text": "October 27 - November 1, 2024,\nVladimir Filkov, Baishakhi Ray, and Minghui Zhou (Eds.). ACM, 1408–1420. https://doi.org/10.1145/3691620.3695513\n[45] René Just, Darioush Jalali, and Michael D. Ernst. 2014. Defects4J: A Database of Existing Faults to Enable Controlled\nTesting Studies for Java Programs. In International Symposium on Software Testing and Analysis, ISSTA ’14, San Jose,\nCA, USA - July 21 - 26, 2014, Corina S. Pasareanu and Darko Marinov (Eds.). ACM, 437–440. https://doi.org/10.1145/\n2610384.2628055\n[46] Sungmin Kang, Juyeon Yoon, and Shin Yoo. 2023. Large Language Models are Few-shot Testers: Exploring LLM-based\nGeneral Bug Reproduction. In 45th IEEE/ACM International Conference on Software Engineering, ICSE 2023, Melbourne,\nAustralia, May 14-20, 2023. IEEE, 2312–2323. https://doi.org/10.1109/ICSE48619.2023.00194\n[47] Rabimba Karanjai, Aftab Hussain, Md. Rafiqul Islam Rabin, Lei Xu, Weidong Shi, and Mohammad Amin Alipour.\n2024. Harnessing the Power of LLMs: Automating Unit Test Generation for High-Performance Computing. CoRR\nabs/2407.05202 (2024). https://doi.org/10.48550/ARXIV.2407.05202 arXiv:2407.05202\n[48] Shaker Mahmud Khandaker, Fitsum Kifetew, Davide Prandi, and"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p28_c5",
+   "page": 28,
+   "text": "Test Generation for High-Performance Computing. CoRR\nabs/2407.05202 (2024). https://doi.org/10.48550/ARXIV.2407.05202 arXiv:2407.05202\n[48] Shaker Mahmud Khandaker, Fitsum Kifetew, Davide Prandi, and Angelo Susi. 2025. AugmenTest: Enhancing Tests\nwith LLM-Driven Oracles. arXiv preprint arXiv:2501.17461 (2025).\n[49] Michael Konstantinou, Renzo Degiovanni, and Mike Papadakis. 2024. Do LLMs Generate Test Oracles That Capture the\nActual or the Expected Program Behaviour? CoRR abs/2410.21136 (2024). https://doi.org/10.48550/ARXIV.2410.21136\narXiv:2410.21136\n[50] Metin Konuk, Cem Baglum, and Ugur Yayan. 2024. Evaluation of Large Language Models for Unit Test Generation.\nIn 2024 Innovations in Intelligent Systems and Applications Conference (ASYU). IEEE, 1–6.\n[51] Caroline Lemieux, Jeevana Priya Inala, Shuvendu K. Lahiri, and Siddhartha Sen. 2023. CodaMosa: Escaping Coverage\nPlateaus in Test Generation with Pre-trained Large Language Models. In 45th IEEE/ACM International Conference\non Software Engineering, ICSE 2023, Melbourne, Australia, May 14-20, 2023. IEEE, 919–931. https://doi.org/10.1109/\nICSE48619.2023.00085\n[52] Jia Li, Yongmin Li, Ge Li, Zhi Jin, Yiyang Hao, and Xing Hu. 2023."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p28_c6",
+   "page": 28,
+   "text": "Engineering, ICSE 2023, Melbourne, Australia, May 14-20, 2023. IEEE, 919–931. https://doi.org/10.1109/\nICSE48619.2023.00085\n[52] Jia Li, Yongmin Li, Ge Li, Zhi Jin, Yiyang Hao, and Xing Hu. 2023. SkCoder: A Sketch-based Approach for Automatic\nCode Generation. In 45th IEEE/ACM International Conference on Software Engineering, ICSE 2023, Melbourne, Australia,\nMay 14-20, 2023. IEEE, 2124–2135. https://doi.org/10.1109/ICSE48619.2023.00179\n[53] Kefan Li and Yuan Yuan. 2024. Large Language Models as Test Case Generators: Performance Evaluation and\nEnhancement. CoRR abs/2404.13340 (2024). https://doi.org/10.48550/ARXIV.2404.13340 arXiv:2404.13340"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p29_c1",
+   "page": 29,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:29\n[54] Raymond Li, Loubna Ben Allal, Yangtian Zi, Niklas Muennighoff, Denis Kocetkov, Chenghao Mou, Marc Marone,\nChristopher Akiki, Jia Li, Jenny Chim, Qian Liu, Evgenii Zheltonozhskii, Terry Yue Zhuo, Thomas Wang, Olivier\nDehaene, Mishig Davaadorj, Joel Lamy-Poirier, João Monteiro, Oleh Shliazhko, Nicolas Gontier, Nicholas Meade,\nArmel Zebaze, Ming-Ho Yee, Logesh Kumar Umapathi, Jian Zhu, Benjamin Lipkin, Muhtasham Oblokulov, Zhiruo\nWang, Rudra Murthy V, Jason T. Stillerman, Siva Sankalp Patel, Dmitry Abulkhanov, Marco Zocca, Manan Dey,\nZhihan Zhang, Nour Fahmy, Urvashi Bhattacharyya, Wenhao Yu, Swayam Singh, Sasha Luccioni, Paulo Villegas,\nMaxim Kunakov, Fedor Zhdanov, Manuel Romero, Tony Lee, Nadav Timor, Jennifer Ding, Claire Schlesinger, Hailey\nSchoelkopf, Jan Ebert, Tri Dao, Mayank Mishra, Alex Gu, Jennifer Robinson, Carolyn Jane Anderson, Brendan Dolan-\nGavitt, Danish Contractor, Siva Reddy, Daniel Fried, Dzmitry Bahdanau, Yacine Jernite, Carlos Muñoz Ferrandis,\nSean Hughes, Thomas Wolf, Arjun Guha, Leandro von Werra, and Harm de Vries. 2023. Starcoder: May the Source\nBe with You! Trans. Mach. Learn."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p29_c2",
+   "page": 29,
+   "text": "Dzmitry Bahdanau, Yacine Jernite, Carlos Muñoz Ferrandis,\nSean Hughes, Thomas Wolf, Arjun Guha, Leandro von Werra, and Harm de Vries. 2023. Starcoder: May the Source\nBe with You! Trans. Mach. Learn. Res. 2023 (2023). https://openreview.net/forum?id=KoFOg41haE\n[55] Tsz On Li, Wenxi Zong, Yibo Wang, Haoye Tian, Ying Wang, Shing-Chi Cheung, and Jeff Kramer. 2023. Nuances\nare the Key: Unlocking ChatGPT to Find Failure-Inducing Tests with Differential Prompting. In 38th IEEE/ACM\nInternational Conference on Automated Software Engineering, ASE 2023, Luxembourg, September 11-15, 2023. IEEE,\n14–26. https://doi.org/10.1109/ASE56229.2023.00089\n[56] Jun Liu, Jiwei Yan, Yuanyuan Xie, Jun Yan, and Jian Zhang. 2024. Fix the Tests: Augmenting LLMs to Repair Test Cases\nwith Static Collector and Neural Reranker. In 35th IEEE International Symposium on Software Reliability Engineering,\nISSRE 2024, Tsukuba, Japan, October 28-31, 2024. IEEE, 367–378. https://doi.org/10.1109/ISSRE62328.2024.00043\n[57] Kaibo Liu, Yiyang Liu, Zhenpeng Chen, Jie M. Zhang, Yudong Han, Yun Ma, Ge Li, and Gang Huang. 2024. LLM-\nPowered Test Case Generation for Detecting Tricky Bugs. CoRR abs/2404.10304 (2024), arXiv–2404."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p29_c3",
+   "page": 29,
+   "text": "Liu, Yiyang Liu, Zhenpeng Chen, Jie M. Zhang, Yudong Han, Yun Ma, Ge Li, and Gang Huang. 2024. LLM-\nPowered Test Case Generation for Detecting Tricky Bugs. CoRR abs/2404.10304 (2024), arXiv–2404. https://doi.org/\n10.48550/ARXIV.2404.10304 arXiv:2404.10304\n[58] Zhongxin Liu, Kui Liu, Xin Xia, and Xiaohu Yang. 2023.\nTowards More Realistic Evaluation for Neural Test\nOracle Generation. In Proceedings of the 32nd ACM SIGSOFT International Symposium on Software Testing and\nAnalysis, ISSTA 2023, Seattle, WA, USA, July 17-21, 2023, René Just and Gordon Fraser (Eds.). ACM, 589–600. https:\n//doi.org/10.1145/3597926.3598080\n[59] Andrea Lops, Fedelucio Narducci, Azzurra Ragone, Michelantonio Trizio, and Claudio Bartolini. 2024. A System for\nAutomated Unit Test Generation Using Large Language Models and Assessment of Generated Test Suites. CoRR\nabs/2408.07846 (2024). https://doi.org/10.48550/ARXIV.2408.07846 arXiv:2408.07846\n[60] Keila Lucas, Rohit Gheyi, Elvys Soares, Márcio Ribeiro, and Ivan Machado. 2024. Evaluating Large Language Models\nin Detecting Test Smells. In Proceedings of the 38th Brazilian Symposium on Software Engineering, SBES 2024, Curitiba,\nBrazil, September 30 - October 4,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p29_c4",
+   "page": 29,
+   "text": "Machado. 2024. Evaluating Large Language Models\nin Detecting Test Smells. In Proceedings of the 38th Brazilian Symposium on Software Engineering, SBES 2024, Curitiba,\nBrazil, September 30 - October 4, 2024. 672–678. https://doi.org/10.5753/SBES.2024.3642\n[61] Lei Ma, Cyrille Artho, Cheng Zhang, Hiroyuki Sato, Johannes Gmeiner, and Rudolf Ramler. 2015. GRT: Program-\nAnalysis-Guided Random Testing (T). In 30th IEEE/ACM International Conference on Automated Software Engineering,\nASE 2015, Lincoln, NE, USA, November 9-13, 2015, Myra B. Cohen, Lars Grunske, and Michael Whalen (Eds.). IEEE\nComputer Society, 212–223. https://doi.org/10.1109/ASE.2015.49\n[62] Antonio Mastropaolo, Nathan Cooper, David Nader-Palacio, Simone Scalabrino, Denys Poshyvanyk, Rocco Oliveto,\nand Gabriele Bavota. 2023. Using Transfer Learning for Code-Related Tasks. IEEE Trans. Software Eng. 49, 4 (2023),\n1580–1598. https://doi.org/10.1109/TSE.2022.3183297\n[63] Antonio Mastropaolo, Simone Scalabrino, Nathan Cooper, David Nader-Palacio, Denys Poshyvanyk, Rocco Oliveto,\nand Gabriele Bavota. 2021. Studying the Usage of Text-To-Text Transfer Transformer to Support Code-Related Tasks.\nIn 43rd IEEE/ACM International"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p29_c5",
+   "page": 29,
+   "text": "David Nader-Palacio, Denys Poshyvanyk, Rocco Oliveto,\nand Gabriele Bavota. 2021. Studying the Usage of Text-To-Text Transfer Transformer to Support Code-Related Tasks.\nIn 43rd IEEE/ACM International Conference on Software Engineering, ICSE 2021, Madrid, Spain, 22-30 May 2021. IEEE,\n336–347. https://doi.org/10.1109/ICSE43902.2021.00041\n[64] Noor Nashid, Mifta Sintaha, and Ali Mesbah. 2023. Retrieval-Based Prompt Selection for Code-Related Few-Shot\nLearning. In 45th IEEE/ACM International Conference on Software Engineering, ICSE 2023, Melbourne, Australia, May\n14-20, 2023. IEEE, 2450–2462. https://doi.org/10.1109/ICSE48619.2023.00205\n[65] Chao Ni, Xiaoya Wang, Liushan Chen, Dehai Zhao, Zhengong Cai, Shaohua Wang, and Xiaohu Yang. 2024. CasModaTest: A Cascaded and Model-agnostic Self-directed Framework for Unit Test Generation. CoRR abs/2406.15743\n(2024), arXiv–2406. https://doi.org/10.48550/ARXIV.2406.15743 arXiv:2406.15743\n[66] Pengyu Nie, Rahul Banerjee, Junyi Jessy Li, Raymond J. Mooney, and Milos Gligoric. 2023. Learning Deep Semantics\nfor Test Completion. In 45th IEEE/ACM International Conference on Software Engineering, ICSE 2023, Melbourne,\nAustralia, May 14-20, 2023. IEEE,"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p29_c6",
+   "page": 29,
+   "text": "and Milos Gligoric. 2023. Learning Deep Semantics\nfor Test Completion. In 45th IEEE/ACM International Conference on Software Engineering, ICSE 2023, Melbourne,\nAustralia, May 14-20, 2023. IEEE, 2111–2123. https://doi.org/10.1109/ICSE48619.2023.00178\n[67] Erik Nijkamp, Bo Pang, Hiroaki Hayashi, Lifu Tu, Huan Wang, Yingbo Zhou, Silvio Savarese, and Caiming Xiong.\n2023. CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis. In The Eleventh\nInternational Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023. OpenReview.net.\nhttps://openreview.net/forum?id=iaYcJKpY2B_\n[68] OpenAI. 2023. GPT-4 Technical Report. CoRR abs/2303.08774 (2023). https://doi.org/10.48550/ARXIV.2303.08774\narXiv:2303.08774"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p30_c1",
+   "page": 30,
+   "text": "1:30\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\n[69] OpenAI. 2025. GPT-3.5. URL: https://platform.openai.com/docs/models/gpt-3-5. Lasted accessed: 2025-04-01.\n[70] OpenAI. 2025. GPT-4o. URL: https://platform.openai.com/docs/models/pt-4o. Lasted accessed: 2025-04-01.\n[71] Wendkûuni C. Ouédraogo, Abdoul Kader Kaboré, Haoye Tian, Yewei Song, Anil Koyuncu, Jacques Klein, David Lo,\nand Tegawendé F. Bissyandé. 2024. Large-scale, Independent and Comprehensive study of the power of LLMs for\ntest case generation. CoRR abs/2407.00225 (2024). https://doi.org/10.48550/ARXIV.2407.00225 arXiv:2407.00225\n[72] Wendkûuni C. Ouédraogo, Abdoul Kader Kaboré, Haoye Tian, Yewei Song, Anil Koyuncu, Jacques Klein, David Lo,\nand Tegawendé F. Bissyandé. 2024. LLMs and Prompting for Unit Test Generation: A Large-Scale Evaluation. In\nProceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering, ASE 2024, Sacramento,\nCA, USA, October 27 - November 1, 2024, Vladimir Filkov, Baishakhi Ray, and Minghui Zhou (Eds.). ACM, 2464–2465.\nhttps://doi.org/10.1145/3691620.3695330\n[73] Carlos Pacheco, Shuvendu K. Lahiri, Michael D. Ernst, and Thomas Ball."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p30_c2",
+   "page": 30,
+   "text": "1, 2024, Vladimir Filkov, Baishakhi Ray, and Minghui Zhou (Eds.). ACM, 2464–2465.\nhttps://doi.org/10.1145/3691620.3695330\n[73] Carlos Pacheco, Shuvendu K. Lahiri, Michael D. Ernst, and Thomas Ball. 2007. Feedback-Directed Random Test\nGeneration. In 29th International Conference on Software Engineering (ICSE 2007), Minneapolis, MN, USA, May 20-26,\n2007. IEEE Computer Society, 75–84. https://doi.org/10.1109/ICSE.2007.37\n[74] Ciprian Paduraru, Alin Stefanescu, and Augustin Jianu. 2024. Unit Test Generation using Large Language Models for\nUnity Game Development. In Proceedings of the 1st ACM International Workshop on Foundations of Applied Software\nEngineering for Games, FaSE4Games 2024, Porto de Galinhas, Brazil, 16 July 2024, Yann-Gaël Guéhéneuc, Fábio Petrillo,\nand Cristiano Politowski (Eds.). ACM. https://doi.org/10.1145/3663532.3664466\n[75] Rongqi Pan, Taher Ahmed Ghaleb, and Lionel C. Briand. 2024. LTM: Scalable and Black-Box Similarity-Based\nTest Suite Minimization Based on Language Models. IEEE Trans. Software Eng. 50, 11 (2024), 3053–3070.\nhttps:\n//doi.org/10.1109/TSE.2024.3469582\n[76] Rangeet Pan, Myeongsoo Kim, Rahul Krishna, Raju Pavuluri, and Saurabh Sinha. 2024."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p30_c3",
+   "page": 30,
+   "text": "Language Models. IEEE Trans. Software Eng. 50, 11 (2024), 3053–3070.\nhttps:\n//doi.org/10.1109/TSE.2024.3469582\n[76] Rangeet Pan, Myeongsoo Kim, Rahul Krishna, Raju Pavuluri, and Saurabh Sinha. 2024. Multi-language Unit Test\nGeneration using LLMs. CoRR abs/2409.03093 (2024). https://doi.org/10.48550/ARXIV.2409.03093 arXiv:2409.03093\n[77] Juan Altmayer Pizzorno and Emery D. Berger. 2024. CoverUp: Coverage-Guided LLM-Based Test Generation. CoRR\nabs/2403.16218 (2024). https://doi.org/10.48550/ARXIV.2403.16218 arXiv:2403.16218\n[78] Vaishnavi Pulavarthi, Deeksha Nandal, Soham Dan, and Debjit Pal. 2024. AssertionBench: A Benchmark to Evaluate\nLarge-Language Models for Assertion Generation. CoRR abs/2406.18627 (2024). https://doi.org/10.48550/ARXIV.2406.\n18627 arXiv:2406.18627\n[79] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and\nPeter J. Liu. 2020. Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer. J. Mach. Learn.\nRes. 21 (2020), 140:1–140:67. https://jmlr.org/papers/v21/20-074.html\n[80] Nikitha Rao, Kush Jain, Uri Alon, Claire Le Goues, and Vincent J. Hellendoorn. 2023. CAT-LM Training"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p30_c4",
+   "page": 30,
+   "text": "J. Mach. Learn.\nRes. 21 (2020), 140:1–140:67. https://jmlr.org/papers/v21/20-074.html\n[80] Nikitha Rao, Kush Jain, Uri Alon, Claire Le Goues, and Vincent J. Hellendoorn. 2023. CAT-LM Training Language\nModels on Aligned Code And Tests. In 38th IEEE/ACM International Conference on Automated Software Engineering,\nASE 2023, Luxembourg, September 11-15, 2023. IEEE, 409–420. https://doi.org/10.1109/ASE56229.2023.00193\n[81] Baptiste Rozière, Jonas Gehring, Fabian Gloeckle, Sten Sootla, Itai Gat, Xiaoqing Ellen Tan, Yossi Adi, Jingyu Liu, Tal\nRemez, Jérémy Rapin, Artyom Kozhevnikov, Ivan Evtimov, Joanna Bitton, Manish Bhatt, Cristian Canton-Ferrer,\nAaron Grattafiori, Wenhan Xiong, Alexandre Défossez, Jade Copet, Faisal Azhar, Hugo Touvron, Louis Martin, Nicolas\nUsunier, Thomas Scialom, and Gabriel Synnaeve. 2023. Code Llama: Open Foundation Models for Code. CoRR\nabs/2308.12950 (2023). https://doi.org/10.48550/ARXIV.2308.12950 arXiv:2308.12950\n[82] Per Runeson. 2006. A Survey of Unit Testing Practices. IEEE Softw. 23, 4 (2006), 22–29. https://doi.org/10.1109/MS.\n2006.91\n[83] Gabriel Ryan, Siddhartha Jain, Mingyue Shang, Shiqi Wang, Xiaofei Ma, Murali Krishna Ramanathan, and Baishakhi\nRay."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p30_c5",
+   "page": 30,
+   "text": "Practices. IEEE Softw. 23, 4 (2006), 22–29. https://doi.org/10.1109/MS.\n2006.91\n[83] Gabriel Ryan, Siddhartha Jain, Mingyue Shang, Shiqi Wang, Xiaofei Ma, Murali Krishna Ramanathan, and Baishakhi\nRay. 2024. Code-Aware Prompting: A Study of Coverage-Guided Test Generation in Regression Setting using LLM.\nProc. ACM Softw. Eng. 1, FSE (2024), 951–971. https://doi.org/10.1145/3643769\n[84] Arkadii Sapozhnikov, Mitchell Olsthoorn, Annibale Panichella, Vladimir Kovalenko, and Pouria Derakhshanfar.\n2024. TestSpark: IntelliJ IDEA’s Ultimate Test Generation Companion. In Proceedings of the 2024 IEEE/ACM 46th\nInternational Conference on Software Engineering: Companion Proceedings, ICSE Companion 2024, Lisbon, Portugal,\nApril 14-20, 2024. ACM, 30–34. https://doi.org/10.1145/3639478.3640024\n[85] Max Schäfer, Sarah Nadi, Aryaz Eghbali, and Frank Tip. 2024. An Empirical Evaluation of Using Large Language\nModels for Automated Unit Test Generation. IEEE Trans. Software Eng. 50, 1 (2024), 85–105. https://doi.org/10.1109/\nTSE.2023.3334955\n[86] Ye Shang, Quanjun Zhang, Chunrong Fang, Siqi Gu, Jianyi Zhou, and Zhenyu Chen. 2024. A Large-scale Empirical\nStudy on Fine-tuning Large Language Models for"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p30_c6",
+   "page": 30,
+   "text": "TSE.2023.3334955\n[86] Ye Shang, Quanjun Zhang, Chunrong Fang, Siqi Gu, Jianyi Zhou, and Zhenyu Chen. 2024. A Large-scale Empirical\nStudy on Fine-tuning Large Language Models for Unit Testing. CoRR abs/2412.16620 (2024). https://doi.org/10.48550/\nARXIV.2412.16620 arXiv:2412.16620\n[87] Jiho Shin, Reem Aleithan, Hadi Hemmati, and Song Wang. 2024. Retrieval-Augmented Test Generation: How Far Are\nWe? CoRR abs/2409.12682 (2024). https://doi.org/10.48550/ARXIV.2409.12682 arXiv:2409.12682\n[88] Jiho Shin, Sepehr Hashtroudi, Hadi Hemmati, and Song Wang. 2024. Domain Adaptation for Code Model-Based\nUnit Test Case Generation. In Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p31_c1",
+   "page": 31,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:31\nand Analysis, ISSTA 2024, Vienna, Austria, September 16-20, 2024, Maria Christakis and Michael Pradel (Eds.). ACM,\n1211–1222. https://doi.org/10.1145/3650212.3680354\n[89] Jiho Shin, Hadi Hemmati, Moshi Wei, and Song Wang. 2024. Assessing Evaluation Metrics for Neural Test Oracle\nGeneration. IEEE Trans. Software Eng. 50, 9 (2024), 2337–2349. https://doi.org/10.1109/TSE.2024.3433463\n[90] Mohammed Latif Siddiq, Joanna Cecilia da Silva Santos, Ridwanul Hasan Tanvir, Noshin Ulfat, Fahmid Al Rifat,\nand Vinicius Carvalho Lopes. 2024. Using Large Language Models to Generate JUnit Tests: An Empirical Study. In\nProceedings of the 28th International Conference on Evaluation and Assessment in Software Engineering, EASE 2024,\nSalerno, Italy, June 18-21, 2024. ACM, 313–322. https://doi.org/10.1145/3661167.3661216\n[91] Benjamin Steenhoek, Michele Tufano, Neel Sundaresan, and Alexey Svyatkovskiy. 2023. Reinforcement Learning\nfrom Automatic Feedback for High-Quality Unit Test Generation. CoRR abs/2310.02368 (2023). https://doi.org/10.\n48550/ARXIV.2310.02368 arXiv:2310.02368\n[92] André Storhaug and Jingyue Li. 2024."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p31_c2",
+   "page": 31,
+   "text": "from Automatic Feedback for High-Quality Unit Test Generation. CoRR abs/2310.02368 (2023). https://doi.org/10.\n48550/ARXIV.2310.02368 arXiv:2310.02368\n[92] André Storhaug and Jingyue Li. 2024. Parameter-Efficient Fine-Tuning of Large Language Models for Unit Test Generation: An Empirical Study. CoRR abs/2411.02462 (2024). https://doi.org/10.48550/ARXIV.2411.02462 arXiv:2411.02462\n[93] Weifeng Sun, Zhenting Guo, Meng Yan, Zhongxin Liu, Yan Lei, and Hongyu Zhang. 2024. Method-Level Test-to-Code\nTraceability Link Construction by Semantic Correlation Learning. IEEE Trans. Software Eng. 50, 10 (2024), 2656–2676.\nhttps://doi.org/10.1109/TSE.2024.3449917\n[94] Hamed Taherkhani and Hadi Hemmati. 2024. VALTEST: Automated Validation of Language Model Generated Test\nCases. CoRR abs/2411.08254 (2024). https://doi.org/10.48550/ARXIV.2411.08254 arXiv:2411.08254\n[95] Wannita Takerngsaksiri, Rujikorn Charakorn, Chakkrit Tantithamthavorn, and Yuan-Fang Li. 2024. TDD Without\nTears: Towards Test Case Generation from Requirements through Deep Reinforcement Learning. CoRR abs/2401.07576\n(2024). https://doi.org/10.48550/ARXIV.2401.07576 arXiv:2401.07576\n[96] Yutian Tang, Zhijie Liu, Zhichao Zhou, and"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p31_c3",
+   "page": 31,
+   "text": "Generation from Requirements through Deep Reinforcement Learning. CoRR abs/2401.07576\n(2024). https://doi.org/10.48550/ARXIV.2401.07576 arXiv:2401.07576\n[96] Yutian Tang, Zhijie Liu, Zhichao Zhou, and Xiapu Luo. 2024. ChatGPT vs SBST: A Comparative Assessment of Unit\nTest Suite Generation. IEEE Trans. Software Eng. 50, 6 (2024), 1340–1359. https://doi.org/10.1109/TSE.2024.3382365\n[97] Mohammad Jalili Torkamani, Abhinav Sharma, Nikita Mehrotra, and Rahul Purandare. 2024. ASSERTIFY: Utilizing\nLarge Language Models to Generate Assertions for Production Code. CoRR abs/2411.16927 (2024). https://doi.org/10.\n48550/ARXIV.2411.16927 arXiv:2411.16927\n[98] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste\nRozière, Naman Goyal, Eric Hambro, Faisal Azhar, Aurélien Rodriguez, Armand Joulin, Edouard Grave, and Guillaume\nLample. 2023. LLaMA: Open and Efficient Foundation Language Models. CoRR abs/2302.13971 (2023).\nhttps:\n//doi.org/10.48550/ARXIV.2302.13971 arXiv:2302.13971\n[99] Michele Tufano, Dawn Drain, Alexey Svyatkovskiy, Shao Kun Deng, and Neel Sundaresan. 2020. Unit Test Case\nGeneration with Transformers and Focal Context. CoRR"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p31_c4",
+   "page": 31,
+   "text": "arXiv:2302.13971\n[99] Michele Tufano, Dawn Drain, Alexey Svyatkovskiy, Shao Kun Deng, and Neel Sundaresan. 2020. Unit Test Case\nGeneration with Transformers and Focal Context. CoRR abs/2009.05617 (2020), arXiv–2009.\n[100] Michele Tufano, Dawn Drain, Alexey Svyatkovskiy, and Neel Sundaresan. 2022. Generating Accurate Assert\nStatements for Unit Test Cases using Pretrained Transformers. In IEEE/ACM International Conference on Automation\nof Software Test, AST@ICSE 2022, Pittsburgh, PA, USA, May 21-22, 2022. ACM/IEEE, 54–64. https://doi.org/10.1145/\n3524481.3527220\n[101] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and\nIllia Polosukhin. 2017. Attention is All you Need. In Advances in Neural Information Processing Systems 30: Annual\nConference on Neural Information Processing Systems 2017, December 4-9, 2017, Long Beach, CA, USA, Isabelle Guyon,\nUlrike von Luxburg, Samy Bengio, Hanna M. Wallach, Rob Fergus, S. V. N. Vishwanathan, and Roman Garnett (Eds.).\n5998–6008. https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html\n[102] Han Wang, Han Hu, Chunyang Chen, and Burak Turhan. 2024."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p31_c5",
+   "page": 31,
+   "text": "and Roman Garnett (Eds.).\n5998–6008. https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html\n[102] Han Wang, Han Hu, Chunyang Chen, and Burak Turhan. 2024. Chat-like Asserts Prediction with the Support of\nLarge Language Model. CoRR abs/2407.21429 (2024). https://doi.org/10.48550/ARXIV.2407.21429 arXiv:2407.21429\n[103] Hailong Wang, Tongtong Xu, and Bei Wang. 2024. Deep Multiple Assertions Generation. In Proceedings of the\n2024 IEEE/ACM First International Conference on AI Foundation Models and Software Engineering, FORGE 2024,\nLisbon, Portugal, 14 April 2024, David Lo, Xin Xia, Massimiliano Di Penta, and Xing Hu (Eds.). ACM, 1–11. https:\n//doi.org/10.1145/3650105.3652293\n[104] Junjie Wang, Yuchao Huang, Chunyang Chen, Zhe Liu, Song Wang, and Qing Wang. 2024. Software Testing\nWith Large Language Models: Survey, Landscape, and Vision. IEEE Trans. Software Eng. 50, 4 (2024), 911–936.\nhttps://doi.org/10.1109/TSE.2024.3368208\n[105] Shangwen Wang, Mingyang Geng, Bo Lin, Zhensu Sun, Ming Wen, Yepang Liu, Li Li, Tegawendé F. Bissyandé, and\nXiaoguang Mao. 2023. Natural Language to Code: How Far Are We?. In Proceedings of the 31st ACM Joint European"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p31_c6",
+   "page": 31,
+   "text": "Geng, Bo Lin, Zhensu Sun, Ming Wen, Yepang Liu, Li Li, Tegawendé F. Bissyandé, and\nXiaoguang Mao. 2023. Natural Language to Code: How Far Are We?. In Proceedings of the 31st ACM Joint European\nSoftware Engineering Conference and Symposium on the Foundations of Software Engineering, ESEC/FSE 2023, San\nFrancisco, CA, USA, December 3-9, 2023, Satish Chandra, Kelly Blincoe, and Paolo Tonella (Eds.). ACM, 375–387.\nhttps://doi.org/10.1145/3611643.3616323\n[106] Simin Wang, Liguo Huang, Amiao Gao, Jidong Ge, Tengfei Zhang, Haitao Feng, Ishna Satyarth, Ming Li, He Zhang,\nand Vincent Ng. 2023. Machine/Deep Learning for Software Engineering: A Systematic Literature Review. IEEE"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p32_c1",
+   "page": 32,
+   "text": "1:32\nQuanjun Zhang, Chunrong Fang, Siqi Gu, Ye Shang, Zhenyu Chen, and Liang Xiao\nTrans. Software Eng. 49, 3 (2023), 1188–1231. https://doi.org/10.1109/TSE.2022.3173346\n[107] Shangwen Wang, Bo Lin, Zhensu Sun, Ming Wen, Yepang Liu, Yan Lei, and Xiaoguang Mao. 2023. Two Birds with\nOne Stone: Boosting Code Generation and Code Search via a Generative Adversarial Network. Proc. ACM Program.\nLang. 7, OOPSLA2 (2023), 486–515. https://doi.org/10.1145/3622815\n[108] Yue Wang, Weishi Wang, Shafiq R. Joty, and Steven C. H. Hoi. 2021. CodeT5: Identifier-aware Unified Pre-trained\nEncoder-Decoder Models for Code Understanding and Generation. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, EMNLP 2021, Virtual Event / Punta Cana, Dominican Republic, 7-11\nNovember, 2021, Marie-Francine Moens, Xuanjing Huang, Lucia Specia, and Scott Wen-tau Yih (Eds.). Association for\nComputational Linguistics, 8696–8708. https://doi.org/10.18653/V1/2021.EMNLP-MAIN.685\n[109] Zejun Wang, Kaibo Liu, Ge Li, and Zhi Jin. 2024. HITS: High-coverage LLM-based Unit Test Generation via Method\nSlicing. In Proceedings of the 39th IEEE/ACM International Conference on Automated"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p32_c2",
+   "page": 32,
+   "text": "[109] Zejun Wang, Kaibo Liu, Ge Li, and Zhi Jin. 2024. HITS: High-coverage LLM-based Unit Test Generation via Method\nSlicing. In Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering, ASE 2024,\nSacramento, CA, USA, October 27 - November 1, 2024, Vladimir Filkov, Baishakhi Ray, and Minghui Zhou (Eds.). ACM,\n1258–1268. https://doi.org/10.1145/3691620.3695501\n[110] Cody Watson, Nathan Cooper, David Nader-Palacio, Kevin Moran, and Denys Poshyvanyk. 2022. A Systematic\nLiterature Review on the Use of Deep Learning in Software Engineering Research. ACM Trans. Softw. Eng. Methodol.\n31, 2 (2022), 32:1–32:58. https://doi.org/10.1145/3485275\n[111] Cody Watson, Michele Tufano, Kevin Moran, Gabriele Bavota, and Denys Poshyvanyk. 2020. On Learning Meaningful\nAssert Statements for Unit Test Cases. In ICSE ’20: 42nd International Conference on Software Engineering, Seoul, South\nKorea, 27 June - 19 July, 2020, Gregg Rothermel and Doo-Hwan Bae (Eds.). ACM, 1398–1409. https://doi.org/10.1145/\n3377811.3380429\n[112] Danni Xiao, Yimeng Guo, Yanhui Li, and Lin Chen. 2024. Optimizing Search-Based Unit Test Generation with Large\nLanguage Models: An Empirical Study. In"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p32_c3",
+   "page": 32,
+   "text": "https://doi.org/10.1145/\n3377811.3380429\n[112] Danni Xiao, Yimeng Guo, Yanhui Li, and Lin Chen. 2024. Optimizing Search-Based Unit Test Generation with Large\nLanguage Models: An Empirical Study. In Proceedings of the 15th Asia-Pacific Symposium on Internetware, Internetware\n2024, Macau, SAR, China, July 24-26, 2024, Hong Mei, Jian Lv, Abdelsalam Helal, Xiaoxing Ma, Shing-Chi Cheung, Jie\nZhang, and Tao Zhang (Eds.). ACM. https://doi.org/10.1145/3671016.3674813\n[113] Chen Yang, Junjie Chen, Bin Lin, Jianyi Zhou, and Ziqi Wang. 2024. Enhancing LLM-based Test Generation for\nHard-to-Cover Branches via Program Analysis. CoRR abs/2404.04966 (2024), arXiv–2404. https://doi.org/10.48550/\nARXIV.2404.04966 arXiv:2404.04966\n[114] Lin Yang, Chen Yang, Shutao Gao, Weijing Wang, Bo Wang, Qihao Zhu, Xiao Chu, Jianyi Zhou, Guangtai Liang,\nQianxiang Wang, and Junjie Chen. 2024. On the Evaluation of Large Language Models in Unit Test Generation. In\nProceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering, ASE 2024, Sacramento,\nCA, USA, October 27 - November 1, 2024, Vladimir Filkov, Baishakhi Ray, and Minghui Zhou (Eds.). ACM, 1607–1619."
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p32_c4",
+   "page": 32,
+   "text": "International Conference on Automated Software Engineering, ASE 2024, Sacramento,\nCA, USA, October 27 - November 1, 2024, Vladimir Filkov, Baishakhi Ray, and Minghui Zhou (Eds.). ACM, 1607–1619.\nhttps://doi.org/10.1145/3691620.3695529\n[115] Yanming Yang, Xin Xia, David Lo, and John C. Grundy. 2022. A Survey on Deep Learning for Software Engineering.\nACM Comput. Surv. 54, 10s (2022), 206:1–206:73. https://doi.org/10.1145/3505243\n[116] Ahmadreza Saboor Yaraghi, Darren Holden, Nafiseh Kahani, and Lionel C. Briand. 2024. Automated Test Case Repair\nUsing Language Models. CoRR abs/2401.06765 (2024). https://doi.org/10.48550/ARXIV.2401.06765 arXiv:2401.06765\n[117] Gaolei Yi, Zizhao Chen, Zhenyu Chen, W. Eric Wong, and Nicholas Chau. 2023. Exploring the Capability of ChatGPT\nin Test Generation. In 23rd IEEE International Conference on Software Quality, Reliability, and Security, QRS 2023\nCompanion, Chiang Mai, Thailand, October 22-26, 2023. IEEE, 72–80. https://doi.org/10.1109/QRS-C60940.2023.00013\n[118] Xin Yin, Chao Ni, Xinrui Li, Liushan Chen, Guojun Ma, and Xiaohu Yang. 2025. Enhancing LLM’s Ability to Generate\nMore Repository-Aware Unit Tests Through Precise Contextual Information"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p32_c5",
+   "page": 32,
+   "text": "[118] Xin Yin, Chao Ni, Xinrui Li, Liushan Chen, Guojun Ma, and Xiaohu Yang. 2025. Enhancing LLM’s Ability to Generate\nMore Repository-Aware Unit Tests Through Precise Contextual Information Injection. CoRR abs/2501.07425 (2025).\n[119] Xin Yin, Chao Ni, Xiaodan Xu, and Xiaohu Yang. 2024. What You See Is What You Get: Attention-based Selfguided Automatic Unit Test Generation. CoRR abs/2412.00828 (2024). https://doi.org/10.48550/ARXIV.2412.00828\narXiv:2412.00828\n[120] Hao Yu, Tianyu Chen, Jiaming Huang, Zongyang Li, Dezhi Ran, Xinyu Wang, Ying Li, Assaf Marron, David Harel,\nYuan Xie, and Tao Xie. 2025. DeCon: Detecting Incorrect Assertions via Postconditions Generated by a Large\nLanguage Model. CoRR abs/2501.02901 (2025). https://doi.org/10.48550/ARXIV.2501.02901 arXiv:2501.02901\n[121] Zhiqiang Yuan, Mingwei Liu, Shiji Ding, Kaixin Wang, Yixuan Chen, Xin Peng, and Yiling Lou. 2024. Evaluating and\nImproving ChatGPT for Unit Test Generation. Proc. ACM Softw. Eng. 1, FSE (2024), 1703–1726. https://doi.org/10.\n1145/3660783\n[122] Imam Nur Bani Yusuf and Lingxiao Jiang. 2024. Transducer Tuning: Efficient Model Adaptation for Software\nTasks Using Code Property Graphs. CoRR abs/2412.13467"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p32_c6",
+   "page": 32,
+   "text": "https://doi.org/10.\n1145/3660783\n[122] Imam Nur Bani Yusuf and Lingxiao Jiang. 2024. Transducer Tuning: Efficient Model Adaptation for Software\nTasks Using Code Property Graphs. CoRR abs/2412.13467 (2024).\nhttps://doi.org/10.48550/ARXIV.2412.13467\narXiv:2412.13467\n[123] Zulfa Zakaria, Rodziah Binti Atan, Abdul Azim Abdul Ghani, and Nor Fazlida Mohd Sani. 2009. Unit Testing\nApproaches for BPEL: A Systematic Review. In 16th Asia-Pacific Software Engineering Conference, APSEC 2009, 1-3\nDecember 2009, Batu Ferringhi, Penang, Malaysia, Shahida Sulaiman and Noor Maizura Mohamad Noor (Eds.). IEEE\nComputer Society, 316–322. https://doi.org/10.1109/APSEC.2009.72"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p33_c1",
+   "page": 33,
+   "text": "Large Language Models for Unit Testing: A Systematic Literature Review\n1:33\n[124] He Zhang, Muhammad Ali Babar, and Paolo Tell. 2011. Identifying Relevant Studies in Software Engineering. Inf.\nSoftw. Technol. 53, 6 (2011), 625–637. https://doi.org/10.1016/J.INFSOF.2010.12.010\n[125] Jiyang Zhang, Yu Liu, Pengyu Nie, Junyi Jessy Li, and Milos Gligoric. 2024. Generating Exceptional Behavior Tests\nwith Reasoning Augmented Large Language Models. CoRR abs/2405.14619 (2024). https://doi.org/10.48550/ARXIV.\n2405.14619 arXiv:2405.14619\n[126] Quanjun Zhang, Chunrong Fang, Yuxiang Ma, Weisong Sun, and Zhenyu Chen. 2024. A Survey of Learning-based\nAutomated Program Repair. ACM Trans. Softw. Eng. Methodol. 33, 2 (2024), 55:1–55:69. https://doi.org/10.1145/3631974\n[127] Quanjun Zhang, Chunrong Fang, Weisong Sun, Yan Liu, Tieke He, Xiaodong Hao, and Zhenyu Chen. 2024. APPT:\nBoosting Automated Patch Correctness Prediction via Fine-Tuning Pre-Trained Models. IEEE Trans. Software Eng. 50,\n3 (2024), 474–494. https://doi.org/10.1109/TSE.2024.3354969\n[128] Quanjun Zhang, Chunrong Fang, Yang Xie, Yaxin Zhang, Yun Yang, Weisong Sun, Shengcheng Yu, and Zhenyu\nChen. 2023. A Survey on Large Language Models"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p33_c2",
+   "page": 33,
+   "text": "https://doi.org/10.1109/TSE.2024.3354969\n[128] Quanjun Zhang, Chunrong Fang, Yang Xie, Yaxin Zhang, Yun Yang, Weisong Sun, Shengcheng Yu, and Zhenyu\nChen. 2023. A Survey on Large Language Models for Software Engineering. CoRR abs/2312.15223 (2023). https:\n//doi.org/10.48550/ARXIV.2312.15223 arXiv:2312.15223\n[129] Quanjun Zhang, Chunrong Fang, Bowen Yu, Weisong Sun, Tongke Zhang, and Zhenyu Chen. 2024. Pre-Trained\nModel-Based Automated Software Vulnerability Repair: How Far are We? IEEE Trans. Dependable Secur. Comput. 21,\n4 (2024), 2507–2525. https://doi.org/10.1109/TDSC.2023.3308897\n[130] Quanjun Zhang, Chunrong Fang, Tongke Zhang, Bowen Yu, Weisong Sun, and Zhenyu Chen. 2023. Gamma: Revisiting\nTemplate-Based Automated Program Repair Via Mask Prediction. In 38th IEEE/ACM International Conference on\nAutomated Software Engineering, ASE 2023, Luxembourg, September 11-15, 2023. IEEE, 535–547. https://doi.org/10.\n1109/ASE56229.2023.00063\n[131] Quanjun Zhang, Chunrong Fang, Yi Zheng, Ruixiang Qian, Shengcheng Yu, Yuan Zhao, Jianyi Zhou, Yun Yang, Tao\nZheng, and Zhenyu Chen. 2025. Improving Retrieval-Augmented Deep Assertion Generation via Joint Training. IEEE\nTransactions on Software"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p33_c3",
+   "page": 33,
+   "text": "Qian, Shengcheng Yu, Yuan Zhao, Jianyi Zhou, Yun Yang, Tao\nZheng, and Zhenyu Chen. 2025. Improving Retrieval-Augmented Deep Assertion Generation via Joint Training. IEEE\nTransactions on Software Engineering (2025), 1–15. https://doi.org/10.1109/TSE.2025.3545970\n[132] Quanjun Zhang, Chunrong Fang, Yi Zheng, Yaxin Zhang, Yuan Zhao, Rubing Huang, Jianyi Zhou, Yun Yang, Tao\nZheng, and Zhenyu Chen. 2025. Improving Deep Assertion Generation via Fine-Tuning Retrieval-Augmented\nPre-trained Language Models. ACM Trans. Softw. Eng. Methodol. (Feb. 2025). https://doi.org/10.1145/3721128 Just\nAccepted.\n[133] Quanjun Zhang, Ye Shang, Chunrong Fang, Siqi Gu, Jianyi Zhou, and Zhenyu Chen. 2024. TestBench: Evaluating\nClass-Level Test Case Generation Capability of Large Language Models. CoRR abs/2409.17561 (2024), arXiv–2409.\n[134] Quanjun Zhang, Weifeng Sun, Chunrong Fang, Bowen Yu, Hongyan Li, Meng Yan, Jianyi Zhou, and Zhenyu Chen.\n2024. Exploring Automated Assertion Generation via Large Language Models. ACM Trans. Softw. Eng. Methodol.\n(Oct. 2024). https://doi.org/10.1145/3699598 Just Accepted.\n[135] Zhe Zhang, Xingyu Liu, Yuanzhang Lin, Xiang Gao, Hailong Sun, and Yuan Yuan. 2024. LLM-based"
+  },
+  {
+   "paper_id": "arxiv-2506-15227",
+   "chunk_id": "arxiv-2506-15227_p33_c4",
+   "page": 33,
+   "text": "Models. ACM Trans. Softw. Eng. Methodol.\n(Oct. 2024). https://doi.org/10.1145/3699598 Just Accepted.\n[135] Zhe Zhang, Xingyu Liu, Yuanzhang Lin, Xiang Gao, Hailong Sun, and Yuan Yuan. 2024. LLM-based Unit Test Generation via Property Retrieval. CoRR abs/2410.13542 (2024). https://doi.org/10.48550/ARXIV.2410.13542 arXiv:2410.13542\n[136] Zibin Zheng, Kaiwen Ning, Qingyuan Zhong, Jiachi Chen, Wenqing Chen, Lianghong Guo, Weicheng Wang, and\nYanlin Wang. 2025. Towards an Understanding of Large Language Models in Software Engineering Tasks. Empir.\nSoftw. Eng. 30, 2 (2025), 50. https://doi.org/10.1007/S10664-024-10602-0\n[137] Zhiyuan Zhong, Sinan Wang, Hailong Wang, Shaojin Wen, Hao Guan, Yida Tao, and Yepang Liu. 2024. Advancing\nBug Detection in Fastjson2 with Large Language Models Driven Unit Test Generation. CoRR abs/2410.09414 (2024).\nhttps://doi.org/10.48550/ARXIV.2410.09414 arXiv:2410.09414\n[138] Zhichao Zhou, Yutian Tang, Yun Lin, and Jingzhu He. 2024. An LLM-based Readability Measurement for Unit Tests’\nContext-aware Inputs. CoRR abs/2407.21369 (2024). https://doi.org/10.48550/ARXIV.2407.21369 arXiv:2407.21369"
+  }
+ ]
+}

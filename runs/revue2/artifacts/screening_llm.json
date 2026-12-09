@@ -1,0 +1,187 @@
+{
+  "fingerprint": "580f6b8a247a89e3",
+  "results": {
+    "W4403536268": {
+      "paper_id": "W4403536268",
+      "status": "grounding_failed",
+      "verdict": {
+        "paper_id": "W4403536268",
+        "decision": "uncertain",
+        "confidence": 0.0,
+        "criteria": [
+          "I1",
+          "I3"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas de génération de tests unitaires de logiciels utilisant des grands modèles de langage (LLM).",
+          "L'article évalue l'efficacité ou la qualité des tests unitaires générés par les LLM.",
+          "Contrôle local : preuve LLM absente du titre et du résumé (décision proposée : include)"
+        ],
+        "evidence": ""
+      },
+      "note": "Contrôle local : preuve LLM absente du titre et du résumé (décision proposée : include)"
+    },
+    "W4389104713": {
+      "paper_id": "W4389104713",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W4389104713",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1",
+          "I3"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas de génération de tests unitaires de logiciels utilisant des grands modèles de langage (LLM). L'article évalue également l'efficacité des tests unitaires générés par les LLM."
+        ],
+        "evidence": "Unit tests play a key role in ensuring the correctness of software. However, manually creating unit tests is a laborious task, motivating the need for automation. Large Language Models (LLMs) have recently been applied to various aspects of software development, including their suggested use for automated generation of unit tests, but while requiring additional training or few-shot learning on examples of existing tests."
+      },
+      "note": ""
+    },
+    "W7163322336": {
+      "paper_id": "W7163322336",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W7163322336",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1",
+          "I3"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas de génération de tests unitaires de logiciels utilisant des grands modèles de langage (LLM). L'article évalue également l'efficacité ou la qualité des tests unitaires générés par les LLM."
+        ],
+        "evidence": "Automated test generation is critical for ensuring software quality, yet existing tools such as EvoSuite and Randoop often produce tests with limited readability, low semantic coverage, and weak fault-detection capability. Large Language Models (LLMs) offer a transformative approach by leveraging natural language understanding and code generation capabilities to produce human-like test cases."
+      },
+      "note": ""
+    },
+    "W4409163756": {
+      "paper_id": "W4409163756",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W4409163756",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1",
+          "I3"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas de génération de tests unitaires de logiciels utilisant un grand modèle de langage (LLM) et évalue l'efficacité des tests unitaires générés par le LLM."
+        ],
+        "evidence": "This study leverages the Llama-2 large language model (LLM) to automate unit test generation for Java focal methods"
+      },
+      "note": ""
+    },
+    "W7153155872": {
+      "paper_id": "W7153155872",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W7153155872",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas de génération de tests unitaires de logiciels utilisant un grand modèle de langage (LLM)."
+        ],
+        "evidence": "Mutation-Guided Unit Test Generation With a Large Language Model"
+      },
+      "note": ""
+    },
+    "W4417338309": {
+      "paper_id": "W4417338309",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W4417338309",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas de génération de tests unitaires de logiciels utilisant des grands modèles de langage (LLM)."
+        ],
+        "evidence": "Automating Software Test Case Generation with Pre-trained Large Language Models"
+      },
+      "note": ""
+    },
+    "W4406267868": {
+      "paper_id": "W4406267868",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W4406267868",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1",
+          "I3"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas de génération de tests unitaires de logiciels utilisant des grands modèles de langage (LLM).",
+          "L'article évalue l'efficacité ou la qualité des tests unitaires générés par les LLM."
+        ],
+        "evidence": "This study develops an AI-based platform using OpenAI models to generate and execute unit tests across multiple programming languages."
+      },
+      "note": ""
+    },
+    "W4414093251": {
+      "paper_id": "W4414093251",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W4414093251",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1",
+          "I3"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas sur l'utilisation de grands modèles de langage pour la génération de tests unitaires de logiciels.",
+          "L'article évalue l'efficacité des tests unitaires générés par les LLM."
+        ],
+        "evidence": "Automated test case generation aims to improve software testing by reducing the manual effort required to create test cases."
+      },
+      "note": ""
+    },
+    "W4400484796": {
+      "paper_id": "W4400484796",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W4400484796",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1",
+          "I3"
+        ],
+        "reasons": [
+          "L'article décrit une étude de cas de génération de tests unitaires de logiciels utilisant des grands modèles de langage (LLM).",
+          "L'article évalue l'efficacité des tests unitaires générés par les LLM."
+        ],
+        "evidence": "This paper describes Meta’s TestGen-LLM tool, which uses LLMs to automatically improve existing human-written tests."
+      },
+      "note": ""
+    },
+    "W7116217580": {
+      "paper_id": "W7116217580",
+      "status": "ok",
+      "verdict": {
+        "paper_id": "W7116217580",
+        "decision": "include",
+        "confidence": 0.9,
+        "criteria": [
+          "I1"
+        ],
+        "reasons": [
+          "L'article présente une étude de cas sur l'utilisation de grands modèles de langage pour générer des tests unitaires de logiciels."
+        ],
+        "evidence": "Development of Systems for Automated Software Testing Based on the Application of Large Language Models for Generating Unit Tests"
+      },
+      "note": ""
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "run_id": "revue3",
+  "topic": "Utilisation des grands modèles de langage (LLM) pour générer des tests unitaires de logiciels",
+  "stages": {
+    "questions": {
+      "name": "questions",
+      "state": "done",
+      "artifact": "questions",
+      "started_at": "2026-12-06T13:20:54+00:00",
+      "finished_at": "2026-12-06T13:21:19+00:00",
+      "error": ""
+    },
+    "protocol": {
+      "name": "protocol",
+      "state": "done",
+      "artifact": "protocol",
+      "started_at": "2026-12-06T13:24:28+00:00",
+      "finished_at": "2026-12-06T13:24:28+00:00",
+      "error": ""
+    },
+    "search": {
+      "name": "search",
+      "state": "done",
+      "artifact": "search",
+      "started_at": "2026-12-06T13:24:28+00:00",
+      "finished_at": "2026-12-06T13:25:26+00:00",
+      "error": ""
+    },
+    "screening": {
+      "name": "screening",
+      "state": "done",
+      "artifact": "screening",
+      "started_at": "2026-12-06T13:32:55+00:00",
+      "finished_at": "2026-12-06T13:32:55+00:00",
+      "error": ""
+    },
+    "download": {
+      "name": "download",
+      "state": "done",
+      "artifact": "documents",
+      "started_at": "2026-12-06T13:32:55+00:00",
+      "finished_at": "2026-12-06T13:35:32+00:00",
+      "error": ""
+    },
+    "extraction": {
+      "name": "extraction",
+      "state": "done",
+      "artifact": "extraction",
+      "started_at": "2026-12-06T13:35:32+00:00",
+      "finished_at": "2026-12-06T13:35:34+00:00",
+      "error": ""
+    },
+    "studycards": {
+      "name": "studycards",
+      "state": "done",
+      "artifact": "study_cards",
+      "started_at": "2026-12-06T13:35:34+00:00",
+      "finished_at": "2026-12-06T13:52:56+00:00",
+      "error": ""
+    },
+    "fidelity": {
+      "name": "fidelity",
+      "state": "done",
+      "artifact": "fidelity",
+      "started_at": "2026-12-06T14:10:20+00:00",
+      "finished_at": "2026-12-06T14:10:22+00:00",
+      "error": ""
+    },
+    "facet-plan": {
+      "name": "facet-plan",
+      "state": "done",
+      "artifact": "facet_plan",
+      "started_at": "2026-12-06T16:12:58+00:00",
+      "finished_at": "2026-12-06T16:12:58+00:00",
+      "error": ""
+    },
+    "facet-evidence": {
+      "name": "facet-evidence",
+      "state": "done",
+      "artifact": "facet_evidence",
+      "started_at": "2026-12-06T16:22:25+00:00",
+      "finished_at": "2026-12-06T16:22:29+00:00",
+      "error": ""
+    },
+    "facet-matrix": {
+      "name": "facet-matrix",
+      "state": "done",
+      "artifact": "facet_matrix",
+      "started_at": "2026-12-06T16:27:55+00:00",
+      "finished_at": "2026-12-06T16:27:55+00:00",
+      "error": ""
+    },
+    "quality": {
+      "name": "quality",
+      "state": "failed",
+      "artifact": "",
+      "started_at": "2026-12-06T16:28:33+00:00",
+      "finished_at": "2026-12-06T16:28:33+00:00",
+      "error": "la matrice comporte encore des facettes manquantes; finir l'étape 7 avant la qualité"
+    }
+  }
+}

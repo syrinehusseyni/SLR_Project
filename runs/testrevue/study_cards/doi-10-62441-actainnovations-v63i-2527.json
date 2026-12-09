@@ -1,0 +1,57 @@
+{
+ "paper_id": "doi-10-62441-actainnovations-v63i-2527",
+ "fingerprint": "676ea699e885f4a2",
+ "model": "openai/gpt-oss-20b",
+ "fields": [
+  {
+   "field_id": "design",
+   "label": "Type d'étude",
+   "status": "verified",
+   "value": "Expérience comparative évaluant un cadre de génération de tests assistée par LLM, optimisé par rétroaction de couverture, sur des programmes de référence et des méthodes de base.",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p5_c3",
+   "page": 5,
+   "quote": "The proposed framework will be evaluated through comparative experiments using appropriate benchmark programs and baseline testing methods.",
+   "note": ""
+  },
+  {
+   "field_id": "data",
+   "label": "Données",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "models",
+   "label": "Modèles",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "findings",
+   "label": "Résultats",
+   "status": "not_reported",
+   "value": "",
+   "chunk_id": "",
+   "page": null,
+   "quote": "",
+   "note": ""
+  },
+  {
+   "field_id": "limitations",
+   "label": "Limites",
+   "status": "verified",
+   "value": "Les tests générés automatiquement peuvent contenir des assertions incorrectes, des entrées redondantes, des erreurs syntaxiques ou des vérifications insuffisantes des comportements critiques.",
+   "chunk_id": "doi-10-62441-actainnovations-v63i-2527_p2_c1",
+   "page": 2,
+   "quote": "automatically generated test cases may contain incorrect assertions, redundant inputs, syntactic errors, or insufficient checks for critical program behaviours.",
+   "note": ""
+  }
+ ]
+}

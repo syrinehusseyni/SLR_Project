@@ -1,0 +1,213 @@
+{
+ "paper_id": "doi-10-48550-arxiv-2312-12598",
+ "source_sha256": "bd5cfceafb1916bef5e5cfb7a0a93c1e39659a459b1b9fc43bf2dcbdaf8e805d",
+ "params": {
+  "chunk_size": 1200,
+  "chunk_overlap": 200,
+  "max_pages": null,
+  "min_chars_per_page": 50.0,
+  "cleaning": "1"
+ },
+ "total_pages": 9,
+ "pages_read": 9,
+ "page_chars": [
+  3582,
+  4302,
+  3356,
+  2942,
+  3195,
+  3423,
+  2633,
+  3607,
+  196
+ ],
+ "repeated_lines": [],
+ "chunks": [
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p1_c1",
+   "page": 1,
+   "text": "A Case Study on Test Case Construction with Large Language\nModels: Unveiling Practical Insights and Challenges\nRoberto Francisco de Lima Junior\nrflj@cesar.org.br\nLuiz Fernando Paes de Barros Presta\nlfpbp@cesar.school\nLucca Santos Borborema\nlsb@cesar.school\nVanderson Nogueira da Silva\nvns@cesar.org.br\nMarcio Leal de Melo Dahia\nmlmd@cesar.org.br\nAnderson Carlos Sousa e Santos\nacss@cesar.org.br\nDecember 25, 2023\nAbstract\nThis paper presents a detailed case study examining the application of Large Language Models (LLMs) in the construction of test cases within the context of software engineering. LLMs,\ncharacterized by their advanced natural language processing capabilities, are increasingly garnering attention as tools to automate and enhance various aspects of the software development life\ncycle. Leveraging a case study methodology, we systematically explore the integration of LLMs\nin the test case construction process, aiming to shed light on their practical efficacy, challenges\nencountered, and implications for software quality assurance.\nThe study encompasses the selection of a representative software application, the formulation of\ntest case construction methodologies employing"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p1_c2",
+   "page": 1,
+   "text": "and implications for software quality assurance.\nThe study encompasses the selection of a representative software application, the formulation of\ntest case construction methodologies employing LLMs, and the subsequent evaluation of outcomes.\nThrough a blend of qualitative and quantitative analyses, this study assesses the impact of LLMs\non test case comprehensiveness, accuracy, and efficiency. Additionally, delves into challenges such\nas model interpretability and adaptation to diverse software contexts.\nThe findings from this case study contributes with nuanced insights into the practical utility\nof LLMs in the domain of test case construction, elucidating their potential benefits and limitations. By addressing real-world scenarios and complexities, this research aims to inform software\npractitioners and researchers alike about the tangible implications of incorporating LLMs into the\nsoftware testing landscape, fostering a more comprehensive understanding of their role in optimizing the software development process.\n1\nIntroduction\nSoftware testing constitutes a critical phase in the software development life cycle, ensuring the delivery\nof reliable and high-quality software"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p1_c3",
+   "page": 1,
+   "text": "the software development process.\n1\nIntroduction\nSoftware testing constitutes a critical phase in the software development life cycle, ensuring the delivery\nof reliable and high-quality software products. In recent years, the advent of advanced technologies,\nparticularly Large Language Models (LLMs), has introduced novel possibilities for automating and\nenhancing various facets of software engineering. LLMs, exemplified by models such as OpenAI’s GPT\n(Generative Pre-trained Transformer), exhibit remarkable natural language processing capabilities and\nhave demonstrated applicability in diverse domains. This paper addresses the intersection of LLMs\nand software testing, focusing specifically on their role in the construction of test cases.\nThe use of LLMs in software testing holds the promise of increasing the efficiency and effectiveness of\ntest case generation. The ability of these models to understand and generate human-like text prompts\npaves the way for more natural and expressive articulation of test scenarios. However, the practical\nimplications of integrating LLMs into the nuanced process of test case construction remain under\nexplored. This study seeks to bridge this gap by"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p1_c4",
+   "page": 1,
+   "text": "articulation of test scenarios. However, the practical\nimplications of integrating LLMs into the nuanced process of test case construction remain under\nexplored. This study seeks to bridge this gap by presenting a detailed case study that investigates the\napplication of LLMs in constructing test cases for a real-world software application.\nThe case study methodology adopted in this research involves the selection of a representative\nsoftware application, the formulation of test case construction methodologies leveraging LLMs, and a\n1\narXiv:2312.12598v2 [cs.SE] 21 Dec 2023"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p2_c1",
+   "page": 2,
+   "text": "thorough evaluation of the outcomes. By examining the interplay between LLMs and the complexities inherent in software testing, this study aims to provide insights into the practical advantages,\nchallenges, and considerations associated with their implementation. Through this exploration, the intent is to contribute substantively to the ongoing dialogue surrounding the integration of cutting-edge\ntechnologies, such as LLMs, in the pursuit of optimizing software testing practices.\n2\nRelated Work\nThe intersection of Large Language Models (LLMs) and software engineering has witnessed growing\ninterest in recent literature, reflecting a broader acknowledgment of the transformative potential of\nthese models in many domains. Within the realm of software testing, where the efficacy of test case\nconstruction significantly influences software quality, the exploration of LLM applications remains a\nrelatively nascent but promising area.\nThe preeminent contribution of LLMs to software engineering lies in their ability to comprehend\nand generate human-like text, a feature that has inspired its application in diverse natural language\nprocessing tasks. Prior studies, such as [Radford et al.,"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p2_c2",
+   "page": 2,
+   "text": "lies in their ability to comprehend\nand generate human-like text, a feature that has inspired its application in diverse natural language\nprocessing tasks. Prior studies, such as [Radford et al., 2018] showcase the prowess of LLMs, exemplified by models like GPT-3, in understanding context, generating coherent responses, and adapting\nto diverse language inputs. This linguistic versatility positions LLMs as potentially powerful tools for\nexpressing and formulating test cases in a more natural, context-aware manner.\nTaking advantage of LLMs, many Generative AI models have been developed to implement diverse use cases, such as generating documentation for code [Feng et al., 2020], auto-completing code\n[Chen et al., 2021, Kim et al., 2021], generating unit tests [Tufano et al., 2021] , and finding duplicated\ncode [Guo et al., 2021].\nModels trained on extensive code data sets can effectively manage multiple use cases concurrently,\nas exemplified by PLBART [Ahmad et al., 2021] , CodeBERT [Feng et al., 2020] , and GraphCode-\nBERT [Guo et al., 2021]. Notably, OpenAI introduced Codex [Chen et al., 2021] , a GPT-based model\ntrained on GitHub code, powering their CoPilot [Github, 2021]"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p2_c3",
+   "page": 2,
+   "text": "[Feng et al., 2020] , and GraphCode-\nBERT [Guo et al., 2021]. Notably, OpenAI introduced Codex [Chen et al., 2021] , a GPT-based model\ntrained on GitHub code, powering their CoPilot [Github, 2021] product. This model excels in autocompleting code across various programming languages, such as Python, TypeScript, Go, and Ruby,\nin addition to generating code from natural language.\nIn the specific context of software testing, recent research by [Wang et al., 2023] summarized the use\nof LLMs in a diverse set of applications, integrating them with traditional methods such as differential\nand mutation testing. Despite showing promise, LLMs are recognized as complementary rather than\nexclusive solutions for software testing. The research also combined LLMs with metamorphic testing,\ngenerating test cases based on expected input-output relationships, and explored their role in modelbased testing, enhancing model accuracy through natural language descriptions and adapting to system\nchanges.\nHowever, existing literature lacks comprehensive insights into the practical implications, challenges,\nand considerations associated with integrating LLMs into the intricate task of test case construction"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p2_c4",
+   "page": 2,
+   "text": "existing literature lacks comprehensive insights into the practical implications, challenges,\nand considerations associated with integrating LLMs into the intricate task of test case construction\nfor real-world software applications.\n3\nApproach\nThis section outlines our approach, consisting of the semi-automated test cases constructions and the\nevaluation framework for it. First it was explored the integration of LLMs with software specifications\nfor generating test cases and later elucidates our method for qualitatively assess the effectiveness of\nthe generated test cases.\n3.1\nTest cases construction\nTo generate test cases from the model, prompt engineering was employed. The prompt, which serves\nas the input for the LLM, comprises a set of instructions and necessary data for task completion. The\nquality of the model’s response improves with clearer and more contextual descriptions provided in\nthe prompt. Another effective strategy for achieving positive outcomes involves allowing the model to\nengage in reasoning by decomposing the task into intermediate steps [Wei et al., 2023].\nConsidering this, an interactive method was designed to extract test cases from the model. Figure 1"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p2_c5",
+   "page": 2,
+   "text": "the model to\nengage in reasoning by decomposing the task into intermediate steps [Wei et al., 2023].\nConsidering this, an interactive method was designed to extract test cases from the model. Figure 1\nprovides an overview of this process. Initially, a manual application description was created to supply\n2"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p3_c1",
+   "page": 3,
+   "text": "the essential information. To facilitate this, a predefined template was created, aiding the engineer\nin providing necessary details and relevant data quicker. This template was empirically extensively\ntested to check which kind of information would be more relevant to GPT understand the software\ncontext better and with less data. The chosen questions are presented in subsection 3.1.1. Following\nthat, the model is guided to generate a requirements document. This document is then used in along\nwith the previously description to formulate test conditions. These test conditions are subsequently\ncombined with the requirements to generate test cases in the desired format.\nThe OpenAI API was used with the GPT-3.5 Turbo model [OpenAI, 2023] together with the\nPython framework LangChain [LangChain, 2023] in order to manage the prompts, insert the context,\nmemory, and handle interactivity. The following subsections details the step by step of this procedure.\n3.1.1\nApplication Description\nProviding contextual information is crucial for tailoring the test cases to the specific application at\nhand and preventing hallucinations [Lewis et al., 2021]. However, it is equally important to ensure"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p3_c2",
+   "page": 3,
+   "text": "contextual information is crucial for tailoring the test cases to the specific application at\nhand and preventing hallucinations [Lewis et al., 2021]. However, it is equally important to ensure that\ncrafting this description does not pose a greater challenge than generating the test cases themselves.\nTo more effectively manage this trade-off and secure the precise transmission of relevant information,\na template has been designed to guide the application description:\nWhat is the software name?\n• A single line with the desired name to refer to the software\nWhat is the software’s main purpose?\n• A brief description with no more than 3 lines\nWhat is the platform type?\n• The platform of the software: Web, mobile, ...\nFeature description\n• An overview of each feature from the software\nThis is the outcome of empirical experiments conducted with different hypothetical software, evaluating the results through a qualitative analysis to identify any potential gaps or missing information.\nAfter some investigation it was observed that it was necessary to fill one template per feature in the\nsoftware. The results found were way better than trying to describe all the feature on a single"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p3_c3",
+   "page": 3,
+   "text": "After some investigation it was observed that it was necessary to fill one template per feature in the\nsoftware. The results found were way better than trying to describe all the feature on a single template\nfile. So the software’s name, purpose and platform type could be the same, but the feature description\nfield had to be updated for each feature.\n3.1.2\nPrompt Design\nIn the prompt elaboration, throughout the tests and references about prompt engineering, the input\nfor the model was separated into three parts, with each one complementing the other, reducing the\ncomplexity and granting better quality in the responses [Gu et al., 2023]. Each prompt is using the\nconcept of Role Prompting [Tony, 2023], which provides the model context in the way it should interpret\nthe input, thus, contributing into more elaborated responses from the model.\nIn Requirements, the prompt is consisted of the role of the model (AI as a QA Engineer working\non a project), the project template mentioned above with all information filled according to the under\ntesting software, and an output structure for the model response. As cited before, the role of the model\nis to specify how the AI will interpret the"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p3_c4",
+   "page": 3,
+   "text": "with all information filled according to the under\ntesting software, and an output structure for the model response. As cited before, the role of the model\nis to specify how the AI will interpret the project template, since the goal is to generate test cases,\nthe model is designed to have a more technical approach to the subject, and for the output format, a\n3"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p4_c1",
+   "page": 4,
+   "text": "standardization was necessary to ensure that the model response is in a pattern so it can be received\nas input for further prompts.\nIn the prompt of Test Conditions, in addition to the template and the role of the model, this prompt\nuses the answer of last task, in a way that the model has time to “think”, analyzing and improving the\nresponse in each task. At the end, the model should return the results in JSON format, containing the\nRequirements grouped by functional or non-functional followed by the Test Conditions of each one,\nproviding a more viable structure for the next task to receive this as an input.\nAt the Test Cases task, the prompt uses the responses of the last two tasks, the model role and an\noutput format as a structured test case, containing title, preconditions, steps, expected results, test\ndata and test classification. Once this is the last task, also was requested by AI to generate an output\nin markdown, helping the conversion to a PDF document, this conversion is a way to improve the\nvisualization of the final answer of the model.\nFigure 1:\nThe workflow for building test cases using a Large Language Model (represented as the\nrobot)\n3.2\nEvaluation setup\nIn"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p4_c2",
+   "page": 4,
+   "text": "is a way to improve the\nvisualization of the final answer of the model.\nFigure 1:\nThe workflow for building test cases using a Large Language Model (represented as the\nrobot)\n3.2\nEvaluation setup\nIn order to comprehensively assess test case generation, a real-world application in active production,\nDa.tes [CESAR, 2023], was deliberately chosen for study. Da.tes stands as a web platform designed to\ncreate opportunities connecting startups, investors and business in a agile and precise way, with the\npurpose to provide, expand and materialize the opportunities to transform organizations and people’s\nlives.\nDa.tes has a diverse spectrum of features and functionalities, ranging from recommendations and\nappropriated matches for the profile of each user to a data-driven ecosystem that facilitates and\nencourages new business, decision making and supporting the elaboration of strategies. This diversity\nallows the evaluation of the effectiveness of the test case generation process across various components\nand functionalities within a singular application.\nTo attest a test case quality according to [Barraood et al., 2021a] there are at least 30 different\nfactors on literature review that"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p4_c3",
+   "page": 4,
+   "text": "components\nand functionalities within a singular application.\nTo attest a test case quality according to [Barraood et al., 2021a] there are at least 30 different\nfactors on literature review that could be used. These factors may be less complex like the size of a\ntest case to more detailed criteria like branch coverage - The percentage of the number of branches\nexercised by the test cases divided by the total number of branches - Which requires code access of\napplication under testing [ISTQB, 2023]. So in order to evaluate the quality of AI generated test cases\nit was necessary to choose the metrics that would not require code access, historic test case execution\ndata or number of found issues once these info were unavailable for Da.tes platform.\nAll the quality factors chosen to evaluate the test cases had to be based on their documentation\nquality sub-factors like Clarity, Correctness, Completeness, Consistency, Understandable,\n4"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p5_c1",
+   "page": 5,
+   "text": "Self-contained and Specific. Even thought it was only possible to use documentation quality factor\nto retrieve feedback about AI generated test cases, this metric is mentioned by [Barraood et al., 2021b]\non their quantitative study as the most common way to measure a test case quality, cited by 211 studies\nof 404 evaluated in total.\nWith the metrics to evaluate the generated test cases established it was necessary to create an\nevaluation process in order to help to answer this study queries. The chosen method was create 2\nGoogle Forms with questions evaluating 10 AI generated test cases along with 10 test cases manually\nwritten by a QA team and share with 10 QA Engineers. The evaluators (volunteers) do not know\nwhich test case was created by human or AI.\nOn the first form the idea was that for each test case under analysis the volunteer would need\nto answer 7 questions, one for each documentation quality sub-factor. This method would generate\n140 questions to be answered only on the first form by each volunteer, so it was necessary prioritize\nthe most critical quality factors, that according to [Lai, 2017] were Correctness, Completeness and\nConsistency. So in order to reduce"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p5_c2",
+   "page": 5,
+   "text": "the first form by each volunteer, so it was necessary prioritize\nthe most critical quality factors, that according to [Lai, 2017] were Correctness, Completeness and\nConsistency. So in order to reduce volunteers workload from 140 question on the first form to 60\nquestions but keeping results quality based on key factors only this three quality factors were analysed\nby this study. The volunteers could rate with scores between 1-5 which meant :\nScore\nMeaning\n1\nVery Poor\n2\nPoor\n3\nRegular\n4\nGood\n5\nVery Good\nTable 1: Scores definition that was used by volunteers to rate the test cases\nOn the second form two similar test cases (focused on testing the exact same path on the software)\nwere placed side by side. There were 10 questions to volunteers to choose test A or test B. Again none\nof them knew which test was generated by AI or by Humans and also after choose one test case there\nwas a justification field where they were able to provide insights why test A or B was chosen. With\nthese feedback that will be totally subjective and not focusing on quality factors as first form this\nstudy tries to unravel whether there are clear differences between both test cases group that deserves\nmore"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p5_c3",
+   "page": 5,
+   "text": "that will be totally subjective and not focusing on quality factors as first form this\nstudy tries to unravel whether there are clear differences between both test cases group that deserves\nmore attention. The whole process is described step by step on Table 2 below :\nSteps\nDescription\nStep 1\nGenerate test cases for da.tes website using AI.\nStep 2\nGet test cases written by da.tes QA team - Generated by humans.\nStep 3\nMake a Google Form listing 10 AI generated test cases and share with 10 QA Engineers\nvolunteers. Asking them to assign scores from 1-5 regarding each documentation quality\nsub-factors.\nStep 4\nMake another Google Form with 10 AI generated test cases for da.tes along with 10 test\ncases written by da.tes QA team, and share with 10 QA Engineers volunteers. Select\nsimilar test cases (Test cases that have same objective, test same feature) and place\nthem side by side in order to ask volunteers to rate which one is better.\nStep 5\nAnalyse forms results and feedbacks in order to clarify assumptions and answer questions about the potential use of LLMs to generate test cases in a practical context.\nTable 2: Description of AI generated test cases evaluation process step by step\n5"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p6_c1",
+   "page": 6,
+   "text": "4\nResults and Discussions\nIn total it was possible to get only 7 responses for both forms and this result analysis will be held\non this small number of opinions. But the results between all the QA Engineers that answered the\nforms were quite similar, which tells that this study still could get relevant answers and insights. To\navoid sampling bias it was calculated the average score for each group (AI and Human). While the IA\ngenerated tests average score was 4.31, the average result for humans was 4.18. Below it’s explained\nthe results summarized for each criteria.\nCorrection was the first quality factor analyzed and it held the most discrepancy between the\ngroups in the tests cases evaluation. Notably, the AI-generated test group exhibited better correctness\nevaluations when compared with the outcomes derived from manual testing.\nThe next quality factor evaluated was the consistency and although having similar results it was\nobserved a higher level of consistency in the AI-generated tests groups. Consistency is defined as the\ndegree of uniformity and reliability in test outcomes, reflects the ability of a set of test cases to produce\nreliable and expected results under varying"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p6_c2",
+   "page": 6,
+   "text": "tests groups. Consistency is defined as the\ndegree of uniformity and reliability in test outcomes, reflects the ability of a set of test cases to produce\nreliable and expected results under varying conditions. With that in mind, its possible to assert that\nthe test created by the AI maintain a certain level of logic similar to the tests developed manually.\nLastly, the remaining factor of quality analyzed was completeness. This aspect appeared to be\nthe most similar quality factor across the test groups when considered in a comparative manner.\nCompleteness, in the context of software testing, refers to the extent to which a set of test cases covers\nall possible scenarios and functionalities of the software. In this study, the completeness of test cases\nwas found to exhibit similar characteristics between the AI-generated and manually generated groups.\nIn the Figure 2 below, its possible to visualize the average result of both test groups side by side.\nFigure 2: Chart comparing the average rate for AI and Human test cases group split by quality factors\nThe second questionnaire provided a more in-depth information about the differences between test\ncases designed with and without the"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p6_c3",
+   "page": 6,
+   "text": "rate for AI and Human test cases group split by quality factors\nThe second questionnaire provided a more in-depth information about the differences between test\ncases designed with and without the involvement of generative AI. It was presented in a A/B testing\nformat with similar tests grouped with the goal was to get the perceptions on the preferred test cases\nwithout inferring any specific metrics, and discover patterns. The results showed up that, out of the 10\ntest cases analyzed, 70 responses were obtained, with 41 answers pointing to the test cases generated\nby artificial intelligence (58.6% of total). It is worth mentioning that in two specific test cases, there\nwas a unanimous preference for human-developed test cases, while in one test case, the unanimous\npreference was for AI-generated test cases. These results are presented on Figure 3.\nWhen evaluating the characteristics attributed to test cases created by artificial intelligence, the\nquality of writing, simplicity, directiveness, clarity, and completeness stand out. These features resonated with a significant percentage of participants, suggesting a consistent appreciation of these\nelements in AI-generated test cases."
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p6_c4",
+   "page": 6,
+   "text": "clarity, and completeness stand out. These features resonated with a significant percentage of participants, suggesting a consistent appreciation of these\nelements in AI-generated test cases. This trend points to the effectiveness of artificial intelligence in\nproducing tests that meet crucial criteria of quality and comprehensibility, as evidenced by the choices\nmade by volunteers throughout the experiment.\n6"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p7_c1",
+   "page": 7,
+   "text": "Figure 3: Chart comparing the pick rate for AI and Human test cases in the A/B test\n5\nConclusion\nThis paper has presented a comprehensive case study investigating the integration of Large Language\nModels (LLMs) in the construction of test cases within the realm of software engineering. Through a\nsystematic exploration employing a real software application (Da.tes), we have examined the practical\nefficacy of LLMs, aiming to illuminate their impact on test case construction processes.\nThe most relevant conclusion obtained by this study is that although there is a small numerical\ndifference in the evaluations of the volunteers in this study that could suggest an advantage of the test\ncases developed through an AI, in general the average between the scores indicates that both groups\nobtained similar results to the point of stating that at least using AI (LLMs) to develop test cases\nresulted in artifacts of similar quality to those developed manually by a testing team.\nIt is worth mention that the process featured as “AI” is not completed automated since it depends\non the human input to give the right format and information. The developed template was a build\nover many iterations and"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p7_c2",
+   "page": 7,
+   "text": "that the process featured as “AI” is not completed automated since it depends\non the human input to give the right format and information. The developed template was a build\nover many iterations and one of the findings is that was necessary to break the software feature by\nfeature to achieve a non-generic results.\nAs future directions – since the evaluation results were similar between the two groups of tests – it\nwould be necessary to carry out additional studies comparing aspects such as Time, Cost and Learning\nCurve using LLMs to create test cases compared with manually creation.\nAlso despite of the model work well with common features like login or sign up, the GPT3.5-\nTurbo could not handle many software features described on a single template, so it was observed\nthat integration tests between two features could be a limitation of the current prompt design, once\nit requires that QA Engineer explicitly write the cross dependence between features, increasing the\ntemplate size, but being cautiously to not write too much once the results could get worse as the\nfeature description increases it size.\nReferences\n[Ahmad et al., 2021] Ahmad, W., Chakraborty, S., Ray, B., and Chang,"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p7_c3",
+   "page": 7,
+   "text": "being cautiously to not write too much once the results could get worse as the\nfeature description increases it size.\nReferences\n[Ahmad et al., 2021] Ahmad, W., Chakraborty, S., Ray, B., and Chang, K.-W. (2021). Unified pretraining for program understanding and generation. In Toutanova, K., Rumshisky, A., Zettlemoyer,\nL., Hakkani-Tur, D., Beltagy, I., Bethard, S., Cotterell, R., Chakraborty, T., and Zhou, Y., editors, Proceedings of the 2021 Conference of the North American Chapter of the Association for\nComputational Linguistics: Human Language Technologies, pages 2655–2668, Online. Association\nfor Computational Linguistics.\n7"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p8_c1",
+   "page": 8,
+   "text": "[Barraood et al., 2021a] Barraood, S., Mohd, H., and Baharom, F. (2021a). Test case quality factors.\nTurkish Journal of Computer and Mathematics Education (TURCOMAT), 12:1683–1694.\n[Barraood et al., 2021b] Barraood, S., Mohd, H., and Baharom, F. (2021b). Test case quality factors:\nContent analysis of software testing websites. Webology, 18:75 – 87.\n[CESAR, 2023] CESAR (2023). Dates. https://https://dates.cesar.org.br. Accessed on December 07, 2023.\n[Chen et al., 2021] Chen, M., Tworek, J., Jun, H., Yuan, Q., de Oliveira Pinto, H. P., Kaplan, J.,\nEdwards, H., Burda, Y., Joseph, N., Brockman, G., Ray, A., Puri, R., Krueger, G., Petrov, M.,\nKhlaaf, H., Sastry, G., Mishkin, P., Chan, B., Gray, S., Ryder, N., Pavlov, M., Power, A., Kaiser, L.,\nBavarian, M., Winter, C., Tillet, P., Such, F. P., Cummings, D., Plappert, M., Chantzis, F., Barnes,\nE., Herbert-Voss, A., Guss, W. H., Nichol, A., Paino, A., Tezak, N., Tang, J., Babuschkin, I., Balaji,\nS., Jain, S., Saunders, W., Hesse, C., Carr, A. N., Leike, J., Achiam, J., Misra, V., Morikawa, E.,\nRadford, A., Knight, M., Brundage, M., Murati, M., Mayer, K., Welinder, P., McGrew, B., Amodei,\nD., McCandlish, S., Sutskever, I., and Zaremba, W."
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p8_c2",
+   "page": 8,
+   "text": "N., Leike, J., Achiam, J., Misra, V., Morikawa, E.,\nRadford, A., Knight, M., Brundage, M., Murati, M., Mayer, K., Welinder, P., McGrew, B., Amodei,\nD., McCandlish, S., Sutskever, I., and Zaremba, W. (2021).\nEvaluating large language models\ntrained on code.\n[Feng et al., 2020] Feng, Z., Guo, D., Tang, D., Duan, N., Feng, X., Gong, M., Shou, L., Qin, B., Liu,\nT., Jiang, D., and Zhou, M. (2020). Codebert: A pre-trained model for programming and natural\nlanguages.\n[Github, 2021] Github (2021). Github copilot. https://copilot.github.com. Accessed on November\n23, 2023.\n[Gu et al., 2023] Gu, J., Han, Z., Chen, S., Beirami, A., He, B., Zhang, G., Liao, R., Qin, Y., Tresp,\nV., and Torr, P. (2023). A systematic survey of prompt engineering on vision-language foundation\nmodels.\n[Guo et al., 2021] Guo, D., Ren, S., Lu, S., Feng, Z., Tang, D., Liu, S., Zhou, L., Duan, N., Svyatkovskiy, A., Fu, S., Tufano, M., Deng, S. K., Clement, C., Drain, D., Sundaresan, N., Yin, J.,\nJiang, D., and Zhou, M. (2021). Graphcodebert: Pre-training code representations with data flow.\n[ISTQB, 2023] ISTQB (2023). Certified tester foundation level syllabus.\n[Kim et al., 2021] Kim, S., Zhao, J., Tian, Y., and"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p8_c3",
+   "page": 8,
+   "text": "M. (2021). Graphcodebert: Pre-training code representations with data flow.\n[ISTQB, 2023] ISTQB (2023). Certified tester foundation level syllabus.\n[Kim et al., 2021] Kim, S., Zhao, J., Tian, Y., and Chandra, S. (2021). Code prediction by feeding\ntrees to transformers.\n[Lai, 2017] Lai, S.-T. (2017). Test case quality management procedure for enhancing the efficiency of\niid continuous testing. Journal of Software, 12(10):794–806.\n[LangChain, 2023] LangChain (2023). Langchain: Building applications with llms through composability. https://github.com/langchain-ai/langchain.\n[Lewis et al., 2021] Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., K¨uttler,\nH., Lewis, M., tau Yih, W., Rockt¨aschel, T., Riedel, S., and Kiela, D. (2021). Retrieval-augmented\ngeneration for knowledge-intensive nlp tasks.\n[OpenAI, 2023] OpenAI (2023). Openai: Advancing digital intelligence. https://www.openai.com.\nAccessed on November 21, 2023.\n[Radford et al., 2018] Radford, A., Narasimhan, K., Salimans, T., Sutskever, I., et al. (2018). Improving language understanding by generative pre-training.\n[Tony, 2023] Tony (2023). Prompt engineering — role prompting."
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p8_c4",
+   "page": 8,
+   "text": "Radford, A., Narasimhan, K., Salimans, T., Sutskever, I., et al. (2018). Improving language understanding by generative pre-training.\n[Tony, 2023] Tony (2023). Prompt engineering — role prompting. https://tonylixu.medium.com/\nprompt-engineering-role-prompting-7f757180011b. Accessed on December 4, 2023.\n[Tufano et al., 2021] Tufano, M., Drain, D., Svyatkovskiy, A., Deng, S. K., and Sundaresan, N. (2021).\nUnit test case generation with transformers and focal context.\n[Wang et al., 2023] Wang, J., Huang, Y., Chen, C., Liu, Z., Wang, S., and Wang, Q. (2023). Software\ntesting with large language model: Survey, landscape, and vision.\n8"
+  },
+  {
+   "paper_id": "doi-10-48550-arxiv-2312-12598",
+   "chunk_id": "doi-10-48550-arxiv-2312-12598_p9_c1",
+   "page": 9,
+   "text": "[Wei et al., 2023] Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q.,\nand Zhou, D. (2023). Chain-of-thought prompting elicits reasoning in large language models.\n9"
+  }
+ ]
+}

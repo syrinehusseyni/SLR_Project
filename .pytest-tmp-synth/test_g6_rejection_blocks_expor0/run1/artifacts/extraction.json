@@ -1,0 +1,47 @@
+{
+  "limits": {
+    "chunk_size": 500,
+    "chunk_overlap": 0,
+    "max_pages": null,
+    "min_chars_per_page": 0.0,
+    "cleaning": "t",
+    "max_papers": null
+  },
+  "papers": [
+    {
+      "paper_id": "paper-aaaa",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/paper-aaaa.json",
+      "source_sha256": "s",
+      "total_pages": 1,
+      "pages_read": 1,
+      "chars": 10,
+      "chunks": 1,
+      "empty_pages": 0,
+      "repeated_lines": 0,
+      "truncated": false
+    },
+    {
+      "paper_id": "paper-bbbb",
+      "status": "extracted",
+      "reason": "",
+      "file": "extraction/paper-bbbb.json",
+      "source_sha256": "s",
+      "total_pages": 1,
+      "pages_read": 1,
+      "chars": 10,
+      "chunks": 1,
+      "empty_pages": 0,
+      "repeated_lines": 0,
+      "truncated": false
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "extracted": 2,
+    "failed": 0,
+    "chunks": 2,
+    "skipped_unavailable": 0
+  }
+}
